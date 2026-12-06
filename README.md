@@ -3,7 +3,8 @@
 **A native Windows x64 static recompilation port of the PlayStation 1 classic *Thousand Arms* (Atlus / Red Entertainment, 1998), enhanced with modern visuals, a PlayStation-style Trophy System, PS5-style 100-second Rewind, and complete English, Russian, and Ukrainian localizations.**
 
 > **By Santolege (2026/2027)**  
-> Supports **Disc 1 (`SLUS-00845`)** and **Disc 2 (`SLUS-00858`)** — USA release.
+> Supports **Disc 1 (`SLUS-00845`)** and **Disc 2 (`SLUS-00858`)** — USA release.  
+> **Download Ready-to-Play Windows x64 Build:** [Latest Release (`v1.0.0`)](https://github.com/Santolege/ThousandArmsPC/releases/latest)
 
 ---
 
