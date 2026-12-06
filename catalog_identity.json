@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "game": {
+    "name": "Thousand Arms PC",
+    "id": "SLUS-00845",
+    "boot_exe": "SLUS_008.45"
+  },
+  "marketing": {
+    "description": "Thousand Arms PC - Native Windows x64 Static Recompilation",
+    "publisher": "Atlus / Red Company",
+    "year": "1999",
+    "region": "USA",
+    "players": 1
+  },
+  "rom_identity": {
+    "cue_name": "Thousand Arms (USA) (Disc 1).cue",
+    "bin_name": "Thousand Arms (USA) (Disc 1).bin",
+    "track_counts": [
+      1
+    ],
+    "require_cue": true,
+    "data_track": {
+      "size": 648763920,
+      "md5": "d82e3a1d20facd3a3e663494399b6659",
+      "sha1": "2c339fa39a8862c7357ce3c460b14d4fe6660fcc",
+      "crc32": "d9e104e9"
+    },
+    "disc_fp": "fec6dc947ab8c3fae7678e93c5950d56fefecb3528b286fb1f4f65bb1fc099ae"
+  },
+  "exe": {
+    "load_address": "0x80010000",
+    "entry_pc": "0x8003CA38",
+    "text_size": "0x00060800",
+    "stack_base": "0x801FFFF0"
+  },
+  "seeds": {
+    "count": 748,
+    "source": "boot_exe_jal"
+  },
+  "warnings": [
+    "cue has only 1 TRACK \u2014 Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}

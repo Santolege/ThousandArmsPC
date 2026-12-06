@@ -1,0 +1,438 @@
+# Thousand Arms PC — Стартовый пакет перевода (Русский / Українська)
+# Подключается автоматически при выборе языка в Лаунчере или в меню игры (F10 -> System -> Language).
+# Вы можете свободно дополнять этот файл или положить рядом свои .toml / .tsv таблицы из exported_text/.
+
+# --- Главное меню и системные сообщения ---
+
+[[string]]
+en = "EXIT GAME"
+ru = "ВЫХОД ИЗ ИГРЫ"
+uk = "ВИХІД З ГРИ"
+
+[[string]]
+en = "Back"
+ru = "Назад"
+uk = "Назад"
+
+[[string]]
+en = "Quit"
+ru = "Выход"
+uk = "Вихід"
+
+[[string]]
+en = "Remove"
+ru = "Снять"
+uk = "Зняти"
+
+[[string]]
+en = "YES"
+ru = "ДА"
+uk = "ТАК"
+
+[[string]]
+en = "NO"
+ru = "НЕТ"
+uk = "НІ"
+
+[[string]]
+en = "Please insert disc 1."
+ru = "Пожалуйста, вставьте диск 1."
+uk = "Будь ласка, вставте диск 1."
+
+[[string]]
+en = "Please insert disc 2."
+ru = "Пожалуйста, вставьте диск 2."
+uk = "Будь ласка, вставте диск 2."
+
+[[string]]
+en = "Incorrect disc.\nPlease insert correct disc."
+ru = "Неверный диск.\nПожалуйста, вставьте нужный диск."
+uk = "Невірний диск.\nБудь ласка, вставте потрібний диск."
+
+# --- Настройки и карта памяти (STATUS.BIN) ---
+
+[[string]]
+en = "SLOW 1 2 3 4 5 FAST"
+ru = "МЕДЛ{TAB:28}1{TAB:40}2{TAB:52}3{TAB:64}4{TAB:76}5{TAB:88}БЫСТР."
+uk = "ПОВІЛ{TAB:28}1{TAB:40}2{TAB:52}3{TAB:64}4{TAB:76}5{TAB:88}ШВИД."
+
+[[string]]
+en = "STEREO      MONO"
+ru = "{TAB:8}СТЕРЕО{TAB:72}МОНО"
+uk = "{TAB:8}СТЕРЕО{TAB:72}МОНО"
+
+[[string]]
+en = "ON          OFF"
+ru = "{TAB:8}ВКЛ.{TAB:78}ВЫКЛ."
+uk = "{TAB:4}УВІМК.{TAB:78}ВИМК."
+
+[[string]]
+en = "MEMORY CARD SLOT 1"
+ru = "КАРТА ПАМЯТИ — СЛОТ 1"
+uk = "КАРТКА ПАМ'ЯТІ — СЛОТ 1"
+
+[[string]]
+en = "MEMORY CARD SLOT 2"
+ru = "КАРТА ПАМЯТИ — СЛОТ 2"
+uk = "КАРТКА ПАМ'ЯТІ — СЛОТ 2"
+
+[[string]]
+en = "SELECT THE MEMORY CARD TO BE READ."
+ru = "ВЫБЕРИТЕ КАРТУ ПАМЯТИ ДЛЯ ЧТЕНИЯ."
+uk = "ОБЕРІТЬ КАРТКУ ПАМ'ЯТІ ДЛЯ ЧИТАННЯ."
+
+[[string]]
+en = "MEMORY CARD IS NOT PRESENT."
+ru = "КАРТА ПАМЯТИ НЕ ВСТАВЛЕНА."
+uk = "КАРТКУ ПАМ'ЯТІ НЕ ВСТАВЛЕНО."
+
+[[string]]
+en = "MEMORY CARD ISN'T FORMATTED."
+ru = "КАРТА ПАМЯТИ НЕ ОТФОРМАТИРОВАНА."
+uk = "КАРТКУ ПАМ'ЯТІ НЕ ВІДФОРМАТОВАНО."
+
+[[string]]
+en = "MEMORY CARD IS CORRUPTED."
+ru = "КАРТА ПАМЯТИ ПОВРЕЖДЕНА."
+uk = "КАРТКУ ПАМ'ЯТІ ПОШКОДЖЕНО."
+
+[[string]]
+en = "OVERWRITE DATA?\n                        YES     NO"
+ru = "ПЕРЕЗАПИСАТЬ ДАННЫЕ?\n                        ДА      НЕТ"
+uk = "ПЕРЕЗАПИСАТИ ДАНІ?\n                        ТАК     НІ"
+
+[[string]]
+en = "LOADING DATA.\nPLEASE DON'T REMOVE MEMORY CARD."
+ru = "ЗАГРУЗКА ДАННЫХ.\nНЕ ИЗВЛЕКАЙТЕ КАРТУ ПАМЯТИ."
+uk = "ЗАВАНТАЖЕННЯ ДАНИХ.\nНЕ ВИЙМАЙТЕ КАРТКУ ПАМ'ЯТІ."
+
+[[string]]
+en = "SAVING DATA.\nPLEASE DON'T REMOVE MEMORY CARD."
+ru = "СОХРАНЕНИЕ ДАННЫХ.\nНЕ ИЗВЛЕКАЙТЕ КАРТУ ПАМЯТИ."
+uk = "ЗБЕРЕЖЕННЯ ДАНИХ.\nНЕ ВИЙМАЙТЕ КАРТКУ ПАМ'ЯТІ."
+
+[[string]]
+en = "DATA SAVE COMPLETED."
+ru = "СОХРАНЕНИЕ ЗАВЕРШЕНО."
+uk = "ЗБЕРЕЖЕННЯ ЗАВЕРШЕНО."
+
+[[string]]
+en = "CHECKING MEMORY CARD SLOT 1.\nPLEASE DON'T REMOVE MEMORY CARD."
+ru = "ПРОВЕРКА КАРТЫ ПАМЯТИ В СЛОТЕ 1.\nНЕ ИЗВЛЕКАЙТЕ КАРТУ ПАМЯТИ."
+uk = "ПЕРЕВІРКА КАРТКИ ПАМ'ЯТІ У СЛОТІ 1.\nНЕ ВИЙМАЙТЕ КАРТКУ ПАМ'ЯТІ."
+
+[[string]]
+en = "CHECKING MEMORY CARD SLOT 2.\nPLEASE DON'T REMOVE MEMORY CARD."
+ru = "ПРОВЕРКА КАРТЫ ПАМЯТИ В СЛОТЕ 2.\nНЕ ИЗВЛЕКАЙТЕ КАРТУ ПАМЯТИ."
+uk = "ПЕРЕВІРКА КАРТКИ ПАМ'ЯТІ У СЛОТІ 2.\nНЕ ВИЙМАЙТЕ КАРТКУ ПАМ'ЯТІ."
+
+[[string]]
+en = "MEMORY CARD IS NOT FORMATTED.\nFORMAT MEMORY CARD?     YES     NO"
+ru = "КАРТА НЕ ОТФОРМАТИРОВАНА.\nФОРМАТИРОВАТЬ?          ДА      НЕТ"
+uk = "КАРТКУ НЕ ВІДФОРМАТОВАНО.\nФОРМАТУВАТИ?            ТАК     НІ"
+
+[[string]]
+en = "FORMATTING MEMORY CARD.\nPLEASE DON'T REMOVE MEMORY CARD."
+ru = "ФОРМАТИРОВАНИЕ КАРТЫ ПАМЯТИ.\nНЕ ИЗВЛЕКАЙТЕ КАРТУ ПАМЯТИ."
+uk = "ФОРМАТУВАННЯ КАРТКИ ПАМ'ЯТІ.\nНЕ ВИЙМАЙТЕ КАРТКУ ПАМ'ЯТІ."
+
+[[string]]
+en = "FORMAT SUCCESSFUL."
+ru = "ФОРМАТИРОВАНИЕ ЗАВЕРШЕНО."
+uk = "ФОРМАТУВАННЯ ЗАВЕРШЕНО."
+
+[[string]]
+en = "ARE YOU SURE YOU WANT TO DELETE?\n                    YES     NO"
+ru = "УДАЛИТЬ ВЫБРАННЫЕ ДАННЫЕ?\n                    ДА      НЕТ"
+uk = "ВИДАЛИТИ ОБРАНІ ДАНІ?\n                    ТАК     НІ"
+
+[[string]]
+en = "CANNOT DELETE"
+ru = "НЕВОЗМОЖНО УДАЛИТЬ"
+uk = "НЕМОЖЛИВО ВИДАЛИТИ"
+
+# --- Боевые команды и сообщения (BATTLE.BIN) ---
+
+[[string]]
+en = "ATTACK"
+ru = "АТАКА"
+uk = "АТАКА"
+
+[[string]]
+en = "SPELL"
+ru = "МАГИЯ"
+uk = "МАГІЯ"
+
+[[string]]
+en = "SPECIAL"
+ru = "ПРИЁМ"
+uk = "ПРИЙОМ"
+
+[[string]]
+en = "DEFEND"
+ru = "ЗАЩИТА"
+uk = "ЗАХИСТ"
+
+[[string]]
+en = "ITEM"
+ru = "ПРЕДМЕТ"
+uk = "ПРЕДМЕТ"
+
+[[string]]
+en = "NEXT CHAR"
+ru = "СЛЕД. ГЕРОЙ"
+uk = "НАСТ. ГЕРОЙ"
+
+[[string]]
+en = "RETREAT"
+ru = "ПОБЕГ"
+uk = "ВТЕЧА"
+
+[[string]]
+en = "SUMMON"
+ru = "ПРИЗЫВ"
+uk = "ПРИКЛИК"
+
+[[string]]
+en = "NEW OUTFIT"
+ru = "ОБЛИК"
+uk = "ОБРАЗ"
+
+[[string]]
+en = "STANDBY"
+ru = "ЖДАТЬ"
+uk = "ЧЕКАТИ"
+
+[[string]]
+en = "Cancel the action: #S0 ?"
+ru = "Отменить действие: #S0 ?"
+uk = "Скасувати дію: #S0 ?"
+
+[[string]]
+en = "Cannot cast spell."
+ru = "Невозможно сотворить заклинание."
+uk = "Неможливо використати закляття."
+
+[[string]]
+en = "There are no items."
+ru = "Нет доступных предметов."
+uk = "Немає доступних предметів."
+
+[[string]]
+en = "Enemy party could not get away."
+ru = "Вражеский отряд не смог сбежать."
+uk = "Ворожий загін не зміг утекти."
+
+# --- Навыки, магия и предметы (SLUS_008.45) ---
+
+[[string]]
+en = "Disables all magical effects"
+ru = "Снимает все магические эффекты"
+uk = "Знімає всі магічні ефекти"
+
+[[string]]
+en = "Renders the target unconscious"
+ru = "Лишает цель сознания"
+uk = "Позбавляє ціль свідомості"
+
+[[string]]
+en = "Summons a monster"
+ru = "Призывает монстра на помощь"
+uk = "Прикликає монстра на допомогу"
+
+[[string]]
+en = "Earned EXP doubles"
+ru = "Удваивает получаемый опыт"
+uk = "Подвоює отримуваний досвід"
+
+[[string]]
+en = "Casts lightning bolt on all enemies"
+ru = "Удар молнии по всем врагам"
+uk = "Удар блискавки по всіх ворогах"
+
+[[string]]
+en = "Poisons all enemies"
+ru = "Отравляет всех врагов"
+uk = "Отруює всіх ворогів"
+
+[[string]]
+en = "Confuses all enemies"
+ru = "Сбивает с толку всех врагов"
+uk = "Збиває з пантелику всіх ворогів"
+
+[[string]]
+en = "Paralyzes all enemies"
+ru = "Парализует всех врагов"
+uk = "Паралізує всіх ворогів"
+
+[[string]]
+en = "A leap attack"
+ru = "Атака в прыжке"
+uk = "Атака у стрибку"
+
+[[string]]
+en = "Critical attack rate becomes 100%"
+ru = "Шанс критического удара 100%"
+uk = "Шанс критичного удару 100%"
+
+[[string]]
+en = "Reduces magical damage(major)"
+ru = "Сильно снижает магический урон"
+uk = "Сильно зменшує магічну шкоду"
+
+[[string]]
+en = "Reduces magical damage(minor)"
+ru = "Слегка снижает магический урон"
+uk = "Трохи зменшує магічну шкоду"
+
+[[string]]
+en = "Reduces physical damage(major)"
+ru = "Сильно снижает физический урон"
+uk = "Сильно зменшує фізичну шкоду"
+
+[[string]]
+en = "Reduces physical damage(minor)"
+ru = "Слегка снижает физический урон"
+uk = "Трохи зменшує фізичну шкоду"
+
+# --- Пролог и начальные диалоги в Канте (CNT0.BIN) ---
+
+[[string]]
+en = "Be quiet, already."
+ru = "Да тише ты уже."
+uk = "Та тихіше ти вже."
+
+[[string]]
+en = "Uh, I know, I know. That's enough."
+ru = "Эх, знаю я, знаю. Хватит уже."
+uk = "Ех, знаю я, знаю. Досить уже."
+
+[[string]]
+en = "This is all their fault..."
+ru = "Это всё по их вине..."
+uk = "Це все з їхньої провини..."
+
+[[string]]
+en = "If it wasn't for them, I could still be"
+ru = "Если бы не они, я бы и дальше мог"
+uk = "Якби не вони, я б і далі міг"
+
+[[string]]
+en = "having fun with the ladies."
+ru = "веселиться с прекрасными дамами."
+uk = "розважатися з прекрасними панянками."
+
+[[string]]
+en = "I said stop it! But, I'm starving..."
+ru = "Сказал же, хватит! Но как хочется есть..."
+uk = "Сказав же, годі! Але ж як хочеться їсти..."
+
+[[string]]
+en = "Villager A"
+ru = "Житель А"
+uk = "Селянин А"
+
+[[string]]
+en = "Villager B"
+ru = "Житель Б"
+uk = "Селянин Б"
+
+[[string]]
+en = "I heard @1Kant@0 was attacked by"
+ru = "Я слышал, на @1Кант@0 напали"
+uk = "Я чув, на @1Кант@0 напали"
+
+[[string]]
+en = "the Dark Acolytes."
+ru = "Тёмные Аколиты."
+uk = "Темні Аколіти."
+
+[[string]]
+en = "Butler"
+ru = "Дворецкий"
+uk = "Дворецький"
+
+[[string]]
+en = "Young Master, today will be your last"
+ru = "Молодой господин, сегодня ваш последний"
+uk = "Молодий пане, сьогодні ваш останній"
+
+[[string]]
+en = "day to flirt with girls.  Your father,"
+ru = "день для флирта с девушками. Ваш отец,"
+uk = "день для флірту з дівчатами. Ваш батько,"
+
+[[string]]
+en = "@1Master Cliff@0, requests your presence."
+ru = "@1мастер Клифф@0, ждёт вас у себя."
+uk = "@1майстер Кліфф@0, чекає на вас."
+
+[[string]]
+en = "Please go see him."
+ru = "Пожалуйста, ступайте к нему."
+uk = "Будь ласка, підіть до нього."
+
+[[string]]
+en = "Master Cliff is waiting."
+ru = "Мастер Клифф ждёт вас."
+uk = "Майстер Кліфф чекає на вас."
+
+[[string]]
+en = "Where are you going, Young Master?"
+ru = "Куда вы направляетесь, молодой господин?"
+uk = "Куди ви прямуєте, молодий пане?"
+
+[[string]]
+en = "Your father is waiting for you in the"
+ru = "Ваш отец ждёт вас в"
+uk = "Ваш батько чекає на вас у"
+
+[[string]]
+en = "@1smithy@0. Please go see him."
+ru = "@1кузнице@0. Пожалуйста, идите к нему."
+uk = "@1кузні@0. Будь ласка, підіть до нього."
+
+[[string]]
+en = "Maid 1"
+ru = "Горничная 1"
+uk = "Покоївка 1"
+
+[[string]]
+en = "Maid 2"
+ru = "Горничная 2"
+uk = "Покоївка 2"
+
+[[string]]
+en = "Meis"
+ru = "Мейс"
+uk = "Мейс"
+
+[[string]]
+en = "Sodina"
+ru = "Содина"
+uk = "Содіна"
+
+[[string]]
+en = "Muza"
+ru = "Муза"
+uk = "Муза"
+
+[[string]]
+en = "Wyna"
+ru = "Вина"
+uk = "Віна"
+
+[[string]]
+en = "Soushi"
+ru = "Соуши"
+uk = "Соуші"
+
+[[string]]
+en = "Kyle"
+ru = "Кайл"
+uk = "Кайл"
+
+[[string]]
+en = "Nelsha"
+ru = "Нельша"
+uk = "Нельша"

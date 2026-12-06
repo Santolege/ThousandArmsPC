@@ -1,0 +1,97 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Thousand Arms PC"
+id = "SLUS-00845"
+players = 1
+exe = "disc/SLUS_008.45"
+discs = [
+    "D:\\Games\\Emu\\PSX\\Thousand Arms (USA) (Disc 1).cue",
+    "D:\\Games\\Emu\\PSX\\Thousand Arms (USA) (Disc 2).cue",
+]
+disc_serials = [
+    "SLUS-00845",
+    "SLUS-00858",
+]
+load_address = "0x80010000"
+entry_pc = "0x8003CA38"
+text_size = "0x00060800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Thousand Arms (USA) (Disc 1).bin"
+cue_name = "Thousand Arms (USA) (Disc 1).cue"
+boot_exe = "SLUS_008.45"
+known_sizes = [648763920]
+known_md5 = [
+  "d82e3a1d20facd3a3e663494399b6659",
+]
+known_sha1 = [
+  "2c339fa39a8862c7357ce3c460b14d4fe6660fcc",
+]
+known_crc32 = [
+  "d9e104e9",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "Thousand Arms PC"
+memcard_dir = "saves"
+overlay_cache = true
+
+[localization]
+language = "en"
+languages = [
+    { code = "en", label = "English (Original)" },
+    { code = "ru", label = "Русский (Russian)" },
+    { code = "uk", label = "Українська (Ukrainian)" },
+]
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+antialiasing = true
+texture_filtering = "stable"
+fmv_filter = "bicubic"
+fmv_chroma_smoothing = true
+dithering = "fine"
+geometry_correction = true
+perspective_texturing = true
+pgxp_cpu_mode = false
+pgxp_tolerance = -1.0
+pgxp_position_fallback = false
+pgxp_preserve_projection = true
+pgxp_color_correction = true
+pgxp_seam = "fine"
+
+[widescreen]
+offer = true
+offer_ultrawide = true
+adaptive_view = true
+native_wide = true
+nw_hud_corners = true
+nw_backdrop = true
+hud_sprt_squash = true
+auto_ui_squash = true
+auto_ui_proportional = true
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+required_disc_fps = [
+    "fec6dc947ab8c3fae7678e93c5950d56fefecb3528b286fb1f4f65bb1fc099ae",
+    "49fdf4bb695cddd714e5fb993cd4ec933215a39cb24acea344bea07663cd32bc",
+]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "fec6dc947ab8c3fae7678e93c5950d56fefecb3528b286fb1f4f65bb1fc099ae"

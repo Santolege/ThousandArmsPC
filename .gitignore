@@ -1,0 +1,42 @@
+# Build outputs
+build/
+build-*/
+out/
+*.exe
+*.dll
+*.pdb
+*.lib
+*.obj
+*.o
+
+# Recompiled PS1 game sources (generated from user's legal disc dump)
+generated/
+
+# User disc dumps, BIOS files & extracted game executables (never commit copyrighted assets)
+disc/
+bios/
+*.bin
+*.cue
+*.iso
+*.img
+*.chd
+*.pbp
+*.rom
+disc_probe.json
+disc_probe.*.json
+
+# User saves, memory cards & local runtime config
+saves/
+*.mcd
+*.mcr
+*.srm
+cheats.toml
+game_options.toml
+
+# OS / IDE / Python junk
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.vscode/
+.vs/

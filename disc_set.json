@@ -1,0 +1,30 @@
+{
+  "disc_count": 2,
+  "verdict": "data-only",
+  "differing_program_fields": [],
+  "warnings": [
+    "discs have different track counts (['1', '2']) \u2014 [netplay] required_tracks is a single value today and will match the boot disc only"
+  ],
+  "discs": [
+    {
+      "index": 1,
+      "cue_name": "Thousand Arms (USA) (Disc 1).cue",
+      "cue_path": "D:\\Games\\Emu\\PSX\\Thousand Arms (USA) (Disc 1).cue",
+      "serial": "SLUS-00845",
+      "boot_exe": "SLUS_008.45",
+      "entry_pc": "0x8003CA38",
+      "track_count": 1,
+      "required_disc_fp": "fec6dc947ab8c3fae7678e93c5950d56fefecb3528b286fb1f4f65bb1fc099ae"
+    },
+    {
+      "index": 2,
+      "cue_name": "Thousand Arms (USA) (Disc 2).cue",
+      "cue_path": "D:\\Games\\Emu\\PSX\\Thousand Arms (USA) (Disc 2).cue",
+      "serial": "SLUS-00858",
+      "boot_exe": "SLUS_008.58",
+      "entry_pc": "0x8003CA38",
+      "track_count": 2,
+      "required_disc_fp": "49fdf4bb695cddd714e5fb993cd4ec933215a39cb24acea344bea07663cd32bc"
+    }
+  ]
+}
