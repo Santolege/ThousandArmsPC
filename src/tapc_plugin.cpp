@@ -32,6 +32,7 @@
 #include <SDL3/SDL.h>
 
 #include <algorithm>
+#include <array>
 #include <atomic>
 #include <chrono>
 #include <cstdint>
@@ -43,6 +44,11 @@
 #include <mutex>
 #include <sstream>
 #include <string>
+
+#if defined(_WIN32)
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#endif
 #include <unordered_map>
 #include <vector>
 
@@ -290,9 +296,53 @@ static std::string utf8_to_game_bytes(const std::string& utf8_with_tokens) {
             i += 1;
             cp = '?';
         }
-        out.push_back(static_cast<char>(encode_unicode_to_glyph(cp)));
+        if (cp < 0x80u) {
+            out.push_back(static_cast<char>(cp));
+        } else {
+            const uint8_t mapped = encode_unicode_to_glyph(cp);
+            if (mapped >= 0x80u) {
+                out.push_back(static_cast<char>(mapped));
+            } else if (cp >= 0x00A0u && cp <= 0xFFFFu) {
+                /* 4-byte non-zero BMP Unicode escape for FR/DE/IT/ES/PL/CJK/KO */
+                out.push_back(static_cast<char>(0x1Bu));
+                out.push_back(static_cast<char>(0x80u | ((cp >> 10) & 0x3Fu)));
+                out.push_back(static_cast<char>(0x80u | ((cp >> 4) & 0x3Fu)));
+                out.push_back(static_cast<char>(0x80u | (cp & 0x0Fu)));
+            } else {
+                out.push_back(static_cast<char>(mapped));
+            }
+        }
     }
     return out;
+}
+
+static constexpr int kTapcLangCount = 11;
+static const char* const kTapcLangCodes[kTapcLangCount] = {
+    "en", "ru", "uk", "fr", "de", "it", "es", "pl", "zh_tw", "zh_cn", "ko"
+};
+
+static int tapc_lang_code_to_id(const char* lang) {
+    if (!lang || !lang[0]) return 0;
+    for (int i = 0; i < kTapcLangCount; ++i) {
+        if (std::strcmp(lang, kTapcLangCodes[i]) == 0) return i;
+    }
+    if (std::strcmp(lang, "zh-TW") == 0 || std::strcmp(lang, "zh_Hant") == 0) return 8;
+    if (std::strcmp(lang, "zh-CN") == 0 || std::strcmp(lang, "zh_Hans") == 0) return 9;
+    return 0;
+}
+
+static inline bool tapc_is_localized_lang(const char* lang) {
+    return tapc_lang_code_to_id(lang) > 0;
+}
+
+static inline bool decode_esc_unicode(const uint8_t* bytes, size_t len, size_t i, uint32_t& out_cp) {
+    if (i + 3 >= len || bytes[i] != 0x1Bu) return false;
+    const uint8_t b1 = bytes[i + 1], b2 = bytes[i + 2], b3 = bytes[i + 3];
+    if ((b1 & 0x80u) == 0 || (b2 & 0x80u) == 0 || (b3 & 0x80u) == 0) return false;
+    out_cp = ((static_cast<uint32_t>(b1 & 0x3Fu)) << 10) |
+             ((static_cast<uint32_t>(b2 & 0x3Fu)) << 4) |
+             static_cast<uint32_t>(b3 & 0x0Fu);
+    return true;
 }
 
 // ---------------------------------------------------------------------------
@@ -300,11 +350,82 @@ static std::string utf8_to_game_bytes(const std::string& utf8_with_tokens) {
 // ---------------------------------------------------------------------------
 struct HostGlyphCell {
     uint8_t defined = 0;
-    uint8_t px[12][6] = {}; // 4bpp values (0..3)
+    uint8_t px[12][12] = {}; // 4bpp values (0..3), up to 12x12 for CJK/Hangul & Latin
     uint8_t x_min = 0;
     uint8_t ink_w = 4;
-    uint8_t advance = 5;    // VWF pixel advance including 1px spacing
+    uint8_t advance = 5;     // VWF pixel advance including 1px spacing
 };
+
+static std::mutex g_gdi_glyph_mtx;
+static std::unordered_map<uint32_t, HostGlyphCell> g_gdi_glyph_cache;
+
+static bool fetch_unicode_glyph_cell(uint32_t cp, HostGlyphCell& out) {
+    out = HostGlyphCell{};
+    std::lock_guard<std::mutex> lk(g_gdi_glyph_mtx);
+    auto it = g_gdi_glyph_cache.find(cp);
+    if (it != g_gdi_glyph_cache.end()) {
+        out = it->second;
+        return true;
+    }
+#if defined(_WIN32)
+    static HDC s_hdc = nullptr;
+    static HBITMAP s_hbmp = nullptr;
+    static uint32_t* s_bits = nullptr;
+    static HFONT s_font_latin = nullptr;
+    static HFONT s_font_cjk = nullptr;
+    static HFONT s_font_ko = nullptr;
+    if (!s_hdc) {
+        s_hdc = CreateCompatibleDC(nullptr);
+        BITMAPINFO bmi = {};
+        bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+        bmi.bmiHeader.biWidth = 16;
+        bmi.bmiHeader.biHeight = -16;
+        bmi.bmiHeader.biPlanes = 1;
+        bmi.bmiHeader.biBitCount = 32;
+        s_hbmp = CreateDIBSection(s_hdc, &bmi, DIB_RGB_COLORS, reinterpret_cast<void**>(&s_bits), nullptr, 0);
+        SelectObject(s_hdc, s_hbmp);
+        SetBkMode(s_hdc, TRANSPARENT);
+        SetTextColor(s_hdc, RGB(255, 255, 255));
+        s_font_latin = CreateFontW(-11, 0, 0, 0, FW_SEMIBOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0, NONANTIALIASED_QUALITY, 0, L"Segoe UI");
+        s_font_cjk   = CreateFontW(-11, 0, 0, 0, FW_NORMAL,   0, 0, 0, DEFAULT_CHARSET, 0, 0, NONANTIALIASED_QUALITY, 0, L"Microsoft YaHei");
+        s_font_ko    = CreateFontW(-11, 0, 0, 0, FW_NORMAL,   0, 0, 0, DEFAULT_CHARSET, 0, 0, NONANTIALIASED_QUALITY, 0, L"Malgun Gothic");
+    }
+    const bool is_ko  = (cp >= 0xAC00u && cp <= 0xD7AFu) || (cp >= 0x1100u && cp <= 0x11FFu) || (cp >= 0x3130u && cp <= 0x318Fu);
+    const bool is_cjk = (cp >= 0x2E80u && cp <= 0x9FFFu) || (cp >= 0xF900u && cp <= 0xFAFFu) || (cp >= 0xFF00u && cp <= 0xFFEFu);
+    SelectObject(s_hdc, is_ko ? s_font_ko : (is_cjk ? s_font_cjk : s_font_latin));
+    std::memset(s_bits, 0, 16u * 16u * sizeof(uint32_t));
+    wchar_t wch = static_cast<wchar_t>(cp & 0xFFFFu);
+    TextOutW(s_hdc, 1, 0, &wch, 1);
+
+    int min_x = 12, max_x = -1;
+    for (int y = 0; y < 12; ++y) {
+        for (int x = 0; x < 12; ++x) {
+            const uint32_t v = s_bits[y * 16 + x] & 0xFFu;
+            if (v >= 96u) {
+                out.px[y][x] = 3u;
+                if (x < min_x) min_x = x;
+                if (x > max_x) max_x = x;
+            }
+        }
+    }
+    if (max_x >= min_x) {
+        out.defined = 1;
+        out.x_min = static_cast<uint8_t>(min_x);
+        out.ink_w = static_cast<uint8_t>(max_x - min_x + 1);
+        out.advance = static_cast<uint8_t>(std::min<int>(12, out.ink_w + 1));
+    } else {
+        out.defined = 1;
+        out.x_min = 0;
+        out.ink_w = 0;
+        out.advance = 4;
+    }
+#else
+    out.defined = 1;
+    out.advance = 5;
+#endif
+    g_gdi_glyph_cache.emplace(cp, out);
+    return true;
+}
 
 static HostGlyphCell g_cyr_cells[256] = {};
 static uint32_t g_cyrillic_sheet_va = 0;
@@ -506,6 +627,14 @@ static int measure_vwf_line_px(const uint8_t* bytes, size_t len) {
             ++i;
             continue;
         }
+        uint32_t ucp = 0;
+        if (decode_esc_unicode(bytes, len, i, ucp)) {
+            HostGlyphCell hc;
+            fetch_unicode_glyph_cell(ucp, hc);
+            px += hc.advance;
+            i += 4;
+            continue;
+        }
         HostGlyphCell hc;
         fetch_any_glyph_cell(c, hc);
         px += hc.advance;
@@ -576,8 +705,7 @@ static int override_ft_get_glyph(CPUState* cpu) {
 // ---------------------------------------------------------------------------
 struct TransPair {
     std::string en;
-    std::string ru;
-    std::string uk;
+    std::array<std::string, kTapcLangCount - 1> tr; // 0=ru, 1=uk, 2=fr, 3=de, 4=it, 5=es, 6=pl, 7=zh_tw, 8=zh_cn, 9=ko
 };
 
 static std::mutex g_trans_mtx;
@@ -631,11 +759,12 @@ static std::vector<fs::path> candidate_roots() {
     return roots;
 }
 
-static void insert_translation_entry(const std::string& hash_hex,
-                                     const std::string& en,
-                                     const std::string& ru,
-                                     const std::string& uk) {
-    if (ru.empty() && uk.empty()) return;
+static void insert_translation_lang(const std::string& hash_hex,
+                                    const std::string& en,
+                                    int lang_id,
+                                    const std::string& val) {
+    if (lang_id <= 0 || lang_id >= kTapcLangCount || val.empty()) return;
+    const int ti = lang_id - 1;
     const std::string raw_en = decode_button_tokens_raw(en);
     uint64_t h = 0;
     if (hash_hex.size() == 16) {
@@ -649,16 +778,22 @@ static void insert_translation_entry(const std::string& hash_hex,
     if (h != 0) {
         auto& dst = g_trans_by_hash[h];
         if (!en.empty()) dst.en = en;
-        if (!ru.empty()) dst.ru = ru;
-        if (!uk.empty()) dst.uk = uk;
+        dst.tr[ti] = val;
     }
     if (!raw_en.empty()) {
         const uint64_t h_exact = fnv1a_64_str(raw_en);
         auto& dst2 = g_trans_by_hash[h_exact];
         if (dst2.en.empty()) dst2.en = en;
-        if (!ru.empty()) dst2.ru = ru;
-        if (!uk.empty()) dst2.uk = uk;
+        dst2.tr[ti] = val;
     }
+}
+
+static void insert_translation_entry(const std::string& hash_hex,
+                                     const std::string& en,
+                                     const std::string& ru,
+                                     const std::string& uk) {
+    if (!ru.empty()) insert_translation_lang(hash_hex, en, 1, ru);
+    if (!uk.empty()) insert_translation_lang(hash_hex, en, 2, uk);
 }
 
 static void seed_builtin_party_names_locked() {
@@ -696,8 +831,8 @@ static void seed_builtin_party_names_locked() {
         const uint64_t h = fnv1a_64_str(n.en);
         auto& dst = g_trans_by_hash[h];
         if (dst.en.empty()) dst.en = n.en;
-        dst.ru = n.ru;
-        dst.uk = n.uk;
+        dst.tr[0] = n.ru;
+        dst.tr[1] = n.uk;
     }
 }
 
@@ -786,15 +921,23 @@ static void parse_tsv_translations_file(const fs::path& p) {
         return cols;
     };
     const auto hcols = split_tab(header);
-    int idx_hash = -1, idx_en = -1, idx_ru = -1, idx_uk = -1;
+    int idx_hash = -1, idx_en = -1;
+    std::array<int, kTapcLangCount - 1> idx_lang;
+    idx_lang.fill(-1);
+    bool any_lang_col = false;
     for (size_t i = 0; i < hcols.size(); ++i) {
         std::string k = trim_ascii(hcols[i]);
         if (k == "hash") idx_hash = static_cast<int>(i);
         else if (k == "en") idx_en = static_cast<int>(i);
-        else if (k == "ru") idx_ru = static_cast<int>(i);
-        else if (k == "uk") idx_uk = static_cast<int>(i);
+        else {
+            const int lid = tapc_lang_code_to_id(k.c_str());
+            if (lid > 0) {
+                idx_lang[lid - 1] = static_cast<int>(i);
+                any_lang_col = true;
+            }
+        }
     }
-    if (idx_ru < 0 && idx_uk < 0) return;
+    if (!any_lang_col) return;
 
     std::string line;
     while (std::getline(fp, line)) {
@@ -804,7 +947,14 @@ static void parse_tsv_translations_file(const fs::path& p) {
             if (idx < 0 || static_cast<size_t>(idx) >= cols.size()) return "";
             return unescape_string(cols[static_cast<size_t>(idx)]);
         };
-        insert_translation_entry(get_col(idx_hash), get_col(idx_en), get_col(idx_ru), get_col(idx_uk));
+        const std::string h_str = get_col(idx_hash);
+        const std::string en_str = get_col(idx_en);
+        for (int ti = 0; ti < kTapcLangCount - 1; ++ti) {
+            if (idx_lang[ti] >= 0) {
+                const std::string v = get_col(idx_lang[ti]);
+                if (!v.empty()) insert_translation_lang(h_str, en_str, ti + 1, v);
+            }
+        }
     }
 }
 
@@ -850,14 +1000,14 @@ static void maybe_reload_translations_locked(bool force = false) {
 }
 
 static std::string lookup_ui_phrase(const char* en_key, const char* lang) {
-    if (!lang || !*lang || std::strcmp(lang, "en") == 0) return en_key;
+    const int lid = tapc_lang_code_to_id(lang);
+    if (lid <= 0) return en_key;
     std::lock_guard<std::mutex> lk(g_trans_mtx);
     maybe_reload_translations_locked();
     const uint64_t h = fnv1a_64_str(en_key);
     auto it = g_trans_by_hash.find(h);
-    if (it != g_trans_by_hash.end()) {
-        if (std::strcmp(lang, "ru") == 0 && !it->second.ru.empty()) return it->second.ru;
-        if (std::strcmp(lang, "uk") == 0 && !it->second.uk.empty()) return it->second.uk;
+    if (it != g_trans_by_hash.end() && !it->second.tr[lid - 1].empty()) {
+        return it->second.tr[lid - 1];
     }
     return en_key;
 }
@@ -886,12 +1036,13 @@ static bool read_guest_printable_string(uint32_t str_va, char* raw_buf, size_t c
     return false;
 }
 
-static std::string lookup_single_line_locked(const char* raw_buf, size_t len, bool is_ru) {
-    if (len == 0) return "";
+static std::string lookup_single_line_locked(const char* raw_buf, size_t len, int lang_id) {
+    if (len == 0 || lang_id <= 0 || lang_id >= kTapcLangCount) return "";
+    const int ti = lang_id - 1;
     const uint64_t h = fnv1a_64(reinterpret_cast<const uint8_t*>(raw_buf), len);
     auto it = g_trans_by_hash.find(h);
     if (it != g_trans_by_hash.end()) {
-        const std::string& res = is_ru ? it->second.ru : it->second.uk;
+        const std::string& res = it->second.tr[ti];
         if (!res.empty()) return res;
     }
 
@@ -904,7 +1055,7 @@ static std::string lookup_single_line_locked(const char* raw_buf, size_t len, bo
         const uint64_t ht = fnv1a_64(reinterpret_cast<const uint8_t*>(raw_buf + a), b - a);
         auto it2 = g_trans_by_hash.find(ht);
         if (it2 != g_trans_by_hash.end()) {
-            const std::string& tr = is_ru ? it2->second.ru : it2->second.uk;
+            const std::string& tr = it2->second.tr[ti];
             if (!tr.empty()) {
                 const size_t lead_sp  = a;
                 const size_t trail_sp = len - b;
@@ -948,7 +1099,7 @@ static std::string lookup_single_line_locked(const char* raw_buf, size_t len, bo
                 const uint64_t hl = fnv1a_64(reinterpret_cast<const uint8_t*>(raw_buf + a), l_end - a);
                 auto itl = g_trans_by_hash.find(hl);
                 if (itl != g_trans_by_hash.end()) {
-                    const std::string& ltr = is_ru ? itl->second.ru : itl->second.uk;
+                    const std::string& ltr = itl->second.tr[ti];
                     if (!ltr.empty()) {
                         const std::string prefix = (a > 0) ? std::string(a, ' ') : "";
                         const int target_px = static_cast<int>(r_start) * 6;
@@ -970,13 +1121,12 @@ static std::string lookup_guest_translation(const char* raw_buf, size_t len, con
     if (record_capture && len >= 2 && g_live_captured.size() < 35000 && g_live_captured.find(h) == g_live_captured.end()) {
         g_live_captured.emplace(h, std::string(raw_buf, len));
     }
-    const bool is_ru = (std::strcmp(lang_buf, "ru") == 0);
-    const bool is_uk = (std::strcmp(lang_buf, "uk") == 0);
-    if (!is_ru && !is_uk) {
+    const int lang_id = tapc_lang_code_to_id(lang_buf);
+    if (lang_id <= 0) {
         return "";
     }
 
-    std::string direct = lookup_single_line_locked(raw_buf, len, is_ru);
+    std::string direct = lookup_single_line_locked(raw_buf, len, lang_id);
     if (!direct.empty()) {
         return direct;
     }
@@ -990,7 +1140,7 @@ static std::string lookup_guest_translation(const char* raw_buf, size_t len, con
         while (pos <= len) {
             size_t nl = sv.find('\n', pos);
             size_t seg_len = (nl == std::string_view::npos) ? (len - pos) : (nl - pos);
-            std::string sub = lookup_single_line_locked(raw_buf + pos, seg_len, is_ru);
+            std::string sub = lookup_single_line_locked(raw_buf + pos, seg_len, lang_id);
             if (!sub.empty()) {
                 any_hit = true;
                 rebuilt += sub;
@@ -1012,7 +1162,7 @@ static std::string lookup_guest_translation(const char* raw_buf, size_t len, con
 static void sync_string_slots_for_lang(const char* lang_buf) {
     ensure_guest_arenas_initialized();
     if (g_slot_arena_va == 0) return;
-    const bool is_loc = (std::strcmp(lang_buf, "ru") == 0 || std::strcmp(lang_buf, "uk") == 0);
+    const bool is_loc = tapc_is_localized_lang(lang_buf);
     for (uint32_t s = 0; s < 10u; ++s) {
         const uint32_t cur_va = psx_mod_read_word(0x8005BC08u + s * 4u);
         if (cur_va != 0 && (cur_va >> 24) != 0x9Fu) {
@@ -1055,7 +1205,7 @@ static int override_ft_set_string_slot(CPUState* cpu) {
     func_override_call_original(cpu);
     char lang_buf[32] = {};
     text_xlate_get_language(lang_buf, sizeof(lang_buf));
-    if (std::strcmp(lang_buf, "ru") == 0 || std::strcmp(lang_buf, "uk") == 0) {
+    if (tapc_is_localized_lang(lang_buf)) {
         sync_string_slots_for_lang(lang_buf);
     }
     return 1;
@@ -1151,7 +1301,7 @@ static std::string wrap_encoded_multiline(const std::string& encoded, int max_px
 static int override_ft_strlen_visible(CPUState* cpu) {
     char lang_buf[32] = {};
     text_xlate_get_language(lang_buf, sizeof(lang_buf));
-    if (std::strcmp(lang_buf, "ru") != 0 && std::strcmp(lang_buf, "uk") != 0) {
+    if (!tapc_is_localized_lang(lang_buf)) {
         return 0;
     }
 
@@ -1223,7 +1373,7 @@ static int override_ft_strlen_visible(CPUState* cpu) {
 static int override_ft_parse_line(CPUState* cpu) {
     char lang_buf[32] = {};
     text_xlate_get_language(lang_buf, sizeof(lang_buf));
-    if (std::strcmp(lang_buf, "ru") != 0 && std::strcmp(lang_buf, "uk") != 0) {
+    if (!tapc_is_localized_lang(lang_buf)) {
         return 0;
     }
     // In 0x800205D8, `v0` (gpr[2]) holds `sp + 16` (`s0` — on PS1 Scratchpad `0x1F8003xx`!),
@@ -1245,7 +1395,7 @@ static int override_ft_parse_line(CPUState* cpu) {
 static int override_ft_rasterize_vram(CPUState* cpu) {
     char lang_buf[32] = {};
     text_xlate_get_language(lang_buf, sizeof(lang_buf));
-    if (std::strcmp(lang_buf, "ru") != 0 && std::strcmp(lang_buf, "uk") != 0) {
+    if (!tapc_is_localized_lang(lang_buf)) {
         return 0;
     }
 
@@ -1341,7 +1491,14 @@ static int override_ft_rasterize_vram(CPUState* cpu) {
             continue;
         }
         HostGlyphCell hc;
-        fetch_any_glyph_cell(c, hc);
+        uint32_t ucp = 0;
+        if (decode_esc_unicode(line_bytes, line_len, i, ucp)) {
+            fetch_unicode_glyph_cell(ucp, hc);
+            i += 4;
+        } else {
+            fetch_any_glyph_cell(c, hc);
+            ++i;
+        }
         if (cur_x + hc.advance >= 760) break;
         for (int y = 0; y < 12; ++y) {
             for (int gx = 0; gx < hc.ink_w; ++gx) {
@@ -1352,7 +1509,6 @@ static int override_ft_rasterize_vram(CPUState* cpu) {
             }
         }
         cur_x += hc.advance;
-        ++i;
     }
 
     const int used_px = (cur_x > 0) ? (cur_x - 1) : 0;
@@ -1510,7 +1666,7 @@ static int override_ft_draw_poly_ft4(CPUState* cpu) {
 
     char lang_buf[32] = {};
     text_xlate_get_language(lang_buf, sizeof(lang_buf));
-    if (std::strcmp(lang_buf, "ru") != 0 && std::strcmp(lang_buf, "uk") != 0) {
+    if (!tapc_is_localized_lang(lang_buf)) {
         return 0;
     }
 
@@ -1599,7 +1755,7 @@ struct TitlePackRec {
     uint16_t vx = 0, vy = 0, vw = 0, vh = 0;
     std::vector<uint8_t> raw;
 };
-static std::vector<TitlePackRec> g_title_packs[3]; // 0=en, 1=ru, 2=uk
+static std::vector<TitlePackRec> g_title_packs[kTapcLangCount];
 static uint32_t g_status_ani_va = 0;
 
 static std::mutex g_tex_mtx;
@@ -1718,10 +1874,10 @@ static void ensure_ui_tex_blobs_loaded_locked() {
             }
         }
     }
-    const char* pack_names[3] = {"title_pc_pack_en.bin", "title_pc_pack_ru.bin", "title_pc_pack_uk.bin"};
-    for (int lm = 0; lm < 3; ++lm) {
+    for (int lm = 0; lm < kTapcLangCount; ++lm) {
+        const std::string pack_file = std::string("title_pc_pack_") + kTapcLangCodes[lm] + ".bin";
         for (const auto& r : candidate_roots()) {
-            fs::path p = r / "assets" / pack_names[lm];
+            fs::path p = r / "assets" / pack_file;
             if (!fs::is_regular_file(p, ec)) continue;
             std::ifstream fp(p, std::ios::binary);
             if (!fp) continue;
@@ -1867,8 +2023,9 @@ static void register_resident_tex_locked(uint32_t tex_va) {
 }
 
 static void upload_title_pc_pack_locked(int lang_mode) {
-    const int idx = (lang_mode >= 0 && lang_mode < 3) ? lang_mode : 0;
-    for (const auto& rec : g_title_packs[idx]) {
+    const int idx = (lang_mode >= 0 && lang_mode < kTapcLangCount) ? lang_mode : 0;
+    const auto& vec = g_title_packs[idx].empty() ? g_title_packs[0] : g_title_packs[idx];
+    for (const auto& rec : vec) {
         upload_host_vram_rect(rec.vx, rec.vy, rec.vw, rec.vh, rec.raw);
     }
 }
@@ -1880,7 +2037,7 @@ static void sync_status_ani_empty_file_y(int lang_mode) {
     if (psx_mod_read_half(g_status_ani_va + 8u) != 622u) return;
     const uint32_t o2_va = psx_mod_read_word(g_status_ani_va + 24u);
     if ((o2_va & 0x1FFFFFFFu) >= 0x001FA000u) return;
-    const int16_t target_fy = (lang_mode == 0) ? 16 : 12;
+    const int16_t target_fy = (lang_mode == 1 || lang_mode == 2) ? 12 : 16;
     for (uint32_t spr_idx : {240u, 523u}) {
         const uint32_t fy_va = o2_va + spr_idx * 12u + 6u;
         const int16_t fx = static_cast<int16_t>(psx_mod_read_half(fy_va - 2u));
@@ -1893,8 +2050,7 @@ static void sync_status_ani_empty_file_y(int lang_mode) {
 static void sync_live_uploaded_tex_if_lang_changed(CPUState* /*cpu*/) {
     char lang_buf[32] = {};
     text_xlate_get_language(lang_buf, sizeof(lang_buf));
-    const int lang_mode = (std::strcmp(lang_buf, "ru") == 0) ? 1 :
-                          (std::strcmp(lang_buf, "uk") == 0) ? 2 : 0;
+    const int lang_mode = tapc_lang_code_to_id(lang_buf);
     if (lang_mode == g_last_synced_tex_lang) return;
 
     std::lock_guard<std::mutex> lk(g_tex_mtx);
@@ -1930,8 +2086,7 @@ static int override_ani_upload_tex(CPUState* cpu) {
         register_resident_tex_locked(tex_va);
         char lang_buf[32] = {};
         text_xlate_get_language(lang_buf, sizeof(lang_buf));
-        lang_mode = (std::strcmp(lang_buf, "ru") == 0) ? 1 :
-                    (std::strcmp(lang_buf, "uk") == 0) ? 2 : 0;
+        lang_mode = tapc_lang_code_to_id(lang_buf);
         g_last_synced_tex_lang = lang_mode;
         for (const auto& e : g_ui_tex_table) {
             if (e.bound_orig_va == tex_va && std::strcmp(e.filename, "taitoru.tex") == 0) {
@@ -1958,8 +2113,7 @@ static int override_ani_bind(CPUState* cpu) {
         register_resident_tex_locked(tex_va);
         char lang_buf[32] = {};
         text_xlate_get_language(lang_buf, sizeof(lang_buf));
-        lang_mode = (std::strcmp(lang_buf, "ru") == 0) ? 1 :
-                    (std::strcmp(lang_buf, "uk") == 0) ? 2 : 0;
+        lang_mode = tapc_lang_code_to_id(lang_buf);
     }
     func_override_call_original(cpu);
     if (ani_va != 0 && (ani_va & 0x1FFFFFFFu) < 0x00200000u &&
@@ -1984,8 +2138,7 @@ static int override_ani_load_cell_block(CPUState* cpu) {
 
     char lang_buf[32] = {};
     text_xlate_get_language(lang_buf, sizeof(lang_buf));
-    const int lang_mode = (std::strcmp(lang_buf, "ru") == 0) ? 1 :
-                          (std::strcmp(lang_buf, "uk") == 0) ? 2 : 0;
+    const int lang_mode = tapc_lang_code_to_id(lang_buf);
 
     std::lock_guard<std::mutex> lk(g_tex_mtx);
     ensure_ui_tex_blobs_loaded_locked();
@@ -2005,7 +2158,7 @@ static int override_ani_load_cell_block(CPUState* cpu) {
         mb.last_vx = target_vx;
         mb.last_vy = target_vy;
 
-        if (lang_mode == 0) {
+        if (lang_mode != 1 && lang_mode != 2) {
             return 0;
         }
 
@@ -2164,7 +2317,7 @@ static bool map_sprt_char_uv(uint8_t c, uint8_t& u, uint8_t& v, int& adv) {
 static int override_sprt_draw_string(CPUState* cpu) {
     char lang_buf[32] = {};
     text_xlate_get_language(lang_buf, sizeof(lang_buf));
-    if (std::strcmp(lang_buf, "ru") != 0 && std::strcmp(lang_buf, "uk") != 0) {
+    if (!tapc_is_localized_lang(lang_buf)) {
         return 0;
     }
 
@@ -2550,8 +2703,8 @@ static int export_all_game_text_live() {
                 std::string ru, uk;
                 auto it = g_trans_by_hash.find(kv.first);
                 if (it != g_trans_by_hash.end()) {
-                    ru = it->second.ru;
-                    uk = it->second.uk;
+                    ru = it->second.tr[0];
+                    uk = it->second.tr[1];
                 }
                 for (auto* s : {&ru, &uk}) {
                     std::string tmp;

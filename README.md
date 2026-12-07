@@ -1,10 +1,10 @@
 # Thousand Arms PC
 
-**A native Windows x64 static recompilation port of the PlayStation 1 classic *Thousand Arms* (Atlus / Red Entertainment, 1998), enhanced with modern visuals, a PlayStation-style Trophy System, PS5-style 100-second Rewind, and complete English, Russian, and Ukrainian localizations.**
+**A native Windows x64 static recompilation port of the PlayStation 1 classic *Thousand Arms* (Atlus / Red Entertainment, 1998), enhanced with modern visuals, Dual Audio (English / Japanese Undub), a PlayStation-style Trophy System, PS5-style 100-second Rewind, and 11-language localization support.**
 
 > **By Santolege (2026/2027)**  
-> Supports **Disc 1 (`SLUS-00845`)** and **Disc 2 (`SLUS-00858`)** — USA release.  
-> **Download Ready-to-Play Windows x64 Build:** [Latest Release (`v1.0.0`)](https://github.com/Santolege/ThousandArmsPC/releases/latest)
+> Supports **Disc 1 (`SLUS-00845`)** and **Disc 2 (`SLUS-00858`)** — USA release (plus optional Japan Disc 1 `SLPS_017.80` & Disc 2 `SLPS_017.81` for Japanese voice acting).  
+> **Download Ready-to-Play Windows x64 Build:** [Latest Release (`v1.1.0`)](https://github.com/Santolege/ThousandArmsPC/releases/latest)
 
 ---
 
@@ -27,11 +27,17 @@
 ### PS5-Style 100-Second Time Rewind
 - **Instant Time Rewind** — Open the bottom-screen rewind strip during gameplay to browse up to **100 seconds** of captured gameplay frames with live thumbnails, scrub to any moment, and resume playing immediately.
 
-### Complete 100% English, Russian & Ukrainian Localization
-- **All 16,745 unique strings** across both discs (`SLUS_008.45` + all 43 `DATA/MAIN.STM` modules: main story, towns, dating events `DATE0..8`, mini-games `MINI00..10`, battles, weapons, spells, items, and system UI) translated into **Russian (`ru`)** and **Ukrainian (`uk`)**.
-- **Custom Proportional VWF Font** — Crisp Cyrillic & Latin variable-width font with dynamic line fitting so dialogue boxes and speaker names never overflow or clip.
-- **Localized `.TEX` UI Graphics & Intertitles** — Translated title screen, memory card screens, pause/loading/battle results/game over graphics, and black-screen story intertitles (`tools/build_localized_ui_tex.py`, packaged in `ThousandArmsPC_Translation_RU_UK.psxmod`).
-- **Instant Language Switching** — Switch between **EN / РУС / УКР** directly in the Launcher header or live in-game via **`F10` -> System -> Language**.
+### Dual Audio (English / Japanese Voice Acting — Undub)
+- **Instant Voice Switcher in the Launcher** — Switch between **English** and **Japanese** voice acting directly from the **Voice audio** card on the Launcher Dashboard (`voice_config.toml`).
+- **Non-Destructive Runtime CD-ROM Redirect** — Simply place your own legally dumped Japanese **Disc 1 (`SLPS_017.80`)** and **Disc 2 (`SLPS_017.81`)** `.cue`/`.bin` images in the same folder as your USA discs. The port automatically detects them (`JP Disc 1 & 2 ready`) and redirects all **~12,700 in-game `.VAG` voice clips** (story, dating, mini-games, battles) and **`MOVIE/S00..S10.STR` anime cutscenes** on the fly — with zero disc patching required.
+
+### 11-Language Localization Support
+- **Supported Languages:** **English**, **Russian**, **Ukrainian**, **French**, **German**, **Italian**, **Spanish**, **Polish**, **Traditional Chinese (`繁體中文`)**, **Simplified Chinese (`简体中文`)**, and **Korean (`한국어`)**.
+- **Two Ways to Switch Language in the Launcher** — Pick any language via the **11 Flag Buttons** strip on the Dashboard or the **Language Dropdown** in the top bar (plus live in-game switching via **`F10` -> System -> Language**).
+- **Custom Proportional VWF & Full Unicode/CJK/Hangul Engine** — Crisp Cyrillic & Latin variable-width font with dynamic Win32 GDI glyph caching for European diacritics, Traditional/Simplified Chinese, and Korean Hangul so dialogue lines never clip or overflow.
+- **Translation Coverage Note:**
+  - **English (Original), Russian (`ru`), and Ukrainian (`uk`)**: **100% full localization** — all 16,745 strings, Title Screen, Launcher UI, and all in-game graphical `.TEX` UI sprites (camp/status/config menus, memory card screens, battle results, loading/pause/game over, and black-screen intertitles).
+  - **French, German, Italian, Spanish, Polish, Traditional Chinese, Simplified Chinese, and Korean**: **Translated dialogues & game text (all 16,745 strings), Launcher UI, and Title Screen (Main Menu)** only — graphical in-game `.TEX` menu sprites remain in English.
 
 ### Hidden `Secrets` Menu (`Ctrl+Shift+T`)
 - Press **`Ctrl + Shift + T`** inside the Launcher to reveal the hidden **Secrets** tab featuring:
@@ -57,7 +63,8 @@ To run **Thousand Arms PC**, you need:
 1. Launch **`Thousand Arms PC.exe`** (from the Release package or after building from source).
 2. In the **Launcher**:
    - Select your **Disc 1** (`SLUS-00845`) and **Disc 2** (`SLUS-00858`) `.cue` files under **Disc Selection**.
-   - Choose your preferred interface & game language (**`EN`** / **`РУС`** / **`УКР`**) at the top of the Launcher.
+   - *(Optional — Japanese Voices / Undub)* Place your legally dumped Japanese **Disc 1 (`SLPS_017.80`)** and **Disc 2 (`SLPS_017.81`)** `.cue`/`.bin` files in the same folder as the USA discs. The Launcher will show **`JP Disc 1 & 2 ready`**, letting you toggle **Voice audio: `English` / `Japanese`**.
+   - Choose your preferred language using either the **11 Flag Buttons** or the **Language Dropdown** at the top of the Launcher.
    - Configure aspect ratio, PGXP, shaders, and controller bindings under **Settings** if desired.
 3. Click **PLAY** (`ГРАТИ` / `ИГРАТЬ`) to start the game!
 

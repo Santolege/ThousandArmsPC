@@ -30,6 +30,7 @@ psxrecomp_add_game_runtime(psx-runtime
     EXTRAS_SOURCES
         "${CMAKE_CURRENT_SOURCE_DIR}/src/tapc_plugin.cpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/tapc_trophies_cheats.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/tapc_undub.cpp"
 )
 
 set_target_properties(psx-runtime PROPERTIES OUTPUT_NAME "Thousand Arms PC")

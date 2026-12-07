@@ -480,9 +480,9 @@ def paint_togaki_card(b: dict, text: str, align: str = "center"):
                     grid[y + 1][gx] = max(3, min(15, idx))
     set_block_4bpp(b, grid)
 
-def render_title_unified_4bpp(text: str, pw: int, ph: int, is_grey: bool, font_h_2x: int = 22) -> bytes:
-    gray = render_gdi_gray(text, pw, ph, font_name="Georgia", weight=700, italic=0,
-                           fixed_font_h_2x=font_h_2x, allow_condense=False)
+def render_title_unified_4bpp(text: str, pw: int, ph: int, is_grey: bool, font_h_2x: int = 22, font_name: str = "Georgia") -> bytes:
+    gray = render_gdi_gray(text, pw, ph, font_name=font_name, weight=700, italic=0,
+                           fixed_font_h_2x=font_h_2x, allow_condense=True)
     grid = [[0] * pw for _ in range(ph)]
     for y in range(ph):
         for x in range(pw):
@@ -809,26 +809,35 @@ def build_title_packs(taitoru_blob: bytes, out_assets: pathlib.Path) -> None:
     credit_4bpp = render_title_unified_4bpp(r"by Santolege (2026\2027)", 176, 14, is_grey=False, font_h_2x=16)
 
     TITLE_STRINGS = {
-        "en": ("PRESS START BUTTON",     "START", "CONTINUE",   "EXIT GAME"),
-        "ru": ("НАЖМИТЕ КНОПКУ START",   "СТАРТ", "ПРОДОЛЖИТЬ", "ВЫХОД ИЗ ИГРЫ"),
-        "uk": ("НАТИСНІТЬ КНОПКУ START", "СТАРТ", "ПРОДОВЖИТИ", "ВИХІД З ГРИ"),
+        "en":    ("PRESS START BUTTON",     "NEW GAME",       "CONTINUE",   "EXIT GAME",      "Georgia"),
+        "ru":    ("НАЖМИТЕ КНОПКУ START",   "СТАРТ",          "ПРОДОЛЖИТЬ", "ВЫХОД ИЗ ИГРЫ",  "Georgia"),
+        "uk":    ("НАТИСНІТЬ КНОПКУ START", "СТАРТ",          "ПРОДОВЖИТИ", "ВИХІД З ГРИ",    "Georgia"),
+        "fr":    ("APPUYEZ SUR START",      "NOUVELLE PARTIE","CONTINUER",  "QUITTER LE JEU", "Georgia"),
+        "de":    ("DRÜCKE START",           "NEUES SPIEL",    "FORTSETZEN", "SPIEL BEENDEN",  "Georgia"),
+        "it":    ("PREMI IL TASTO START",   "NUOVA PARTITA",  "CONTINUA",   "ESCI DAL GIOCO", "Georgia"),
+        "es":    ("PULSA EL BOTÓN START",   "NUEVA PARTIDA",  "CONTINUAR",  "SALIR DEL JUEGO","Georgia"),
+        "pl":    ("NACIŚNIJ PRZYCISK START","NOWA GRA",       "KONTYNUUJ",  "WYJDŹ Z GRY",    "Georgia"),
+        "zh_tw": ("請按 START 鍵",          "開始新遊戲",      "繼續遊戲",    "退出遊戲",        "Microsoft YaHei"),
+        "zh_cn": ("请按 START 键",          "开始新游戏",      "继续游戏",    "退出游戏",        "Microsoft YaHei"),
+        "ko":    ("START 버튼을 누르세요",   "새 게임",         "이어하기",    "게임 종료",       "Malgun Gothic"),
     }
 
     # Pack format (`TAPC`, little-endian):
     #   magic[4] = b"TAPC", u32 count
     #   followed by `count` records: u16 vx, vy, vw, vh; u32 byte_len; raw[byte_len]
     # All placed cleanly inside unused TPage (11, 1) -> vx=704, vy=256..415!
-    for lang, (s_press, s_start, s_cont, s_exit) in TITLE_STRINGS.items():
+    for lang, (s_press, s_start, s_cont, s_exit, fname) in TITLE_STRINGS.items():
+        fh = 22 if fname == "Georgia" else 24
         recs = [
-            (704, 256, 42, 40, pc_8bpp),                                                   # 8bpp PC plaque (84x40)
-            (704, 298, 44, 14, credit_4bpp),                                               # 4bpp credit (176x14)
-            (704, 314, 60, 16, render_title_unified_4bpp(s_press, 240, 16, False, 21)),    # 4bpp PRESS START (240x16)
-            (704, 332, 44, 16, render_title_unified_4bpp(s_start, 176, 16, False, 22)),    # 4bpp START black
-            (704, 348, 44, 16, render_title_unified_4bpp(s_start, 176, 16, True,  22)),    # 4bpp START grey
-            (704, 364, 44, 16, render_title_unified_4bpp(s_cont,  176, 16, False, 22)),    # 4bpp CONTINUE black
-            (704, 380, 44, 16, render_title_unified_4bpp(s_cont,  176, 16, True,  22)),    # 4bpp CONTINUE grey
-            (704, 396, 44, 16, render_title_unified_4bpp(s_exit,  176, 16, False, 22)),    # 4bpp EXIT GAME black
-            (704, 412, 44, 16, render_title_unified_4bpp(s_exit,  176, 16, True,  22)),    # 4bpp EXIT GAME grey
+            (704, 256, 42, 40, pc_8bpp),                                                         # 8bpp PC plaque (84x40)
+            (704, 298, 44, 14, credit_4bpp),                                                     # 4bpp credit (176x14)
+            (704, 314, 60, 16, render_title_unified_4bpp(s_press, 240, 16, False, 21, fname)),   # 4bpp PRESS START (240x16)
+            (704, 332, 44, 16, render_title_unified_4bpp(s_start, 176, 16, False, fh, fname)),   # 4bpp START black
+            (704, 348, 44, 16, render_title_unified_4bpp(s_start, 176, 16, True,  fh, fname)),   # 4bpp START grey
+            (704, 364, 44, 16, render_title_unified_4bpp(s_cont,  176, 16, False, fh, fname)),   # 4bpp CONTINUE black
+            (704, 380, 44, 16, render_title_unified_4bpp(s_cont,  176, 16, True,  fh, fname)),   # 4bpp CONTINUE grey
+            (704, 396, 44, 16, render_title_unified_4bpp(s_exit,  176, 16, False, fh, fname)),   # 4bpp EXIT GAME black
+            (704, 412, 44, 16, render_title_unified_4bpp(s_exit,  176, 16, True,  fh, fname)),   # 4bpp EXIT GAME grey
         ]
         blob = bytearray(b"TAPC")
         blob.extend(struct.pack("<I", len(recs)))

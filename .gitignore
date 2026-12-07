@@ -31,6 +31,7 @@ saves/
 *.mcr
 *.srm
 cheats.toml
+voice_config.toml
 game_options.toml
 
 # OS / IDE / Python junk

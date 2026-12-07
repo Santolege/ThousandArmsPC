@@ -14,6 +14,7 @@
  */
 
 #include "tapc_trophies_cheats.h"
+#include "tapc_undub.h"
 #include "../../thousand-arms-recomp/recomp-ui-src/src/common/launcher_i18n.h"
 
 #include "host_osd.h"
@@ -573,6 +574,7 @@ static int tapc_trophies_debug_cmd(const char* args, char* reply, int cap) {
 }
 
 PSX_MOD_CONSTRUCTOR(tapc_register_trophies_cmd) {
+    tapc_undub_init();
     (void)psx_mod_register_command("tapc_trophies", tapc_trophies_debug_cmd);
     static const TapcLauncherBridge kBridge = {
         tapc_trophies_count,
@@ -587,6 +589,10 @@ PSX_MOD_CONSTRUCTOR(tapc_register_trophies_cmd) {
         tapc_cheats_count,
         tapc_cheat_get_info,
         tapc_cheat_set_enabled,
+        tapc_voice_get_japanese,
+        tapc_voice_set_japanese,
+        tapc_voice_hint_us_disc_path,
+        tapc_voice_jp_discs_available,
     };
     launcher_tapc_register_bridge(&kBridge);
 }
