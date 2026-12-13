@@ -14,6 +14,7 @@
  */
 
 #include "tapc_trophies_cheats.h"
+#include "tapc_editor_mod.h"
 #include "tapc_undub.h"
 #include "../../thousand-arms-recomp/recomp-ui-src/src/common/launcher_i18n.h"
 
@@ -602,6 +603,7 @@ PSX_MOD_CONSTRUCTOR(tapc_register_trophies_cmd) {
 extern "C" {
 
 void tapc_trophies_cheats_reset(void) {
+    tapc_editor_mod_init();
     std::lock_guard<std::mutex> lk(g_mtx);
     ensure_cheats_loaded_locked();
     g_tick_counter = 0;
@@ -648,6 +650,7 @@ void tapc_trophies_cheats_tick(void) {
     }
 
     apply_active_cheats_in_ram();
+    tapc_editor_mod_vblank_tick();
     if ((g_tick_counter % 15u) == 0u) {
         evaluate_live_ram_trophies();
     }

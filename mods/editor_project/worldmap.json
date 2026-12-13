@@ -1,0 +1,248 @@
+{
+  "pins": [
+    {
+      "id": "pin_kant",
+      "name": "Кант (Kant)",
+      "location_id": "loc_kant",
+      "x": 2824,
+      "y": 51,
+      "z": -1968,
+      "type": "town",
+      "unlocked": true,
+      "flag": 0
+    },
+    {
+      "id": "pin_boiz",
+      "name": "Бойзби (Boyzby)",
+      "location_id": "loc_boiz",
+      "x": 2288,
+      "y": 50,
+      "z": -1525,
+      "type": "town",
+      "unlocked": true,
+      "flag": 0
+    },
+    {
+      "id": "pin_tradguld",
+      "name": "Традгульд (Tradguld)",
+      "location_id": "loc_trad",
+      "x": 3070,
+      "y": 50,
+      "z": -1683,
+      "type": "town",
+      "unlocked": true,
+      "flag": 0
+    },
+    {
+      "id": "pin_fort_teve",
+      "name": "Форт Теве (Fort Teve)",
+      "location_id": "loc_trad",
+      "x": 2038,
+      "y": 55,
+      "z": -2275,
+      "type": "dungeon",
+      "unlocked": true,
+      "flag": 0
+    },
+    {
+      "id": "pin_lucent",
+      "name": "Пещера Люсент (Lucent Cave)",
+      "location_id": "loc_trad",
+      "x": 1488,
+      "y": 47,
+      "z": -1588,
+      "type": "dungeon",
+      "unlocked": true,
+      "flag": 0
+    },
+    {
+      "id": "pin_trad_ruin",
+      "name": "Руины Традгульда (Trad2)",
+      "location_id": "loc_trad",
+      "x": 2138,
+      "y": 76,
+      "z": -840,
+      "type": "dungeon",
+      "unlocked": true,
+      "flag": 0
+    },
+    {
+      "id": "pin_sear_port",
+      "name": "Порт Сир (Sear Port)",
+      "location_id": "loc_sear",
+      "x": 955,
+      "y": 40,
+      "z": -1275,
+      "type": "town",
+      "unlocked": true,
+      "flag": 0
+    },
+    {
+      "id": "pin_sear_isle",
+      "name": "Вулканический остров (Sear)",
+      "location_id": "loc_sear",
+      "x": 3435,
+      "y": 73,
+      "z": -1010,
+      "type": "dungeon",
+      "unlocked": false,
+      "flag": 15
+    },
+    {
+      "id": "pin_tokio_pt",
+      "name": "Токио-Пойнт (Tokio Point)",
+      "location_id": "loc_point",
+      "x": 1960,
+      "y": 44,
+      "z": 363,
+      "type": "town",
+      "unlocked": true,
+      "flag": 0
+    },
+    {
+      "id": "pin_juke_pt",
+      "name": "Джук-Пойнт (Juke Point)",
+      "location_id": "loc_point",
+      "x": 3450,
+      "y": 52,
+      "z": 1388,
+      "type": "town",
+      "unlocked": true,
+      "flag": 0
+    },
+    {
+      "id": "pin_bukuro_pt",
+      "name": "Букуро-Пойнт (Bukuro Point)",
+      "location_id": "loc_point",
+      "x": 1413,
+      "y": 50,
+      "z": 2088,
+      "type": "town",
+      "unlocked": true,
+      "flag": 0
+    },
+    {
+      "id": "pin_sinaga_pt",
+      "name": "Синага-Пойнт (Sinaga Point)",
+      "location_id": "loc_point",
+      "x": -338,
+      "y": 44,
+      "z": 2213,
+      "type": "town",
+      "unlocked": true,
+      "flag": 0
+    },
+    {
+      "id": "pin_west_pt",
+      "name": "Западный Пойнт (West Point)",
+      "location_id": "loc_point",
+      "x": 138,
+      "y": 49,
+      "z": 238,
+      "type": "trigger",
+      "unlocked": true,
+      "flag": 0
+    },
+    {
+      "id": "pin_canyon_pt",
+      "name": "Каньон Пойнта (Point Canyon)",
+      "location_id": "loc_point",
+      "x": 1013,
+      "y": 55,
+      "z": 1085,
+      "type": "dungeon",
+      "unlocked": false,
+      "flag": 20
+    },
+    {
+      "id": "pin_plat_pt",
+      "name": "Плато Пойнта (Point Plateau)",
+      "location_id": "loc_point",
+      "x": 888,
+      "y": 48,
+      "z": 735,
+      "type": "dungeon",
+      "unlocked": false,
+      "flag": 20
+    },
+    {
+      "id": "pin_lang_dock",
+      "name": "Порт Лэнгауд (Триггер)",
+      "location_id": "loc_point",
+      "x": 2123,
+      "y": 37,
+      "z": 238,
+      "type": "trigger",
+      "unlocked": true,
+      "flag": 0
+    },
+    {
+      "id": "pin_fear",
+      "name": "Замок Страха (Fear)",
+      "location_id": "loc_fear",
+      "x": -2525,
+      "y": 45,
+      "z": 1323,
+      "type": "dungeon",
+      "unlocked": false,
+      "flag": 25
+    },
+    {
+      "id": "pin_mori_s",
+      "name": "Лес Мори — Юг (Mori South)",
+      "location_id": "loc_mori",
+      "x": -2165,
+      "y": 53,
+      "z": 725,
+      "type": "dungeon",
+      "unlocked": true,
+      "flag": 0
+    },
+    {
+      "id": "pin_mori_n",
+      "name": "Лес Мори — Север (Mori North)",
+      "location_id": "loc_mori",
+      "x": -2185,
+      "y": 48,
+      "z": -93,
+      "type": "dungeon",
+      "unlocked": true,
+      "flag": 0
+    },
+    {
+      "id": "pin_myst",
+      "name": "Мистические руины (Myst)",
+      "location_id": "loc_myst",
+      "x": -2335,
+      "y": 55,
+      "z": -593,
+      "type": "dungeon",
+      "unlocked": false,
+      "flag": 10
+    },
+    {
+      "id": "pin_dianova",
+      "name": "Дианова (Dianova)",
+      "location_id": "loc_dianova",
+      "x": -1538,
+      "y": 51,
+      "z": -1428,
+      "type": "town",
+      "unlocked": false,
+      "flag": 30
+    },
+    {
+      "id": "pin_fortress",
+      "name": "Летающая крепость (Dark Fort)",
+      "location_id": "loc_dianova",
+      "x": -497,
+      "y": 65,
+      "z": -1578,
+      "type": "special",
+      "unlocked": false,
+      "flag": 30
+    }
+  ],
+  "tile_prefix": "AA.TMD",
+  "coords_v": 4
+}

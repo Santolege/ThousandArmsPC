@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "name": "Heal Herb (Трава лечения)",
+    "category": "item",
+    "power": 50,
+    "price": 30,
+    "qty": 5,
+    "give_in_ram": false,
+    "desc": "Восстанавливает 50 HP одному союзнику."
+  },
+  {
+    "id": 2,
+    "name": "Magic Water (Магическая вода)",
+    "category": "item",
+    "power": 30,
+    "price": 80,
+    "qty": 3,
+    "give_in_ram": false,
+    "desc": "Восстанавливает EP."
+  },
+  {
+    "id": 53,
+    "name": "Triumph Diary (Дневник Триумфа)",
+    "category": "key",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Ключевой предмет наследия семьи Мейса."
+  },
+  {
+    "id": 55,
+    "name": "Red Feather (Красное перо)",
+    "category": "key",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Редкий сюжетный предмет."
+  },
+  {
+    "id": 182,
+    "name": "S.Knight (Легендарный меч)",
+    "category": "weapon",
+    "power": 180,
+    "price": 9999,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Легендарное кованое оружие Мейса."
+  },
+  {
+    "id": 183,
+    "name": "Great Axe (Великий топор)",
+    "category": "weapon",
+    "power": 195,
+    "price": 9999,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Мощный двуручный топор."
+  },
+  {
+    "id": 184,
+    "name": "Misame (Мисамэ)",
+    "category": "weapon",
+    "power": 190,
+    "price": 9999,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Легендарная катана."
+  },
+  {
+    "id": 185,
+    "name": "A.Heart (Сердце Ангела)",
+    "category": "weapon",
+    "power": 175,
+    "price": 9999,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Легендарное оружие Содины."
+  },
+  {
+    "id": 186,
+    "name": "GaiaMaul (Молот Геи)",
+    "category": "weapon",
+    "power": 210,
+    "price": 9999,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Легендарный молот Вайны."
+  },
+  {
+    "id": 187,
+    "name": "GaleEpee (Шпага Бури)",
+    "category": "weapon",
+    "power": 185,
+    "price": 9999,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Быстрая легендарная шпага."
+  },
+  {
+    "id": 188,
+    "name": "School Girl (Секретное оружие)",
+    "category": "weapon",
+    "power": 220,
+    "price": 9999,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Секретное кованое оружие."
+  },
+  {
+    "id": 200,
+    "name": "Flame Slash (Огненный разрез)",
+    "category": "spell",
+    "power": 95,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Духовное заклинание огня."
+  }
+]

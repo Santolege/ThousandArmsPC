@@ -959,6 +959,12 @@ static void parse_tsv_translations_file(const fs::path& p) {
 }
 
 static void maybe_reload_translations_locked(bool force = false) {
+#ifdef __ANDROID__
+    /* Avoid periodic Android FUSE directory scans on SDLThread during cutscenes. */
+    if (!force && !g_trans_by_hash.empty()) {
+        return;
+    }
+#endif
     const auto now = std::chrono::steady_clock::now();
     if (!force && g_last_reload_check.time_since_epoch().count() != 0 &&
         std::chrono::duration_cast<std::chrono::milliseconds>(now - g_last_reload_check).count() < 1500) {
@@ -2432,6 +2438,9 @@ static void tapc_session_reset() {
     g_status_ani_va = 0;
     g_sprt_atlas_last_vblank = 0;
     tapc_trophies_cheats_reset();
+#ifdef __ANDROID__
+    ensure_guest_arenas_initialized();
+#endif
 }
 
 static void tapc_vblank_tick() {
@@ -2811,6 +2820,12 @@ PSX_MOD_CONSTRUCTOR(tapc_register_plugin) {
     (void)psx_mod_register_vblank_plugin("tapc.fmv_pgxp_guard", tapc_vblank_tick);
     psx_tapc_set_export_text_handler(export_all_game_text_live);
     (void)psx_mod_register_command("tapc_status", tapc_debug_cmd);
+#ifdef __ANDROID__
+    /* Eagerly allocate Expansion-1 guest arenas before frame 0 so
+     * psx_mod_memory_layout_cookie() stays constant across FMVs, Title Screen,
+     * and gameplay (preventing Rewind / save-state layout-cookie mismatches). */
+    ensure_guest_arenas_initialized();
+#endif
 }
 
 } // namespace

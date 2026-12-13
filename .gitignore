@@ -4,6 +4,7 @@ build-*/
 out/
 *.exe
 *.dll
+!editor/psx_str_native.dll
 *.pdb
 *.lib
 *.obj
@@ -42,3 +43,8 @@ __pycache__/
 *.pyc
 .vscode/
 .vs/
+
+# User-uploaded editor media / overrides
+mods/editor_project/movies/*
+mods/editor_project/overrides/*
+mods/editor_project/tex_overrides/*

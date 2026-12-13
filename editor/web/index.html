@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thousand Arms Studio — Game Editor</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">TA</span>
+      <div>
+        <div class="brand-title">Thousand Arms Studio</div>
+        <div class="brand-sub" id="statusLine" data-i18n="status_loading">Loading disc data...</div>
+      </div>
+    </div>
+    <nav class="tabs" id="mainTabs">
+      <button class="tab active" data-tab="locations" data-i18n="tab_locations">Locations 3D</button>
+      <button class="tab" data-tab="worldmap" data-i18n="tab_worldmap">World Map</button>
+      <button class="tab" data-tab="characters" data-i18n="tab_characters">Characters</button>
+      <button class="tab" data-tab="items" data-i18n="tab_items">Items &amp; Magic</button>
+      <button class="tab" data-tab="dialogues" data-i18n="tab_dialogues">Dialogues</button>
+      <button class="tab" data-tab="quests" data-i18n="tab_quests">Quests &amp; Events</button>
+      <button class="tab" data-tab="textures" data-i18n="tab_textures">Textures .TEX</button>
+      <button class="tab" data-tab="cutscenes" data-i18n="tab_cutscenes">Cutscenes</button>
+      <button class="tab" data-tab="archives" data-i18n="tab_archives">Archives &amp; Mod</button>
+    </nav>
+    <div class="topbar-actions">
+      <div class="lang-switch" id="langSwitch" title="Language">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ru">РУС</button>
+        <button class="lang-btn" data-lang="uk">УКР</button>
+      </div>
+      <button class="btn btn-primary" id="btnSaveAll" data-i18n="btn_save_all">Save Project</button>
+      <button class="btn btn-accent" id="btnLaunchGame" data-i18n="btn_launch_game">Launch Game</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- ==================== 1. LOCATIONS 3D ==================== -->
+    <section class="panel active" id="tab-locations">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <span data-i18n="loc_list_title">Locations</span>
+          <button class="btn btn-sm btn-primary" id="btnAddLocation" data-i18n="btn_add_loc">+ New</button>
+        </div>
+        <div class="list" id="locationList"></div>
+      </aside>
+      <div class="center-stage">
+        <div class="viewport-bar">
+          <span id="locViewportTitle" data-i18n="loc_viewport_title">3D Viewport (.TMD)</span>
+          <div class="row-gap">
+            <select id="locTmdSelect" class="input-sm"></select>
+            <button class="btn btn-sm btn-primary" id="btnToggleTex" data-i18n="btn_tex_on">Textures: ON</button>
+            <button class="btn btn-sm btn-primary" id="btnToggleNpcSprites" data-i18n="btn_npc_sprites_on">NPC Sprites: ON</button>
+            <button class="btn btn-sm" id="btnSnapFloor" data-i18n="btn_snap_floor">Snap to Floor</button>
+            <button class="btn btn-sm" id="btnWireframe" data-i18n="btn_wireframe">Wireframe</button>
+            <button class="btn btn-sm" id="btnResetCam" data-i18n="btn_reset">Reset</button>
+            <button class="btn btn-sm" id="btnExportObj" data-i18n="btn_export_obj">Export .OBJ</button>
+            <button class="btn btn-sm btn-accent" id="btnImportObj" data-i18n="btn_import_obj">Import .OBJ→.TMD</button>
+            <input type="file" id="objFileInput" accept=".obj" class="hidden" />
+          </div>
+        </div>
+        <div class="viewport-wrap">
+          <canvas id="glCanvas"></canvas>
+          <div class="label-overlay" id="glLabels"></div>
+          <div class="viewport-hud" id="glHud" data-i18n="hud_controls_short">LMB: orbit · RMB: pan · Wheel: zoom</div>
+        </div>
+      </div>
+      <aside class="inspector" id="locInspector">
+        <h3 data-i18n="loc_props_title">Location Properties</h3>
+        <div class="form-group"><label data-i18n="lbl_name">Name</label><input id="locName" /></div>
+        <div class="form-row">
+          <div class="form-group"><label data-i18n="lbl_map_id">Map ID</label><input id="locMapId" type="number" /></div>
+          <div class="form-group"><label data-i18n="lbl_type">Type</label>
+            <select id="locType">
+              <option value="town" data-i18n="opt_town">Town</option>
+              <option value="dungeon" data-i18n="opt_dungeon">Dungeon</option>
+              <option value="special" data-i18n="opt_special">Special Zone</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label data-i18n="lbl_stm_archive">.STM Archive</label><input id="locStm" /></div>
+        <div class="form-row">
+          <div class="form-group"><label data-i18n="lbl_spawn_x">Spawn X</label><input id="locSpawnX" type="number" /></div>
+          <div class="form-group"><label>Y</label><input id="locSpawnY" type="number" /></div>
+          <div class="form-group"><label>Z</label><input id="locSpawnZ" type="number" /></div>
+        </div>
+        <div class="form-group"><label data-i18n="lbl_desc">Description</label><textarea id="locDesc" rows="2"></textarea></div>
+
+        <div class="sub-header">
+          <span data-i18n="loc_npcs_title">NPCs &amp; Objects</span>
+          <button class="btn btn-xs btn-primary" id="btnAddLocNpc" data-i18n="btn_add_npc">+ NPC</button>
+        </div>
+        <div id="locNpcList" class="mini-list"></div>
+
+        <div class="sub-header">
+          <span data-i18n="loc_triggers_title">Triggers / Warps</span>
+          <button class="btn btn-xs btn-primary" id="btnAddLocTrigger" data-i18n="btn_add_trigger">+ Trigger</button>
+        </div>
+        <div id="locTriggerList" class="mini-list"></div>
+      </aside>
+    </section>
+
+    <!-- ==================== 2. WORLD MAP (FULL 3D) ==================== -->
+    <section class="panel" id="tab-worldmap">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <span data-i18n="wm_list_title">3D Entrances &amp; Triggers</span>
+          <button class="btn btn-sm btn-primary" id="btnAddPin" data-i18n="btn_add_pin">+ Entrance</button>
+        </div>
+        <div class="list" id="pinList"></div>
+      </aside>
+      <div class="center-stage">
+        <div class="viewport-bar">
+          <span data-i18n="wm_viewport_title">Full 3D World Map (WORLDMAP.STM — all 280 tiles + textures)</span>
+          <div class="row-gap">
+            <button class="btn btn-sm btn-primary" id="btnWmToggleTex" data-i18n="btn_tex_on">Textures: ON</button>
+            <button class="btn btn-sm btn-primary" id="btnWmTogglePins" data-i18n="btn_wm_pins_on">Entrances/Triggers: ON</button>
+            <button class="btn btn-sm" id="btnWmWire" data-i18n="btn_wireframe">Wireframe</button>
+            <button class="btn btn-sm" id="btnWmPlaceHere" data-i18n="btn_wm_place_here">Move to Center</button>
+            <button class="btn btn-sm" id="btnWmReset" data-i18n="btn_wm_reset">Reset Camera</button>
+          </div>
+        </div>
+        <div class="viewport-wrap" id="wm3dWrap">
+          <canvas id="wmGlCanvas"></canvas>
+          <div class="label-overlay" id="wmGlLabels"></div>
+          <div class="viewport-hud" id="wmGlHud" data-i18n="wm_hud_loading">Loading all 280 3D world map tiles...</div>
+        </div>
+      </div>
+      <aside class="inspector">
+        <h3 data-i18n="wm_inspector_title">World Map Entrance / Trigger</h3>
+        <div class="form-group"><label data-i18n="lbl_name">Name</label><input id="pinName" /></div>
+        <div class="form-group"><label data-i18n="lbl_target_loc">Target Location</label><select id="pinLocation"></select></div>
+        <div class="form-row">
+          <div class="form-group"><label>X (3D)</label><input id="pinX" type="number" /></div>
+          <div class="form-group"><label data-i18n="lbl_y_height">Y (height)</label><input id="pinY" type="number" /></div>
+          <div class="form-group"><label>Z (3D)</label><input id="pinZ" type="number" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label data-i18n="lbl_type">Type</label>
+            <select id="pinType">
+              <option value="town" data-i18n="opt_pin_town">Town (entrance)</option>
+              <option value="dungeon" data-i18n="opt_pin_dungeon">Dungeon (entrance)</option>
+              <option value="trigger" data-i18n="opt_pin_trigger">Trigger / Event</option>
+              <option value="special" data-i18n="opt_pin_special">Secret</option>
+            </select>
+          </div>
+          <div class="form-group"><label data-i18n="lbl_unlock_flag">Unlock Flag</label><input id="pinFlag" type="number" /></div>
+        </div>
+        <div class="form-group checkbox-row">
+          <input id="pinUnlocked" type="checkbox" />
+          <label for="pinUnlocked" data-i18n="lbl_pin_unlocked">Unlocked from start</label>
+        </div>
+        <div class="row-gap" style="margin-top:8px;">
+          <button class="btn btn-primary btn-sm" id="btnSaveWm" data-i18n="btn_save_wm">Save World Map</button>
+          <button class="btn btn-danger btn-sm" id="btnDelPin" data-i18n="btn_delete">Delete</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== 3. CHARACTERS ==================== -->
+    <section class="panel" id="tab-characters">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <span data-i18n="char_list_title">Characters &amp; Heroines</span>
+          <button class="btn btn-sm btn-primary" id="btnAddChar" data-i18n="btn_add_new_m">+ New</button>
+        </div>
+        <div class="list" id="charList"></div>
+      </aside>
+      <div class="center-stage pad-stage">
+        <div class="card">
+          <div class="char-header-row">
+            <div class="char-sprite-box"><img id="charSpriteImg" src="/api/char/sprite?slot=0" alt="Sprite" /></div>
+            <div>
+              <h2 id="charEditorTitle" style="margin:0 0 4px;" data-i18n="char_editor_title">Character Editor</h2>
+              <div style="font-size:12px;color:var(--muted);" data-i18n="char_sprite_hint">Original PS1 sprite from DATA/MAIN.STM (CHR*.TEX)</div>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group"><label data-i18n="lbl_char_name">Name</label><input id="charName" /></div>
+            <div class="form-group"><label data-i18n="lbl_role">Role</label>
+              <select id="charRole">
+                <option value="party" data-i18n="opt_role_party">Party Member</option>
+                <option value="heroine" data-i18n="opt_role_heroine">Heroine (Dating)</option>
+                <option value="npc" data-i18n="opt_role_npc">NPC</option>
+                <option value="boss" data-i18n="opt_role_boss">Boss / Enemy</option>
+              </select>
+            </div>
+            <div class="form-group"><label data-i18n="lbl_ram_slot">RAM Slot (0..8)</label><input id="charSlot" type="number" min="0" max="15" /></div>
+            <div class="form-group"><label data-i18n="lbl_chr_sprite">CHR Sprite (0..13)</label><input id="charSpriteId" type="number" min="0" max="13" /></div>
+            <div class="form-group"><label data-i18n="lbl_level">Level (LVL)</label><input id="charLevel" type="number" min="1" max="99" /></div>
+            <div class="form-group"><label>HP / Max HP</label>
+              <div class="form-row"><input id="charHp" type="number" /><input id="charMaxHp" type="number" /></div>
+            </div>
+            <div class="form-group"><label>EP / Max EP</label>
+              <div class="form-row"><input id="charEp" type="number" /><input id="charMaxEp" type="number" /></div>
+            </div>
+            <div class="form-group"><label>ATK</label><input id="charAtk" type="number" /></div>
+            <div class="form-group"><label>DEF</label><input id="charDef" type="number" /></div>
+            <div class="form-group"><label>SPD</label><input id="charSpd" type="number" /></div>
+            <div class="form-group"><label data-i18n="lbl_intimacy">Intimacy (0..9)</label><input id="charIntimacy" type="number" min="0" max="9" /></div>
+          </div>
+          <div class="form-group"><label data-i18n="lbl_bio">Biography / Notes</label><textarea id="charBio" rows="3"></textarea></div>
+          <div class="form-group checkbox-row">
+            <input id="charOverrideRam" type="checkbox" />
+            <label for="charOverrideRam" data-i18n="lbl_override_ram">Apply these stats to game RAM in real time (when mod is active)</label>
+          </div>
+          <div class="row-gap" style="margin-top:12px;">
+            <button class="btn btn-primary" id="btnSaveChars" data-i18n="btn_apply_save">Apply &amp; Save</button>
+            <button class="btn btn-danger" id="btnDelChar" data-i18n="btn_delete">Delete</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. DIALOGUES ==================== -->
+    <section class="panel" id="tab-dialogues">
+      <div class="full-col">
+        <div class="toolbar">
+          <input id="dlgSearch" class="input-grow" data-i18n-placeholder="ph_dlg_search" placeholder="Search all 16,745+ dialogues (EN / RU / UK / hash)..." />
+          <select id="dlgModule" class="input-sm"><option value="" data-i18n="opt_all_modules">All Modules</option></select>
+          <label class="checkbox-inline"><input type="checkbox" id="dlgOnlyEdited" /> <span data-i18n="lbl_only_edited">Edited only</span></label>
+          <button class="btn btn-sm btn-primary" id="btnNewDialogue" data-i18n="btn_new_dlg">+ New Dialogue</button>
+        </div>
+        <div class="split-2">
+          <div class="table-wrap">
+            <div class="list" id="dlgList"></div>
+            <div class="pager">
+              <button class="btn btn-xs" id="dlgPrev" data-i18n="btn_prev">← Prev</button>
+              <span id="dlgPageInfo">1 / 1</span>
+              <button class="btn btn-xs" id="dlgNext" data-i18n="btn_next">Next →</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 data-i18n="dlg_editor_title">Edit Dialogue Line</h3>
+            <div class="form-row">
+              <div class="form-group"><label>Hash</label><input id="dlgHash" readonly /></div>
+              <div class="form-group"><label data-i18n="lbl_module">Module</label><input id="dlgMod" /></div>
+            </div>
+            <div class="form-group"><label>English (Original)</label><textarea id="dlgEn" rows="3"></textarea></div>
+            <div class="form-group"><label>Русский (RU)</label><textarea id="dlgRu" rows="3"></textarea></div>
+            <div class="form-group"><label>Українська (UK)</label><textarea id="dlgUk" rows="3"></textarea></div>
+            <div class="ps1-preview">
+              <div class="ps1-preview-title" data-i18n="dlg_preview_title">PS1 Dialogue Box Preview:</div>
+              <div class="ps1-box" id="dlgPreviewBox" data-i18n="dlg_preview_placeholder">Select a line on the left...</div>
+            </div>
+            <button class="btn btn-primary" id="btnSaveDlg" style="margin-top:10px;" data-i18n="btn_save_dlg">Save Line</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. QUESTS & EVENTS ==================== -->
+    <section class="panel" id="tab-quests">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <span data-i18n="quest_list_title">Quests &amp; Events</span>
+          <button class="btn btn-sm btn-primary" id="btnAddQuest" data-i18n="btn_add_new_m">+ New</button>
+        </div>
+        <div class="list" id="questList"></div>
+      </aside>
+      <div class="center-stage pad-stage">
+        <div class="card">
+          <h2 data-i18n="quest_editor_title">Quests &amp; Events Builder</h2>
+          <div class="form-grid-2">
+            <div class="form-group"><label data-i18n="lbl_quest_title">Quest / Event Title</label><input id="qTitle" /></div>
+            <div class="form-group checkbox-row" style="align-self:end;">
+              <input id="qEnabled" type="checkbox" />
+              <label for="qEnabled" data-i18n="lbl_quest_enabled">Active in game</label>
+            </div>
+            <div class="form-group"><label data-i18n="lbl_trigger_type">Trigger Condition</label>
+              <select id="qTriggerType">
+                <option value="hotkey" data-i18n="opt_trig_hotkey">Hotkey (e.g. F11)</option>
+                <option value="location_enter" data-i18n="opt_trig_loc">Enter Location (Map ID)</option>
+                <option value="story_flag" data-i18n="opt_trig_flag">Story Flag (RAM)</option>
+                <option value="min_gp" data-i18n="opt_trig_gp">Minimum Gold (GP)</option>
+              </select>
+            </div>
+            <div class="form-group"><label data-i18n="lbl_trigger_val">Trigger Value</label><input id="qTriggerVal" placeholder="F11 / map_id / flag" /></div>
+          </div>
+          <div class="form-group"><label data-i18n="lbl_quest_desc">Quest Description</label><textarea id="qDesc" rows="2"></textarea></div>
+
+          <div class="sub-header">
+            <span data-i18n="quest_actions_title">Action Chain on Trigger</span>
+            <button class="btn btn-xs btn-primary" id="btnAddAction" data-i18n="btn_add_action">+ Add Action</button>
+          </div>
+          <div id="qActionList" class="mini-list"></div>
+
+          <div class="row-gap" style="margin-top:14px;">
+            <button class="btn btn-primary" id="btnSaveQuests" data-i18n="btn_save_quests">Save Quests &amp; Events</button>
+            <button class="btn btn-danger" id="btnDelQuest" data-i18n="btn_del_quest">Delete Quest</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3B. ITEMS, WEAPONS & SPELLS ==================== -->
+    <section class="panel" id="tab-items">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <span data-i18n="item_list_title">Items / Weapons</span>
+          <button class="btn btn-sm btn-primary" id="btnAddItem" data-i18n="btn_add_new_m">+ New</button>
+        </div>
+        <div class="list" id="itemList"></div>
+      </aside>
+      <div class="center-stage pad-stage">
+        <div class="card">
+          <h2 data-i18n="item_editor_title">Items, Weapons &amp; Spells Editor</h2>
+          <div class="form-grid-2">
+            <div class="form-group"><label data-i18n="lbl_name">Name</label><input id="itName" /></div>
+            <div class="form-group"><label data-i18n="lbl_category">Category</label>
+              <select id="itCat">
+                <option value="weapon" data-i18n="opt_cat_weapon">Weapon</option>
+                <option value="item" data-i18n="opt_cat_item">Item</option>
+                <option value="key" data-i18n="opt_cat_key">Key Item</option>
+                <option value="spell" data-i18n="opt_cat_spell">Spell</option>
+              </select>
+            </div>
+            <div class="form-group"><label data-i18n="lbl_game_id">Game ID (0..255)</label><input id="itId" type="number" min="0" max="255" /></div>
+            <div class="form-group"><label data-i18n="lbl_power">Power / Effect</label><input id="itPower" type="number" /></div>
+            <div class="form-group"><label data-i18n="lbl_price">Price (GP)</label><input id="itPrice" type="number" /></div>
+            <div class="form-group"><label data-i18n="lbl_qty">Grant Quantity</label><input id="itQty" type="number" min="1" max="99" /></div>
+          </div>
+          <div class="form-group"><label data-i18n="lbl_desc">Description</label><textarea id="itDesc" rows="2"></textarea></div>
+          <div class="form-group checkbox-row">
+            <input id="itGiveRam" type="checkbox" />
+            <label for="itGiveRam" data-i18n="lbl_give_ram">Grant this item into player RAM inventory (when mod is active)</label>
+          </div>
+          <div class="row-gap" style="margin-top:12px;">
+            <button class="btn btn-primary" id="btnSaveItems" data-i18n="btn_save_items">Save Items</button>
+            <button class="btn btn-danger" id="btnDelItem" data-i18n="btn_delete">Delete</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5B. TEXTURES .TEX ==================== -->
+    <section class="panel" id="tab-textures">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <span data-i18n="tex_stm_title">.STM Archives</span>
+        </div>
+        <div class="list" id="texStmList" style="max-height:240px;"></div>
+        <div class="sidebar-header">
+          <span data-i18n="tex_files_title">.TEX Files</span>
+        </div>
+        <div class="list" id="texFileList"></div>
+      </aside>
+      <div class="center-stage pad-stage">
+        <div class="card" style="max-width:none;">
+          <div class="row-gap" style="justify-content:space-between;margin-bottom:12px;">
+            <h2 id="texEditorTitle" style="margin:0;" data-i18n="tex_editor_title">.TEX Texture Editor (PS1 VRAM)</h2>
+            <span style="font-size:12px;color:var(--muted);" data-i18n="tex_hint">Click "Replace PNG" on any block to save an override into the mod</span>
+          </div>
+          <div id="texBlocksGrid" class="tex-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CUTSCENES ==================== -->
+    <section class="panel" id="tab-cutscenes">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <span data-i18n="cs_list_title">Cutscenes (.STR / .MP4)</span>
+          <button class="btn btn-sm btn-primary" id="btnAddCutscene" data-i18n="btn_add_new_m">+ New</button>
+        </div>
+        <div class="list" id="cutsceneList"></div>
+      </aside>
+      <div class="center-stage pad-stage">
+        <div class="card">
+          <h2 data-i18n="cs_editor_title">Cutscenes &amp; Video Manager</h2>
+          <div class="form-grid-2">
+            <div class="form-group"><label data-i18n="lbl_name">Name</label><input id="csName" /></div>
+            <div class="form-group"><label data-i18n="lbl_disc_path">Disc Path (.STR)</label><input id="csPath" /></div>
+            <div class="form-group"><label data-i18n="lbl_disc">Disc</label><input id="csDisc" type="number" min="1" max="2" /></div>
+            <div class="form-group"><label data-i18n="lbl_linked_event">Linked Event (ID)</label><input id="csEvent" placeholder="quest_welcome" /></div>
+          </div>
+          <div class="form-group"><label data-i18n="lbl_notes">Notes</label><textarea id="csNotes" rows="2"></textarea></div>
+          <div class="form-group">
+            <label data-i18n="lbl_upload_video">Upload new / replacement video file (.mp4, .webm, .str)</label>
+            <input type="file" id="csFileInput" accept=".mp4,.webm,.str,.avi,.mkv" />
+          </div>
+          <div id="csStrWrap" class="video-preview hidden">
+            <img id="csStrImg" style="max-width:100%;height:260px;object-fit:contain;image-rendering:auto;border-radius:6px;background:#000;" />
+            <audio id="csStrAudio" preload="auto"></audio>
+            <div class="str-controls">
+              <button class="btn btn-sm btn-primary" id="btnStrPlay" data-i18n="btn_str_play">▶ Play</button>
+              <button class="btn btn-xs" id="btnStrPrev10">−10</button>
+              <input type="range" id="strScrubber" min="0" max="100" value="0" style="flex:1;" />
+              <button class="btn btn-xs" id="btnStrNext10">+10</button>
+              <span id="strFrameInfo" style="font-size:12px;color:var(--muted);min-width:92px;">Frame 0 / 0</span>
+            </div>
+          </div>
+          <div id="csVideoWrap" class="video-preview hidden">
+            <video id="csVideoPlayer" controls style="max-width:100%;max-height:320px;border-radius:8px;"></video>
+          </div>
+          <div class="row-gap" style="margin-top:12px;">
+            <button class="btn btn-primary" id="btnSaveCutscenes" data-i18n="btn_save">Save</button>
+            <button class="btn btn-danger" id="btnDelCutscene" data-i18n="btn_delete">Delete</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. ARCHIVES & MOD BUILD ==================== -->
+    <section class="panel" id="tab-archives">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <span data-i18n="arc_files_title">Disc Files</span>
+          <select id="arcDiscSel" class="input-xs">
+            <option value="1">Disc 1</option>
+            <option value="2">Disc 2</option>
+          </select>
+        </div>
+        <div class="list" id="arcFileList"></div>
+      </aside>
+      <div class="center-stage pad-stage">
+        <div class="card">
+          <h2 data-i18n="proj_settings_title">Mod Project Settings &amp; Build</h2>
+          <div class="form-grid-2">
+            <div class="form-group"><label data-i18n="lbl_mod_name">Mod Name</label><input id="projName" /></div>
+            <div class="form-group"><label data-i18n="lbl_author">Author</label><input id="projAuthor" /></div>
+            <div class="form-group"><label data-i18n="lbl_version">Version</label><input id="projVersion" /></div>
+            <div class="form-group checkbox-row" style="align-self:end;">
+              <input id="projEnabled" type="checkbox" />
+              <label for="projEnabled" data-i18n="lbl_proj_enabled">Enable mod when launching Thousand Arms PC</label>
+            </div>
+          </div>
+          <div class="form-group"><label data-i18n="lbl_notes">Notes</label><textarea id="projNotes" rows="2"></textarea></div>
+          <div class="row-gap" style="margin-top:10px;">
+            <button class="btn btn-primary" id="btnSaveProjectMeta" data-i18n="btn_save_proj_meta">Save Mod Settings</button>
+            <button class="btn btn-accent" id="btnLaunchGame2" data-i18n="btn_launch_game2">Launch Thousand Arms PC</button>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <h3 id="stmBrowserTitle" data-i18n="stm_browser_title">.STM Archive Contents</h3>
+          <div id="stmItemList" class="mini-list" style="max-height:320px;overflow:auto;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,472 @@
+[
+  {
+    "id": "loc_kant",
+    "name": "Кант (Kant)",
+    "stm": "DATA/LANG.STM",
+    "default_tmd": "",
+    "map_id": 1,
+    "disc": 1,
+    "type": "town",
+    "custom": false,
+    "spawn": [
+      0,
+      0,
+      0
+    ],
+    "ambient": "#8ec5ff",
+    "description": "Родной город Мейса — стартовая локация игры.",
+    "npcs": [
+      {
+        "name": "Отец Мейса (Джекет)",
+        "x": 240,
+        "y": 0,
+        "z": -320,
+        "dialogue_hash": ""
+      },
+      {
+        "name": "Жительница Канта",
+        "x": -420,
+        "y": 0,
+        "z": 180,
+        "dialogue_hash": ""
+      }
+    ],
+    "triggers": [
+      {
+        "name": "Выход на карту мира",
+        "x": 0,
+        "y": 0,
+        "z": 900,
+        "target": "worldmap"
+      },
+      {
+        "name": "Вход в кузницу",
+        "x": 380,
+        "y": 0,
+        "z": -450,
+        "target": "loc_kant_forge"
+      }
+    ]
+  },
+  {
+    "id": "loc_boiz",
+    "name": "Бойзби (Boyzby)",
+    "stm": "DATA/BOIZ.STM",
+    "default_tmd": "TR-B-00.TMD",
+    "map_id": 2,
+    "disc": 1,
+    "type": "town",
+    "custom": false,
+    "spawn": [
+      1680,
+      0,
+      4690
+    ],
+    "ambient": "#ffd89b",
+    "description": "Портовый город Бойзби, где Мейс встречает Содину.",
+    "npcs": [
+      {
+        "name": "Содина (Sodina)",
+        "x": 1420,
+        "y": -40,
+        "z": 3950,
+        "dialogue_hash": ""
+      },
+      {
+        "name": "Кузнец Бойзби",
+        "x": 2250,
+        "y": -40,
+        "z": 4120,
+        "dialogue_hash": ""
+      },
+      {
+        "name": "Торговец предметами",
+        "x": 960,
+        "y": -40,
+        "z": 4450,
+        "dialogue_hash": ""
+      },
+      {
+        "name": "Стражник порта",
+        "x": 1840,
+        "y": -40,
+        "z": 5180,
+        "dialogue_hash": ""
+      }
+    ],
+    "triggers": [
+      {
+        "name": "Выход на карту мира",
+        "x": 1680,
+        "y": -20,
+        "z": 5650,
+        "target": "worldmap"
+      },
+      {
+        "name": "Вход в Таверну",
+        "x": 1150,
+        "y": -20,
+        "z": 3600,
+        "target": "loc_boiz_inn"
+      },
+      {
+        "name": "Событие: Встреча с Содиной",
+        "x": 1520,
+        "y": -20,
+        "z": 4200,
+        "target": "quest_welcome"
+      }
+    ]
+  },
+  {
+    "id": "loc_trad",
+    "name": "Траднор (Tradnor)",
+    "stm": "DATA/TRAD.STM",
+    "default_tmd": "",
+    "map_id": 3,
+    "disc": 1,
+    "type": "town",
+    "custom": false,
+    "spawn": [
+      0,
+      0,
+      0
+    ],
+    "ambient": "#c9e4ff",
+    "description": "Крупный торговый город с кузницей и храмом.",
+    "npcs": [
+      {
+        "name": "Вайна (Wyna)",
+        "x": 300,
+        "y": 0,
+        "z": -200,
+        "dialogue_hash": ""
+      },
+      {
+        "name": "Мастер кузницы",
+        "x": -350,
+        "y": 0,
+        "z": 250,
+        "dialogue_hash": ""
+      }
+    ],
+    "triggers": [
+      {
+        "name": "Переход в Траднор II",
+        "x": 0,
+        "y": 0,
+        "z": -900,
+        "target": "loc_trad2"
+      },
+      {
+        "name": "Выход на карту мира",
+        "x": 0,
+        "y": 0,
+        "z": 950,
+        "target": "worldmap"
+      }
+    ]
+  },
+  {
+    "id": "loc_trad2",
+    "name": "Траднор — район 2 (Tradnor II)",
+    "stm": "DATA/TRAD2.STM",
+    "default_tmd": "",
+    "map_id": 4,
+    "disc": 1,
+    "type": "town",
+    "custom": false,
+    "spawn": [
+      0,
+      0,
+      0
+    ],
+    "ambient": "#c9e4ff",
+    "description": "Вторая часть города Траднор.",
+    "npcs": [
+      {
+        "name": "Торговец редкими камнями",
+        "x": 200,
+        "y": 0,
+        "z": -150,
+        "dialogue_hash": ""
+      }
+    ],
+    "triggers": [
+      {
+        "name": "Назад в Траднор I",
+        "x": 0,
+        "y": 0,
+        "z": 600,
+        "target": "loc_trad"
+      }
+    ]
+  },
+  {
+    "id": "loc_jual",
+    "name": "Джуал (Jual)",
+    "stm": "DATA/JUAL.STM",
+    "default_tmd": "",
+    "map_id": 5,
+    "disc": 1,
+    "type": "town",
+    "custom": false,
+    "spawn": [
+      0,
+      0,
+      0
+    ],
+    "ambient": "#ffb6c1",
+    "description": "Курортный город Джуал.",
+    "npcs": [
+      {
+        "name": "Милия (Milia)",
+        "x": 180,
+        "y": 0,
+        "z": -120,
+        "dialogue_hash": ""
+      }
+    ],
+    "triggers": [
+      {
+        "name": "Выход на карту мира",
+        "x": 0,
+        "y": 0,
+        "z": 800,
+        "target": "worldmap"
+      }
+    ]
+  },
+  {
+    "id": "loc_shalan",
+    "name": "Шалан (Shalan)",
+    "stm": "DATA/SHALAN.STM",
+    "default_tmd": "",
+    "map_id": 6,
+    "disc": 1,
+    "type": "town",
+    "custom": false,
+    "spawn": [
+      0,
+      0,
+      0
+    ],
+    "ambient": "#d4f0c0",
+    "description": "Город Шалан.",
+    "npcs": [
+      {
+        "name": "Старейшина Шалана",
+        "x": -140,
+        "y": 0,
+        "z": -220,
+        "dialogue_hash": ""
+      }
+    ],
+    "triggers": [
+      {
+        "name": "Выход на карту мира",
+        "x": 0,
+        "y": 0,
+        "z": 800,
+        "target": "worldmap"
+      }
+    ]
+  },
+  {
+    "id": "loc_wano",
+    "name": "Вано (Wano)",
+    "stm": "DATA/WANO.STM",
+    "default_tmd": "",
+    "map_id": 7,
+    "disc": 1,
+    "type": "town",
+    "custom": false,
+    "spawn": [
+      0,
+      0,
+      0
+    ],
+    "ambient": "#f5d0a9",
+    "description": "Восточный город Вано.",
+    "npcs": [
+      {
+        "name": "Соуши (Soushi)",
+        "x": 220,
+        "y": 0,
+        "z": -260,
+        "dialogue_hash": ""
+      }
+    ],
+    "triggers": [
+      {
+        "name": "Выход на карту мира",
+        "x": 0,
+        "y": 0,
+        "z": 800,
+        "target": "worldmap"
+      }
+    ]
+  },
+  {
+    "id": "loc_mori",
+    "name": "Лес Мори (Mori Forest)",
+    "stm": "DATA/MORI.STM",
+    "default_tmd": "",
+    "map_id": 8,
+    "disc": 1,
+    "type": "dungeon",
+    "custom": false,
+    "spawn": [
+      0,
+      0,
+      0
+    ],
+    "ambient": "#76c893",
+    "description": "Лесное подземелье.",
+    "npcs": [
+      {
+        "name": "Сундук сокровищ #1",
+        "x": 320,
+        "y": 0,
+        "z": -420,
+        "dialogue_hash": ""
+      }
+    ],
+    "triggers": [
+      {
+        "name": "Босс-арена леса",
+        "x": 0,
+        "y": 0,
+        "z": -1100,
+        "target": "battle_boss"
+      }
+    ]
+  },
+  {
+    "id": "loc_myst",
+    "name": "Мистические руины (Myst)",
+    "stm": "DATA/MYST.STM",
+    "default_tmd": "",
+    "map_id": 9,
+    "disc": 1,
+    "type": "dungeon",
+    "custom": false,
+    "spawn": [
+      0,
+      0,
+      0
+    ],
+    "ambient": "#a5b4fc",
+    "description": "Загадочные руины.",
+    "npcs": [],
+    "triggers": [
+      {
+        "name": "Алтарь руин",
+        "x": 0,
+        "y": 0,
+        "z": -600,
+        "target": "quest_welcome"
+      }
+    ]
+  },
+  {
+    "id": "loc_fear",
+    "name": "Замок Страха (Fear)",
+    "stm": "DATA/FEAR.STM",
+    "default_tmd": "",
+    "map_id": 10,
+    "disc": 1,
+    "type": "dungeon",
+    "custom": false,
+    "spawn": [
+      0,
+      0,
+      0
+    ],
+    "ambient": "#9d4edd",
+    "description": "Мрачная крепость.",
+    "npcs": [
+      {
+        "name": "Тёмный рыцарь",
+        "x": 0,
+        "y": 0,
+        "z": -500,
+        "dialogue_hash": ""
+      }
+    ],
+    "triggers": [
+      {
+        "name": "Тронный зал",
+        "x": 0,
+        "y": 0,
+        "z": -1000,
+        "target": "loc_dianova"
+      }
+    ]
+  },
+  {
+    "id": "loc_sear",
+    "name": "Морской храм (Sear)",
+    "stm": "DATA/SEAR.STM",
+    "default_tmd": "",
+    "map_id": 11,
+    "disc": 1,
+    "type": "dungeon",
+    "custom": false,
+    "spawn": [
+      0,
+      0,
+      0
+    ],
+    "ambient": "#48cae4",
+    "description": "Прибрежная локация.",
+    "npcs": [],
+    "triggers": []
+  },
+  {
+    "id": "loc_point",
+    "name": "Пойнт (Point)",
+    "stm": "DATA/POINT.STM",
+    "default_tmd": "",
+    "map_id": 12,
+    "disc": 1,
+    "type": "dungeon",
+    "custom": false,
+    "spawn": [
+      0,
+      0,
+      0
+    ],
+    "ambient": "#f4a261",
+    "description": "Точка перехода и сюжетная зона.",
+    "npcs": [],
+    "triggers": []
+  },
+  {
+    "id": "loc_dianova",
+    "name": "Дианова (Dianova)",
+    "stm": "DATA/DIANOVA.STM",
+    "default_tmd": "",
+    "map_id": 13,
+    "disc": 1,
+    "type": "special",
+    "custom": false,
+    "spawn": [
+      0,
+      0,
+      0
+    ],
+    "ambient": "#e0aaff",
+    "description": "Особая сюжетная арена Дианова.",
+    "npcs": [
+      {
+        "name": "Финальный босс",
+        "x": 0,
+        "y": 0,
+        "z": -600,
+        "dialogue_hash": ""
+      }
+    ],
+    "triggers": []
+  }
+]
