@@ -91,9 +91,10 @@
 
 ---
 
-### Система трофеев в стиле PlayStation (116 RetroAchievements + Платина)
-- **Полный набор из 116 трофеев** по [RetroAchievements #11372](https://retroachievements.org/game/11372) (**Бронза: 66**, **Серебро: 43**, **Золото: 7**) + **Платина**.
-- HD-уведомления в игре и вкладка трофеев в лаунчере (`saves/trophies.json`).
+### Система трофеев и синхронизация с RetroAchievements (116 достижений + Платина)
+- **Живая синхронизация с аккаунтом RetroAchievements (игра `#11372`)** (`src/tapc_ra.cpp`) — войдите в аккаунт RetroAchievements прямо на вкладке **Трофеи** в лаунчере (поддержка Hardcore и Softcore; при активных читах автоматически включается Softcore; пароль не сохраняется — хранится только токен в `ra_config.toml`).
+- **Автоматический перенос старых оффлайн-ачивок** — все достижения, полученные ранее в оффлайн-режиме (`saves/trophies.json` и старые `saves/*.trophies.json`), **автоматически переносятся** в ваш аккаунт RetroAchievements при входе, а открытые в облаке подтягиваются локально.
+- **Полный набор из 116 трофеев** по [RetroAchievements #11372](https://retroachievements.org/game/11372) (**Бронза: 66**, **Серебро: 43**, **Золото: 7**) + **Платина**, HD-уведомления в игре и вкладка трофеев в лаунчере.
 
 ---
 
@@ -176,7 +177,7 @@ cmake --build build-release -j 8
 - `src/tapc_plugin.cpp` — рантайм-хуки, пропорциональный VWF-шрифт, автоподгонка диалогов, замена `.TEX`-спрайтов, двойная озвучка, анимированный главный экран.
 - `src/tapc_freecam.cpp` / `.h` — свободная 3D-камера и полная прогрузка локации.
 - `src/tapc_editor_mod.cpp` / `.h` — живой C++ загрузчик модов **Thousand Arms Studio** (`mods/editor_project/`).
-- `src/tapc_trophies_cheats.cpp` & `src/tapc_trophies_data.inc` — 116 трофеев RetroAchievements, уведомления и читы.
+- `src/tapc_trophies_cheats.cpp`, `src/tapc_trophies_data.inc` & `src/tapc_ra.cpp` / `.h` — 116 трофеев RetroAchievements, нативная онлайн-синхронизация с аккаунтом RA, перенос оффлайн-ачивок, уведомления и читы.
 - `editor/` — сервер **Thousand Arms Studio** (`studio_server.py`), декодер 3D `.TMD`/`.TEX` (`psx_tex_tmd.py`), нативный C-декодер `.STR` MDEC + XA-ADPCM (`psx_str_native.c` / `.dll`), локализованный веб-интерфейс (`web/`).
 - `ThousandArmsEditor.bat` — запуск редактора в один клик.
 - `translations/`, `exported_text/`, `assets/`, `shaders/`, `game.toml` — локализации, ресурсы, шейдеры и конфиг порта.

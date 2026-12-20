@@ -31,6 +31,12 @@ int  tapc_trophy_get_info(int idx,
 void tapc_trophy_set_unlocked(int idx, int unlocked);
 void tapc_trophies_unlock_all(int unlocked);
 
+// Helpers used by RetroAchievements sync & offline-to-RA migration
+int  tapc_trophies_merge_from_ra(uint32_t ra_id, const char* date_str);
+int  tapc_trophies_collect_unlocked_ra_ids(uint32_t* out_ids, int max_ids);
+int  tapc_trophies_import_legacy_files(void);
+int  tapc_cheats_any_enabled(void);
+
 int  tapc_cheats_count(void);
 int  tapc_cheat_get_info(int idx,
                          const char** out_title,

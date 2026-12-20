@@ -92,7 +92,9 @@ A complete visual modding suite (`ThousandArmsEditor.bat`) backed by a **live C+
 
 ---
 
-### PlayStation-Style Trophy System (116 RetroAchievements + Platinum)
+### PlayStation-Style Trophy System & RetroAchievements Live Sync (116 Achievements + Platinum)
+- **Live RetroAchievements Account Sync (Game `#11372`)** (`src/tapc_ra.cpp`) — Sign in with your RetroAchievements account directly on the Launcher's **Trophies** tab (Hardcore & Softcore modes supported; automatically uses Softcore when cheats are active; only the session token is saved in `ra_config.toml`).
+- **Automatic Offline-to-RA Migration** — Trophies already earned in previous offline versions (`saves/trophies.json` and legacy `saves/*.trophies.json`) are **automatically transferred** to your RetroAchievements account on sign-in, and any cloud unlocks are merged locally so you never lose progress.
 - **Full 116-Trophy Set** based on [RetroAchievements #11372](https://retroachievements.org/game/11372) across **Bronze (66)**, **Silver (43)**, **Gold (7)**, plus a **Platinum** mastery trophy.
 - **HD In-Game Unlock Popups** & **PlayStation-Style Launcher Trophies Tab** with Trophy Level badge, completion ring, search/filter, and unlock timestamps (`saves/trophies.json`).
 
@@ -192,7 +194,7 @@ python tools/build_localized_ui_tex.py
 - `src/tapc_plugin.cpp` — Runtime hooks, VWF proportional font engine, dynamic dialogue auto-fit, live `.TEX` sprite replacement, Dual Audio undub redirect, animated title logo & exit menu.
 - `src/tapc_freecam.cpp` / `.h` — Free 3D Camera (gameplay & cutscenes) with full-location geometry loading.
 - `src/tapc_editor_mod.cpp` / `.h` — Live C++ Runtime Mod Loader for **Thousand Arms Studio** projects (`mods/editor_project/`).
-- `src/tapc_trophies_cheats.cpp` & `src/tapc_trophies_data.inc` — 116 RetroAchievements trophy triggers, global JSON persistence, PlayStation tier toast dispatcher, and cheat engine.
+- `src/tapc_trophies_cheats.cpp`, `src/tapc_trophies_data.inc` & `src/tapc_ra.cpp` / `.h` — 116 RetroAchievements trophy triggers, native WinHTTP RetroAchievements live sync & offline trophy migration, PlayStation tier toast dispatcher, and cheat engine.
 - `editor/` — **Thousand Arms Studio** web server (`studio_server.py`), PS1 `.TMD`/`.TEX` 3D & VRAM decoder (`psx_tex_tmd.py`), native C MDEC + XA-ADPCM `.STR` decoder (`psx_str_native.c` / `.dll`), and localized web UI (`web/{index.html,i18n.js,app.js,style.css}`).
 - `ThousandArmsEditor.bat` — One-click launcher for **Thousand Arms Studio**.
 - `translations/` & `exported_text/` — Full 11-language localization tables and 16,745-line dialogue dumps.

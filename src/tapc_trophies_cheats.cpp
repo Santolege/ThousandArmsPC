@@ -15,7 +15,11 @@
 
 #include "tapc_trophies_cheats.h"
 #include "tapc_editor_mod.h"
+#include "tapc_ra.h"
 #include "tapc_undub.h"
+#ifdef __ANDROID__
+#include "tapc_android_bridge.h"
+#endif
 #include "../../thousand-arms-recomp/recomp-ui-src/src/common/launcher_i18n.h"
 
 #include "host_osd.h"
@@ -124,6 +128,12 @@ static uint16_t g_prev_coins = 0;
 static bool g_coins_seeded = false;
 
 static fs::path resolve_app_dir() {
+#ifdef __ANDROID__
+    const char* abase = tapc_android_get_base_dir();
+    if (abase && *abase) {
+        return fs::path(abase);
+    }
+#endif
     const char* proj = text_xlate_project_root();
     std::error_code ec;
     if (proj && *proj && fs::is_directory(proj, ec)) {
@@ -317,7 +327,11 @@ static void push_unlock_toast(int idx, bool unlocked_platinum = false) {
     if (unlocked_platinum) {
         tier_ch = 'P';
         tier_name = is_ru ? "ПЛАТИНОВЫЙ ТРОФЕЙ" : (is_uk ? "ПЛАТИНОВИЙ ТРОФЕЙ" : "PLATINUM TROPHY");
+#ifdef __ANDROID__
+        title = "Thousand Arms Android";
+#else
         title = "Thousand Arms PC";
+#endif
     } else if (t.points >= 25) {
         tier_ch = 'G';
         tier_name = is_ru ? "ЗОЛОТОЙ ТРОФЕЙ" : (is_uk ? "ЗОЛОТИЙ ТРОФЕЙ" : "GOLD TROPHY");
@@ -364,6 +378,7 @@ static void unlock_in_game_by_ra_id(uint32_t ra_id) {
     }
     if (unlocked_idx >= 0) {
         push_unlock_toast(unlocked_idx, all_unlocked);
+        tapc_ra_notify_unlock(ra_id);
     }
 }
 
@@ -576,6 +591,7 @@ static int tapc_trophies_debug_cmd(const char* args, char* reply, int cap) {
 
 PSX_MOD_CONSTRUCTOR(tapc_register_trophies_cmd) {
     tapc_undub_init();
+    tapc_ra_init();
     (void)psx_mod_register_command("tapc_trophies", tapc_trophies_debug_cmd);
     static const TapcLauncherBridge kBridge = {
         tapc_trophies_count,
@@ -594,6 +610,11 @@ PSX_MOD_CONSTRUCTOR(tapc_register_trophies_cmd) {
         tapc_voice_set_japanese,
         tapc_voice_hint_us_disc_path,
         tapc_voice_jp_discs_available,
+        tapc_ra_login,
+        tapc_ra_logout,
+        tapc_ra_sync_now,
+        tapc_ra_set_hardcore,
+        tapc_ra_get_status,
     };
     launcher_tapc_register_bridge(&kBridge);
 }
@@ -651,6 +672,7 @@ void tapc_trophies_cheats_tick(void) {
 
     apply_active_cheats_in_ram();
     tapc_editor_mod_vblank_tick();
+    tapc_ra_tick();
     if ((g_tick_counter % 15u) == 0u) {
         evaluate_live_ram_trophies();
     }
@@ -752,6 +774,95 @@ void tapc_trophies_unlock_all(int unlocked) {
         }
     }
     save_trophies_json_locked();
+}
+
+int tapc_trophies_merge_from_ra(uint32_t ra_id, const char* date_str) {
+    std::lock_guard<std::mutex> lk(g_mtx);
+    ensure_default_mcd_locked();
+    for (int i = 0; i < kTrophyCount; ++i) {
+        if (kTrophies[i].ra_id == ra_id) {
+            if (!g_state[i].unlocked) {
+                g_state[i].unlocked = true;
+                g_state[i].date_str = (date_str && *date_str) ? date_str : format_now_timestamp();
+                save_trophies_json_locked();
+                return 1;
+            }
+            return 0;
+        }
+    }
+    return 0;
+}
+
+int tapc_trophies_collect_unlocked_ra_ids(uint32_t* out_ids, int max_ids) {
+    if (!out_ids || max_ids <= 0) return 0;
+    std::lock_guard<std::mutex> lk(g_mtx);
+    ensure_default_mcd_locked();
+    int n = 0;
+    for (int i = 0; i < kTrophyCount && n < max_ids; ++i) {
+        if (g_state[i].unlocked) {
+            out_ids[n++] = kTrophies[i].ra_id;
+        }
+    }
+    return n;
+}
+
+int tapc_trophies_import_legacy_files(void) {
+    std::lock_guard<std::mutex> lk(g_mtx);
+    ensure_default_mcd_locked();
+    fs::path saves_dir = resolve_app_dir() / "saves";
+    std::error_code ec;
+    if (!fs::is_directory(saves_dir, ec)) return 0;
+    int imported = 0;
+    for (const auto& entry : fs::directory_iterator(saves_dir, ec)) {
+        if (!entry.is_regular_file(ec)) continue;
+        std::string fname = entry.path().filename().string();
+        if (fname == "trophies.json") continue;
+        if (fname.size() <= 14 || fname.substr(fname.size() - 14) != ".trophies.json") continue;
+        std::ifstream in(entry.path(), std::ios::binary);
+        if (!in) continue;
+        std::string content((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+        const size_t u_pos = content.find("\"unlocked\"");
+        size_t pos = (u_pos != std::string::npos) ? u_pos + 10 : 0;
+        while (pos < content.size()) {
+            const size_t q1 = content.find('"', pos);
+            if (q1 == std::string::npos) break;
+            const size_t q2 = content.find('"', q1 + 1);
+            if (q2 == std::string::npos) break;
+            const std::string key = content.substr(q1 + 1, q2 - q1 - 1);
+            pos = q2 + 1;
+            bool all_digits = !key.empty();
+            for (char c : key) if (c < '0' || c > '9') { all_digits = false; break; }
+            if (!all_digits) continue;
+            const size_t colon = content.find(':', pos);
+            if (colon == std::string::npos) break;
+            const size_t vq1 = content.find('"', colon + 1);
+            if (vq1 == std::string::npos) break;
+            const size_t vq2 = content.find('"', vq1 + 1);
+            if (vq2 == std::string::npos) break;
+            const std::string val = content.substr(vq1 + 1, vq2 - vq1 - 1);
+            pos = vq2 + 1;
+            const uint32_t raid = static_cast<uint32_t>(std::strtoul(key.c_str(), nullptr, 10));
+            for (int i = 0; i < kTrophyCount; ++i) {
+                if (kTrophies[i].ra_id == raid && !g_state[i].unlocked) {
+                    g_state[i].unlocked = true;
+                    g_state[i].date_str = val.empty() ? "Unlocked" : val;
+                    ++imported;
+                    break;
+                }
+            }
+        }
+    }
+    if (imported > 0) save_trophies_json_locked();
+    return imported;
+}
+
+int tapc_cheats_any_enabled(void) {
+    std::lock_guard<std::mutex> lk(g_mtx);
+    ensure_cheats_loaded_locked();
+    for (int i = 0; i < kCheatCount; ++i) {
+        if (g_cheat_enabled[i].load(std::memory_order_relaxed)) return 1;
+    }
+    return 0;
 }
 
 int tapc_cheats_count(void) {
