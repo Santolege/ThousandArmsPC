@@ -35,6 +35,8 @@ psxrecomp_add_game_runtime(psx-runtime
         "${CMAKE_CURRENT_SOURCE_DIR}/src/tapc_editor_mod.cpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/tapc_ra.cpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/tapc_hd_title.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/tapc_qol.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/tapc_hd_fmv.cpp"
 )
 
 set_target_properties(psx-runtime PROPERTIES OUTPUT_NAME "Thousand Arms PC")
@@ -91,7 +93,7 @@ foreach(_PSX_RUNTIME_CONFIG game.toml game_options.toml disc_set.json catalog_id
     endif()
 endforeach()
 
-foreach(_TAPC_STAGE_DIR translations shaders tools exported_text assets)
+foreach(_TAPC_STAGE_DIR translations shaders tools exported_text assets movies_hd)
     if(IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/${_TAPC_STAGE_DIR}")
         add_custom_command(TARGET psx-runtime POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy_directory

@@ -45,6 +45,7 @@ strict = true
 window_title = "Thousand Arms PC"
 memcard_dir = "saves"
 overlay_cache = true
+idle_skip = true
 
 [localization]
 language = "en"

@@ -29,6 +29,7 @@
 #include "text_xlate.h"
 #include "tapc_trophies_cheats.h"
 #include "tapc_hd_title.h"
+#include "tapc_qol.h"
 
 #include <SDL3/SDL.h>
 
@@ -56,6 +57,11 @@
 extern "C" void psx_tapc_set_export_text_handler(int (*fn)(void));
 
 extern "C" {
+#ifdef _WIN32
+// Request high-performance discrete GPU (NVIDIA Optimus / AMD Switchable Graphics)
+__declspec(dllexport) unsigned long NvOptimusEnablement = 0x00000001;
+__declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
+#endif
 static std::atomic<int> g_tapc_mc_checking_frames{0};
 int tapc_mc_checking_turbo_active(void) {
     int rem = g_tapc_mc_checking_frames.load(std::memory_order_relaxed);
@@ -559,8 +565,20 @@ static bool fetch_any_glyph_cell(uint8_t ch, HostGlyphCell& out) {
     }
     const uint32_t sheet_base = font_base_ptr + 0x40u;
     uint32_t v1 = ch;
-    if (static_cast<uint8_t>(ch + 0x4Fu) < 4u) { // 0xB1..0xB4 -> 0x80..0x83
-        v1 = static_cast<uint32_t>(ch - 0x31u) & 0xFFu;
+    if (static_cast<uint8_t>(ch + 0x4Fu) < 4u) { // 0xB1..0xB4: {TRI},{CIR},{CRS},{SQR}
+        const int pstyle = tapc_qol_get_pad_style();
+        if (pstyle == TAPC_PAD_STYLE_XBOX) {
+            static const uint8_t kXbox[4] = {'Y', 'B', 'A', 'X'};
+            v1 = kXbox[ch - 0xB1u];
+        } else if (pstyle == TAPC_PAD_STYLE_NINTENDO) {
+            static const uint8_t kNin[4] = {'X', 'A', 'B', 'Y'};
+            v1 = kNin[ch - 0xB1u];
+        } else if (pstyle == TAPC_PAD_STYLE_KEYBOARD) {
+            static const uint8_t kKb[4] = {'C', 'X', 'Z', 'V'};
+            v1 = kKb[ch - 0xB1u];
+        } else {
+            v1 = static_cast<uint32_t>(ch - 0x31u) & 0xFFu;
+        }
     }
     int32_t v0 = static_cast<int32_t>(v1) - 32;
     int32_t a0 = (v0 >= 0) ? v0 : static_cast<int32_t>(v1) + 95;
@@ -684,7 +702,21 @@ static std::atomic<uint64_t> g_glyph_override_hits{0};
 
 static int override_ft_get_glyph(CPUState* cpu) {
     const uint8_t ch = static_cast<uint8_t>(cpu->gpr[4] & 0xFFu);
-    if (ch < 0x80u || (ch >= 0xB1u && ch <= 0xB4u)) {
+    if (ch >= 0xB1u && ch <= 0xB4u) {
+        const int pstyle = tapc_qol_get_pad_style();
+        if (pstyle == TAPC_PAD_STYLE_XBOX) {
+            static const uint8_t kXbox[4] = {'Y', 'B', 'A', 'X'};
+            cpu->gpr[4] = kXbox[ch - 0xB1u];
+        } else if (pstyle == TAPC_PAD_STYLE_NINTENDO) {
+            static const uint8_t kNin[4] = {'X', 'A', 'B', 'Y'};
+            cpu->gpr[4] = kNin[ch - 0xB1u];
+        } else if (pstyle == TAPC_PAD_STYLE_KEYBOARD) {
+            static const uint8_t kKb[4] = {'C', 'X', 'Z', 'V'};
+            cpu->gpr[4] = kKb[ch - 0xB1u];
+        }
+        return 0;
+    }
+    if (ch < 0x80u) {
         return 0;
     }
     ensure_guest_arenas_initialized();
@@ -2119,6 +2151,7 @@ static int override_ani_upload_tex(CPUState* cpu) {
     const uint32_t tex_va = cpu->gpr[4];
     int lang_mode = 0;
     bool is_taitoru = false;
+    bool is_gameover = false;
     {
         std::lock_guard<std::mutex> lk(g_tex_mtx);
         ensure_ui_tex_blobs_loaded_locked();
@@ -2128,9 +2161,9 @@ static int override_ani_upload_tex(CPUState* cpu) {
         lang_mode = tapc_lang_code_to_id(lang_buf);
         g_last_synced_tex_lang = lang_mode;
         for (const auto& e : g_ui_tex_table) {
-            if (e.bound_orig_va == tex_va && std::strcmp(e.filename, "taitoru.tex") == 0) {
-                is_taitoru = true;
-                break;
+            if (e.bound_orig_va == tex_va) {
+                if (std::strcmp(e.filename, "taitoru.tex") == 0) is_taitoru = true;
+                else if (std::strcmp(e.filename, "gameover_emb.tex") == 0) is_gameover = true;
             }
         }
     }
@@ -2138,6 +2171,9 @@ static int override_ani_upload_tex(CPUState* cpu) {
     if (is_taitoru) {
         std::lock_guard<std::mutex> lk(g_tex_mtx);
         upload_title_pc_pack_locked(lang_mode);
+    }
+    if (is_gameover) {
+        tapc::hd_banner_trigger(tapc::HdBannerKind::GameOver, nullptr, 5500);
     }
     return 1;
 }
@@ -2472,6 +2508,7 @@ static void tapc_session_reset() {
     g_sprt_atlas_last_vblank = 0;
     tapc_trophies_cheats_reset();
     tapc::hd_title_session_reset();
+    tapc_qol_reset();
     g_tapc_mc_checking_frames.store(0, std::memory_order_relaxed);
 #ifdef __ANDROID__
     ensure_guest_arenas_initialized();
@@ -2481,6 +2518,7 @@ static void tapc_session_reset() {
 static void tapc_vblank_tick() {
     ++g_vblank_tick_count;
     tapc_trophies_cheats_tick();
+    tapc_qol_tick();
     tapc::hd_title_vblank_tick();
     {
         static uint16_t s_prev_pad = 0;

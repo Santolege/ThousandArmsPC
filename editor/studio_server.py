@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import base64
 import csv
+import io
 import json
 import mimetypes
 import os
@@ -20,6 +21,7 @@ import sys
 import threading
 import urllib.parse
 import webbrowser
+import zipfile
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
@@ -953,6 +955,52 @@ class StudioHandler(BaseHTTPRequestHandler):
             self._send_json({"total": total, "page": page, "limit": limit, "modules": modules[:80], "items": filtered[start : start + limit]})
             return
 
+        if path == "/api/mod/export_package":
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+                if MOD_DIR.exists():
+                    for fpath in sorted(MOD_DIR.rglob("*")):
+                        if fpath.is_file():
+                            rel_p = fpath.relative_to(MOD_DIR).as_posix()
+                            zf.write(fpath, rel_p)
+            proj = STATE._read_json("project.json", {})
+            mod_name = re.sub(r"[^A-Za-z0-9._-]+", "_", str(proj.get("name") or "ThousandArms_Mod")).strip("_") or "ThousandArms_Mod"
+            self._send_bytes(buf.getvalue(), "application/zip", f"{mod_name}.tapcmod")
+            return
+
+        if path == "/api/dating/list":
+            girls = [
+                {"id": "sodina", "name": "Sodina", "name_ru": "Содина", "name_uk": "Содіна", "stm": "DATE/DATE00.STM", "ram_idx": 0},
+                {"id": "wyna",   "name": "Wyna",   "name_ru": "Вайна",  "name_uk": "Вайна",  "stm": "DATE/DATE01.STM", "ram_idx": 1},
+                {"id": "kyleen", "name": "Kyleen", "name_ru": "Кайлин", "name_uk": "Кайлін", "stm": "DATE/DATE02.STM", "ram_idx": 2},
+                {"id": "nelsha", "name": "Nelsha", "name_ru": "Нельша", "name_uk": "Нельша", "stm": "DATE/DATE03.STM", "ram_idx": 3},
+                {"id": "muza",   "name": "Muza",   "name_ru": "Муза",   "name_uk": "Муза",   "stm": "DATE/DATE04.STM", "ram_idx": 4},
+                {"id": "marion", "name": "Marion", "name_ru": "Марион", "name_uk": "Маріон", "stm": "DATE/DATE05.STM", "ram_idx": 5},
+                {"id": "milene", "name": "Milene", "name_ru": "Милена", "name_uk": "Мілена", "stm": "DATE/DATE08.STM", "ram_idx": 6},
+            ]
+            saved_dating = STATE._read_json("dating.json", {})
+            date_dialogues = [d for d in STATE.dialogues if d.get("module", "").upper().startswith("DATE") or "DATE" in d.get("module", "").upper()]
+            for g in girls:
+                gid = g["id"]
+                g["portrait_url"] = f"/api/dating/portrait?girl={gid}"
+                stm_prefix = pathlib.Path(g["stm"]).stem.upper()
+                g_lines = [d for d in date_dialogues if stm_prefix in d.get("module", "").upper()]
+                if not g_lines:
+                    g_lines = [d for d in STATE.dialogues if g["name"].lower() in d.get("en", "").lower()][:25]
+                g["dialogues"] = g_lines[:40]
+                g["custom"] = saved_dating.get(gid, {"start_intimacy": 1, "date_bonus": 1, "notes": ""})
+            self._send_json({"girls": girls})
+            return
+
+        if path == "/api/dating/portrait":
+            gid = re.sub(r"[^a-z0-9_]", "", (qs.get("girl", ["sodina"])[0]).lower())
+            hd_path = ROOT_DIR / "assets" / "portraits_hd" / f"{gid}.png"
+            if hd_path.is_file():
+                self._send_bytes(hd_path.read_bytes(), "image/png")
+                return
+            self.send_error(HTTPStatus.NOT_FOUND)
+            return
+
         if path.startswith("/movies/"):
             fname = pathlib.Path(urllib.parse.unquote(path[len("/movies/"):])).name
             fp = MOVIES_DIR / fname
@@ -987,10 +1035,37 @@ class StudioHandler(BaseHTTPRequestHandler):
             "/api/save/items": "items_weapons.json",
             "/api/save/quests_events": "quests_events.json",
             "/api/save/cutscenes": "cutscenes.json",
+            "/api/save/dating": "dating.json",
         }
         if path in save_map:
             STATE._write_json(save_map[path], body)
             self._send_json({"ok": True})
+            return
+
+        if path == "/api/mod/import_package":
+            try:
+                raw = base64.b64decode(body.get("data_b64", ""))
+                buf = io.BytesIO(raw)
+                extracted = 0
+                MOD_DIR.mkdir(parents=True, exist_ok=True)
+                mod_root = MOD_DIR.resolve()
+                with zipfile.ZipFile(buf, "r") as zf:
+                    for info in zf.infolist():
+                        if info.is_dir():
+                            continue
+                        rel = pathlib.PurePosixPath(info.filename.replace("\\", "/"))
+                        if rel.is_absolute() or ".." in rel.parts:
+                            continue
+                        dest = (mod_root / pathlib.Path(*rel.parts)).resolve()
+                        if not str(dest).startswith(str(mod_root)):
+                            continue
+                        dest.parent.mkdir(parents=True, exist_ok=True)
+                        dest.write_bytes(zf.read(info.filename))
+                        extracted += 1
+                STATE._ensure_project_files()
+                self._send_json({"ok": True, "files": extracted})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 400)
             return
 
         if path == "/api/save/dialogue":

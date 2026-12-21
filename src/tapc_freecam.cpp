@@ -1,5 +1,7 @@
 #include "tapc_freecam.h"
+#include "tapc_qol.h"
 
+#include <algorithm>
 #include <atomic>
 #include <cmath>
 #include <cstdint>

@@ -15,6 +15,7 @@
 
 #include "tapc_trophies_cheats.h"
 #include "tapc_editor_mod.h"
+#include "tapc_qol.h"
 #include "tapc_ra.h"
 #include "tapc_undub.h"
 #ifdef __ANDROID__
@@ -662,6 +663,9 @@ PSX_MOD_CONSTRUCTOR(tapc_register_trophies_cmd) {
         tapc_ra_set_hardcore,
         tapc_ra_get_status,
         tapc_launch_editor_impl,
+        tapc_qol_check_update_status,
+        tapc_qol_get_battery_mode,
+        tapc_qol_set_battery_mode,
     };
     launcher_tapc_register_bridge(&kBridge);
 }

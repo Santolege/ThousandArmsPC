@@ -1,8 +1,10 @@
 #include "tapc_hd_title.h"
+#include "tapc_qol.h"
 
 #include "host_overlay.h"
 #include "memcard.h"
 #include "psx_sdl.h"
+#include "text_xlate.h"
 
 #if defined(PSX_GLES3) || defined(__ANDROID__)
 #include <GLES3/gl3.h>
@@ -69,13 +71,31 @@ struct McUiState {
     uint64_t first_active_ms = 0;
 };
 
+struct HdBannerState {
+    bool active = false;
+    HdBannerKind kind = HdBannerKind::None;
+    std::string subtitle;
+    uint64_t start_ms = 0;
+    uint64_t end_ms = 0;
+};
+
+struct HdPortraitState {
+    bool active = false;
+    std::string char_id;
+    uint64_t start_ms = 0;
+    uint64_t end_ms = 0;
+};
+
 std::mutex g_state_mtx;
 TitleFrameSnapshot g_live;
 TitleFrameSnapshot g_pending;
 bool g_has_pending = false;
 McUiState g_mc;
+HdBannerState g_banner;
+HdPortraitState g_portrait;
 std::atomic<bool> g_is_active{false};
 std::atomic<bool> g_mc_active{false};
+std::atomic<bool> g_overlay_active{false};
 std::atomic<int> g_idle_vblanks{0};
 
 static uint64_t now_ms() {
@@ -250,6 +270,8 @@ struct CachedTex {
     int h = 0;
     bool tried = false;
 };
+
+static std::unordered_map<std::string, CachedTex> g_portrait_cache;
 
 struct GlResources {
     void* ctx = nullptr;
@@ -466,6 +488,12 @@ static const CachedTex* get_or_render_hd_text(const std::string& utf8,
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, box_w, box_h, 0, GL_RGBA, GL_UNSIGNED_BYTE, rgba.data());
 
+    if (g_res.dynamic_text_cache.size() >= 48) {
+        for (auto& kv : g_res.dynamic_text_cache) {
+            if (kv.second.id) glDeleteTextures(1, &kv.second.id);
+        }
+        g_res.dynamic_text_cache.clear();
+    }
     CachedTex tex{tid, box_w, box_h, true};
     auto res = g_res.dynamic_text_cache.emplace(std::move(key), tex);
     return &res.first->second;
@@ -715,22 +743,40 @@ static std::string sanitize_lang_code(const char* raw) {
 // OpenGL HUD Draw Callback (called once per presented frame under F10 menu)
 // ---------------------------------------------------------------------------
 static void hd_title_gl_draw(int width, int height, void* /*ctx*/) {
+    // 100% LOCK-FREE FAST PATH: zero mutex locks, zero RAM reads, zero GL calls when idle!
     const bool title_on = g_is_active.load(std::memory_order_relaxed);
-    const bool mc_on = g_mc_active.load(std::memory_order_relaxed);
-    if (!title_on && !mc_on) return;
+    const bool mc_on    = g_mc_active.load(std::memory_order_relaxed);
+    const bool qol_on   = (tapc_qol_hud_any_active() != 0);
+    const bool ov_on    = g_overlay_active.load(std::memory_order_relaxed);
+    if (!title_on && !mc_on && !qol_on && !ov_on) return;
     if (width <= 0 || height <= 0) return;
+
+    TapcHudToast toast{};
+    TapcIntimacySnapshot intimacy{};
+    TapcMinimapSnapshot minimap{};
+    if (qol_on) {
+        tapc_qol_get_toast(&toast);
+        if (!title_on && !mc_on) {
+            tapc_qol_get_intimacy(&intimacy);
+            tapc_qol_get_minimap(&minimap);
+        }
+    }
+    const bool hud_on = (toast.active != 0) || (intimacy.visible != 0) || (minimap.visible != 0);
+    if (!title_on && !mc_on && !hud_on && !ov_on) return;
 
     TitleFrameSnapshot snap;
     McUiState mc_snap;
     bool draw_title = false;
     bool draw_mc = false;
+    HdBannerState banner_snap;
+    HdPortraitState portrait_snap;
     const uint64_t t_now = now_ms();
     {
         std::lock_guard<std::mutex> lk(g_state_mtx);
         if (title_on) {
             if (!g_live.active) {
                 g_is_active.store(false, std::memory_order_relaxed);
-            } else if (t_now > g_live.last_update_ms && (t_now - g_live.last_update_ms) > 120u) {
+            } else if (t_now > g_live.last_update_ms && (t_now - g_live.last_update_ms) > 280u) {
                 g_live.active = false;
                 g_is_active.store(false, std::memory_order_relaxed);
             } else {
@@ -742,8 +788,24 @@ static void hd_title_gl_draw(int width, int height, void* /*ctx*/) {
             mc_snap = g_mc;
             draw_mc = true;
         }
+        if (g_banner.active) {
+            if (g_banner.end_ms > 0 && t_now >= g_banner.end_ms) {
+                g_banner.active = false;
+            } else {
+                banner_snap = g_banner;
+            }
+        }
+        if (g_portrait.active) {
+            if (g_portrait.end_ms > 0 && t_now >= g_portrait.end_ms) {
+                g_portrait.active = false;
+            } else {
+                portrait_snap = g_portrait;
+            }
+        }
+        g_overlay_active.store(g_banner.active || g_portrait.active, std::memory_order_relaxed);
     }
-    if (!draw_title && !draw_mc) return;
+    const bool draw_hud = hud_on || banner_snap.active || portrait_snap.active;
+    if (!draw_title && !draw_mc && !draw_hud) return;
 
 #if !defined(PSX_GLES3) && !defined(__ANDROID__)
     // Smooth CPU-side fade-in for the HD Memory Card UI (ZERO glReadPixels stalls ->
@@ -1094,6 +1156,238 @@ static void hd_title_gl_draw(int width, int height, void* /*ctx*/) {
         }
     }
 
+    // =========================================================================
+    // PATH C: HD IN-GAME HUD (Toasts #7, Intimacy #6, Minimap #9, Banners #2, Portraits #1)
+    // =========================================================================
+    if (draw_hud) {
+        if (!g_res.mc_panel_prompt.tried) {
+            fs::path dir = find_hd_assets_dir();
+            if (!dir.empty()) {
+                load_png_texture(dir / "mc_panel_prompt.png", g_res.mc_panel_prompt);
+                load_png_texture(dir / "mc_panel_slot_sel.png", g_res.mc_panel_slot_sel);
+            } else {
+                g_res.mc_panel_prompt.tried = true;
+            }
+        }
+        glViewport(0, 0, width, height);
+        glDisable(GL_DEPTH_TEST);
+        glDisable(GL_SCISSOR_TEST);
+        glDisable(GL_CULL_FACE);
+        glDisable(GL_STENCIL_TEST);
+        glEnable(GL_BLEND);
+        g_gl.BlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
+        g_gl.UseProgram(g_res.prog);
+        g_gl.Uniform1i(g_res.u_tex, 0);
+        g_gl.BindVertexArray(g_res.vao);
+
+        const float unit = std::min(static_cast<float>(height) / 720.0f,
+                                    static_cast<float>(width) / 1280.0f);
+        char lbuf[32] = {};
+        text_xlate_get_language(lbuf, sizeof(lbuf));
+        const std::string cur_lang = sanitize_lang_code(lbuf);
+
+        // 1. HD Toast Notification (Top-Center: Quick Save / Auto-Save / Battle Speed / No Encounters)
+        if (toast.active && toast.alpha > 0.01f) {
+            const float tw = 520.0f * unit;
+            const float th = 52.0f * unit;
+            const float tx = (static_cast<float>(width) - tw) * 0.5f;
+            const float ty = 18.0f * unit;
+            if (g_res.mc_panel_prompt.id) {
+                draw_quad_px(width, height, tx, ty, tw, th,
+                             0.0f, 0.0f, 1.0f, 1.0f, g_res.mc_panel_prompt.id,
+                             1.0f, 1.0f, 1.0f, 0.92f * toast.alpha);
+            }
+            const CachedTex* tt = get_or_render_hd_text(
+                toast.text, 560, 56, 24, 248, 244, 220, true, cur_lang);
+            if (tt && tt->id) {
+                draw_quad_px(width, height, tx + 10.0f * unit, ty + 4.0f * unit,
+                             tw - 20.0f * unit, th - 8.0f * unit,
+                             0.0f, 0.0f, 1.0f, 1.0f, tt->id,
+                             1.0f, 1.0f, 1.0f, toast.alpha);
+            }
+        }
+
+        // 2. Heroine Intimacy HUD Widget (#6, Top-Right, toggled with F3 or auto-shown on date delta)
+        if (intimacy.visible && !draw_title && !draw_mc) {
+            static const char* kGirlsEn[7] = {"Sodina", "Wyna", "Kyleen", "Nelsha", "Muza", "Marion", "Milene"};
+            static const char* kGirlsRu[7] = {"Содина", "Вайна", "Кайлин", "Нельша", "Муза", "Марион", "Милена"};
+            static const char* kGirlsUk[7] = {"Содіна", "Вайна", "Кайлін", "Нельша", "Муза", "Маріон", "Мілена"};
+            const char** names = (cur_lang == "ru") ? kGirlsRu : ((cur_lang == "uk") ? kGirlsUk : kGirlsEn);
+
+            std::string body = (cur_lang == "ru") ? "Близость [F3]\n" :
+                               (cur_lang == "uk") ? "Близькість [F3]\n" : "Intimacy [F3]\n";
+            int shown = 0;
+            for (int g = 0; g < 7; ++g) {
+                if (intimacy.levels[g] > 0 || intimacy.last_changed_idx == g) {
+                    char row[64];
+                    if (intimacy.last_changed_idx == g && intimacy.last_delta != 0) {
+                        std::snprintf(row, sizeof(row), "%s: Lv.%u (%+d!)\n",
+                                      names[g], intimacy.levels[g], intimacy.last_delta);
+                    } else {
+                        std::snprintf(row, sizeof(row), "%s: Lv.%u\n", names[g], intimacy.levels[g]);
+                    }
+                    body += row;
+                    ++shown;
+                }
+            }
+            if (shown == 0) body += (cur_lang == "ru") ? "Пока нет встреч" : "No heroines met";
+
+            const float pw = 248.0f * unit;
+            const float ph = (52.0f + std::max(1, shown) * 26.0f) * unit;
+            const float px = static_cast<float>(width) - pw - 16.0f * unit;
+            const float py = 16.0f * unit;
+            if (g_res.mc_panel_slot_sel.id) {
+                draw_quad_px(width, height, px, py, pw, ph,
+                             0.0f, 0.0f, 1.0f, 1.0f, g_res.mc_panel_slot_sel.id,
+                             1.0f, 1.0f, 1.0f, 0.86f);
+            }
+            const CachedTex* it = get_or_render_hd_text(
+                body, 280, static_cast<int>(52 + std::max(1, shown) * 28), 20,
+                255, 224, 232, false, cur_lang);
+            if (it && it->id) {
+                draw_quad_px(width, height, px + 10.0f * unit, py + 6.0f * unit,
+                             pw - 20.0f * unit, ph - 12.0f * unit,
+                             0.0f, 0.0f, 1.0f, 1.0f, it->id,
+                             1.0f, 1.0f, 1.0f, 0.96f);
+            }
+        }
+
+        // 3. Smart HD Minimap & Compass (#9, Bottom-Right, toggled with F2)
+        if (minimap.visible && !draw_title && !draw_mc) {
+            const float mw = 216.0f * unit;
+            const float mh = 112.0f * unit;
+            const float mx = static_cast<float>(width) - mw - 16.0f * unit;
+            const float my = static_cast<float>(height) - mh - 16.0f * unit;
+            if (g_res.mc_panel_slot_sel.id) {
+                draw_quad_px(width, height, mx, my, mw, mh,
+                             0.0f, 0.0f, 1.0f, 1.0f, g_res.mc_panel_slot_sel.id,
+                             1.0f, 1.0f, 1.0f, 0.84f);
+            }
+            // Compute cardinal heading from camera yaw
+            static const char* kDir[8] = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
+            float deg = minimap.cam_yaw_rad * (180.0f / 3.14159265f);
+            while (deg < 0.0f) deg += 360.0f;
+            while (deg >= 360.0f) deg -= 360.0f;
+            const int dir_idx = static_cast<int>((deg + 22.5f) / 45.0f) & 7;
+            // Quantize coords to multiples of 8 & heading to multiples of 10 deg so GDI text cache stays tiny!
+            const int qdeg = (static_cast<int>(deg + 5.0f) / 10) * 10;
+            const int qx   = (static_cast<int>(minimap.player_x) / 8) * 8;
+            const int qz   = (static_cast<int>(minimap.player_z) / 8) * 8;
+            char mbuf[128];
+            if (cur_lang == "ru") {
+                std::snprintf(mbuf, sizeof(mbuf), "Компас: %s (%d°)\nГлава %u · %s\nX:%d  Z:%d",
+                              kDir[dir_idx], qdeg, minimap.chapter,
+                              minimap.in_worldmap ? "Карта мира" : "Локация",
+                              qx, qz);
+            } else {
+                std::snprintf(mbuf, sizeof(mbuf), "Compass: %s (%d°)\nCh.%u · %s\nX:%d  Z:%d",
+                              kDir[dir_idx], qdeg, minimap.chapter,
+                              minimap.in_worldmap ? "World Map" : "Field",
+                              qx, qz);
+            }
+            const CachedTex* mt = get_or_render_hd_text(mbuf, 250, 118, 19, 196, 232, 255, true, cur_lang);
+            if (mt && mt->id) {
+                draw_quad_px(width, height, mx + 8.0f * unit, my + 6.0f * unit,
+                             mw - 16.0f * unit, mh - 12.0f * unit,
+                             0.0f, 0.0f, 1.0f, 1.0f, mt->id,
+                             1.0f, 1.0f, 1.0f, 0.96f);
+            }
+        }
+
+        // 4. HD Character Portrait Overlay (#1: 1998 cel-shaded anime HD portraits)
+        if (portrait_snap.active && !draw_title && !draw_mc && !portrait_snap.char_id.empty()) {
+            auto& ptex = g_portrait_cache[portrait_snap.char_id];
+            if (!ptex.tried) {
+                fs::path dir = find_hd_assets_dir();
+                if (!dir.empty()) {
+                    fs::path ppath = dir.parent_path() / "portraits_hd" / (portrait_snap.char_id + ".png");
+                    if (!fs::exists(ppath)) {
+                        ppath = dir / "portraits_hd" / (portrait_snap.char_id + ".png");
+                    }
+                    load_png_texture(ppath, ptex);
+                } else {
+                    ptex.tried = true;
+                }
+            }
+            if (ptex.id) {
+                float palpha = 1.0f;
+                const float elapsed = static_cast<float>(t_now - portrait_snap.start_ms) * 0.001f;
+                palpha = std::clamp(elapsed / 0.22f, 0.0f, 1.0f);
+                if (portrait_snap.end_ms > 0 && t_now + 280u > portrait_snap.end_ms) {
+                    const float rem = static_cast<float>(portrait_snap.end_ms - t_now) / 280.0f;
+                    palpha = std::min(palpha, std::clamp(rem, 0.0f, 1.0f));
+                }
+                const float ph = 256.0f * unit;
+                const float pw = ph * (static_cast<float>(ptex.w) / std::max(1.0f, static_cast<float>(ptex.h)));
+                const float px = 22.0f * unit;
+                const float py = static_cast<float>(height) - ph - 180.0f * unit;
+                if (g_res.mc_panel_slot_sel.id) {
+                    draw_quad_px(width, height, px - 10.0f * unit, py - 10.0f * unit,
+                                 pw + 20.0f * unit, ph + 20.0f * unit,
+                                 0.0f, 0.0f, 1.0f, 1.0f, g_res.mc_panel_slot_sel.id,
+                                 1.0f, 1.0f, 1.0f, 0.72f * palpha);
+                }
+                draw_quad_px(width, height, px, py, pw, ph,
+                             0.0f, 0.0f, 1.0f, 1.0f, ptex.id,
+                             1.0f, 1.0f, 1.0f, palpha);
+            }
+        }
+
+        // 5. HD Overlay Banners (#2: GAME OVER, Chapter Cards, PAUSE, Now Loading)
+        if (banner_snap.active && !draw_title && !draw_mc) {
+            float balpha = 1.0f;
+            const float elapsed = static_cast<float>(t_now - banner_snap.start_ms) * 0.001f;
+            balpha = std::clamp(elapsed / 0.28f, 0.0f, 1.0f);
+            if (banner_snap.end_ms > 0 && t_now + 350u > banner_snap.end_ms) {
+                const float rem = static_cast<float>(banner_snap.end_ms - t_now) / 350.0f;
+                balpha = std::min(balpha, std::clamp(rem, 0.0f, 1.0f));
+            }
+
+            std::string title_str;
+            uint8_t tr = 255, tg = 240, tb = 190;
+            if (banner_snap.kind == HdBannerKind::GameOver) {
+                title_str = (cur_lang == "ru") ? "КОНЕЦ ИГРЫ" :
+                            (cur_lang == "uk") ? "КІНЕЦЬ ГРИ" : "GAME OVER";
+                tr = 255; tg = 120; tb = 120;
+            } else if (banner_snap.kind == HdBannerKind::ChapterCard) {
+                title_str = banner_snap.subtitle.empty() ? "NEW CHAPTER" : banner_snap.subtitle;
+                tr = 255; tg = 228; tb = 152;
+            } else if (banner_snap.kind == HdBannerKind::Paused) {
+                title_str = (cur_lang == "ru") ? "ПАУЗА" :
+                            (cur_lang == "uk") ? "ПАУЗА" : "PAUSED";
+                tr = 220; tg = 238; tb = 255;
+            } else if (banner_snap.kind == HdBannerKind::NowLoading) {
+                title_str = (cur_lang == "ru") ? "ЗАГРУЗКА..." :
+                            (cur_lang == "uk") ? "ЗАВАНТАЖЕННЯ..." : "NOW LOADING...";
+                tr = 210; tg = 232; tb = 255;
+            }
+
+            if (!title_str.empty()) {
+                const bool compact = (banner_snap.kind == HdBannerKind::NowLoading);
+                const float bw = (compact ? 320.0f : 620.0f) * unit;
+                const float bh = (compact ? 58.0f : 124.0f) * unit;
+                const float bx = compact ? (static_cast<float>(width) - bw - 22.0f * unit)
+                                         : (static_cast<float>(width) - bw) * 0.5f;
+                const float by = compact ? (static_cast<float>(height) - bh - 22.0f * unit)
+                                         : (static_cast<float>(height) - bh) * 0.42f;
+                if (g_res.mc_panel_prompt.id) {
+                    draw_quad_px(width, height, bx, by, bw, bh,
+                                 0.0f, 0.0f, 1.0f, 1.0f, g_res.mc_panel_prompt.id,
+                                 1.0f, 1.0f, 1.0f, 0.92f * balpha);
+                }
+                const CachedTex* bt = get_or_render_hd_text(
+                    title_str, compact ? 340 : 680, compact ? 64 : 116,
+                    compact ? 24 : 44, tr, tg, tb, true, cur_lang);
+                if (bt && bt->id) {
+                    draw_quad_px(width, height, bx + 14.0f * unit, by + 8.0f * unit,
+                                 bw - 28.0f * unit, bh - 16.0f * unit,
+                                 0.0f, 0.0f, 1.0f, 1.0f, bt->id,
+                                 1.0f, 1.0f, 1.0f, balpha);
+                }
+            }
+        }
+    }
+
     // Restore exact previous GL state
     glPixelStorei(GL_UNPACK_ALIGNMENT, prev_unpack_align);
     g_gl.ActiveTexture(GL_TEXTURE0);
@@ -1219,7 +1513,17 @@ void hd_title_begin_frame(int32_t title_state, int16_t logo_dy, int32_t fade_s5,
     }
     std::lock_guard<std::mutex> lk(g_state_mtx);
     g_mc.active = false;
+    // Commit the PREVIOUS completed frame (after all its mark_menu/mark_press_start/mark_copyright
+    // calls have finished!) — never commit a half-built frame on VBlank!
     if (g_has_pending) {
+        // Preserve menu/press_start if this single frame had neither (prevents 1-frame menu blink)
+        if (!g_pending.show_menu && !g_pending.show_press_start && g_live.active &&
+            g_pending.title_state == g_live.title_state) {
+            g_pending.show_menu = g_live.show_menu;
+            g_pending.menu_row = g_live.menu_row;
+            g_pending.show_press_start = g_live.show_press_start;
+            g_pending.show_copyright = g_live.show_copyright;
+        }
         g_live = g_pending;
         g_live.last_update_ms = t;
     } else if (!g_live.active) {
@@ -1284,20 +1588,59 @@ void hd_title_mark_copyright() {
 
 void hd_title_vblank_tick() {
     if (!g_is_active.load(std::memory_order_relaxed)) return;
-    {
-        std::lock_guard<std::mutex> lk(g_state_mtx);
-        if (g_has_pending) {
-            g_live = g_pending;
-            g_has_pending = false;
-        }
-    }
-    if (g_idle_vblanks.fetch_add(1, std::memory_order_relaxed) >= 3) {
+    // Allow up to 6 VBlanks (100ms) between 30fps Title Screen frames before
+    // deactivating HD Title, and NEVER overwrite g_live with a half-built g_pending!
+    if (g_idle_vblanks.fetch_add(1, std::memory_order_relaxed) >= 6) {
         std::lock_guard<std::mutex> lk(g_state_mtx);
         g_live.active = false;
         g_pending.active = false;
         g_has_pending = false;
         g_is_active.store(false, std::memory_order_relaxed);
     }
+}
+
+void hd_banner_trigger(HdBannerKind kind, const char* subtitle_utf8, int duration_ms) {
+    hd_title_ensure_registered();
+    std::lock_guard<std::mutex> lk(g_state_mtx);
+    const uint64_t t = now_ms();
+    g_banner.active = (kind != HdBannerKind::None);
+    g_banner.kind = kind;
+    g_banner.subtitle = (subtitle_utf8 && subtitle_utf8[0]) ? subtitle_utf8 : "";
+    g_banner.start_ms = t;
+    g_banner.end_ms = (duration_ms > 0) ? (t + static_cast<uint64_t>(duration_ms)) : 0u;
+    g_overlay_active.store(g_banner.active || g_portrait.active, std::memory_order_relaxed);
+}
+
+void hd_banner_clear() {
+    std::lock_guard<std::mutex> lk(g_state_mtx);
+    g_banner.active = false;
+    g_banner.kind = HdBannerKind::None;
+    g_banner.subtitle.clear();
+    g_overlay_active.store(g_portrait.active, std::memory_order_relaxed);
+}
+
+void hd_portrait_show(const char* char_id, int duration_ms) {
+    if (!char_id || !char_id[0]) return;
+    hd_title_ensure_registered();
+    std::lock_guard<std::mutex> lk(g_state_mtx);
+    const uint64_t t = now_ms();
+    g_portrait.active = true;
+    g_portrait.char_id = char_id;
+    g_portrait.start_ms = t;
+    g_portrait.end_ms = (duration_ms > 0) ? (t + static_cast<uint64_t>(duration_ms)) : 0u;
+    g_overlay_active.store(true, std::memory_order_relaxed);
+}
+
+void hd_portrait_clear() {
+    std::lock_guard<std::mutex> lk(g_state_mtx);
+    g_portrait.active = false;
+    g_portrait.char_id.clear();
+    g_overlay_active.store(g_banner.active, std::memory_order_relaxed);
+}
+
+bool hd_title_is_active() {
+    return g_is_active.load(std::memory_order_relaxed) ||
+           g_mc_active.load(std::memory_order_relaxed);
 }
 
 void hd_title_session_reset() {
@@ -1310,8 +1653,13 @@ void hd_title_session_reset() {
     g_mc.selected_slot = 0;
     g_mc.selected_file = 0;
     g_mc.phase = McPhase::Checking;
+    g_banner.active = false;
+    g_banner.subtitle.clear();
+    g_portrait.active = false;
+    g_portrait.char_id.clear();
     g_is_active.store(false, std::memory_order_relaxed);
     g_mc_active.store(false, std::memory_order_relaxed);
+    g_overlay_active.store(false, std::memory_order_relaxed);
     g_idle_vblanks.store(0, std::memory_order_relaxed);
 }
 

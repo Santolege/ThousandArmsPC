@@ -6,6 +6,7 @@
 
 **Native Windows x64 Static Recompilation Port & Full Game Editor (*Thousand Arms Studio*) for the PlayStation 1 Classic *Thousand Arms* (Atlus / Red Entertainment, 1998)**
 
+[![Version](https://img.shields.io/badge/Version-v2.0.0-2563EB?style=for-the-badge)](https://github.com/Santolege/ThousandArmsPC/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078D6?style=for-the-badge&logo=windows)](#requirements)
 [![Languages](https://img.shields.io/badge/Languages-11%20Supported-10B981?style=for-the-badge)](#11-language-localization-support)
 [![Dual Audio](https://img.shields.io/badge/Audio-EN%20%2F%20JP%20Undub-8B5CF6?style=for-the-badge)](#dual-audio-english--japanese-voice-acting--undub)
@@ -58,6 +59,8 @@ A complete visual modding suite (`ThousandArmsEditor.bat`) backed by a **live C+
 | **Quests & Events Builder** | Visual trigger/action builder (triggers: hotkey, location enter, story flag, min GP; actions: OSD toast, give GP, full party heal, intimacy, cutscene). |
 | **Visual `.TEX` Texture Editor** | Inspect every PS1 VRAM texture block in any `.STM` archive, download as PNG, and upload custom PNG overrides. |
 | **`.STR` Cutscene Player & Manager** | Native zero-artifact **PS1 MDEC v2/v3 video + 37.8 kHz stereo XA-ADPCM audio** playback (`editor/psx_str_native.dll`) with scrubbing, plus custom `.MP4`/`.WebM` replacement uploads. |
+| **Dating Simulator & Intimacy Editor** | Live editor for all **7 heroines** (*Sodina, Wyna, Kyleen, Nelsha, Muza, Marion, Kyoka*): adjust Intimacy (0–255), mood, and date counters with real-time RAM sync. |
+| **One-Click `.tapcmod` Sharing** | Export your entire Studio project (maps, dialogues, quests, textures, stats) into a single portable **`.tapcmod`** archive and import community mods with built-in zip-slip safety validation. |
 | **Editor Localization (`EN / РУС / УКР`)** | Instant language switcher in the top bar (**English by default**, Russian, Ukrainian) persisted across sessions. |
 
 ---
@@ -76,6 +79,10 @@ A complete visual modding suite (`ThousandArmsEditor.bat`) backed by a **live C+
 - **7 Built-in Post-Processing Shaders** (`shaders/*.pfx`) — *AMD CAS Sharp*, *Vibrant Anime*, *CRT Trinitron Royale*, *Retro LCD Grid*, *Warm 90s Film*, *Vintage Sepia*, and *Noir Monochrome*.
 - **Full HD Animated Title Screen** (`src/tapc_hd_title.cpp`) — Large artistic **Thousand Arms PC** HD logo with original slide-up animation, smooth floating motion, and a 5-second crystalline sheen shimmer; 1:1 HD redrawn watercolor crossed-swords background; crisp HD menu text across all 11 languages with a native **EXIT GAME** option; and authentic **ATLUS** & **RED Company** logos.
 - **Full HD Memory Card & Load/Save Screen** — Completely redrawn artistic Spirit Blacksmith forge backdrop, ornate sapphire-and-gold glass cards (`File No.1..3`), realistic HD PlayStation 1 Memory Card icons (`SLOT 1 / SLOT 2`), and crisp antialiased HD TrueType UI text across all 11 languages.
+- **HD 1998 Cel-Shaded Anime Portraits & Chapter Banners** (`assets/portraits_hd/`, `src/tapc_qol.cpp`) — Authentic 1998 cel-shaded anime HD heroine portraits (`Sodina`, `Wyna`, `Kyleen`, `Nelsha`, `Muza`, `Marion`, `Kyoka`, `Milene`) plus stylized HD location/chapter banners.
+- **60 FPS Smooth Camera Interpolation & External HD FMV** (`src/tapc_freecam.cpp`, `src/tapc_hd_fmv.cpp`) — Toggle smooth 60 FPS camera interpolation (`Shift+F4`) and drop upscaled `.mp4`/`.webm` cutscenes into `movies_hd/` for automatic HD playback.
+- **Quality-of-Life HUD & Gameplay Toggles** (`src/tapc_qol.cpp`) — Toggleable **HD Minimap & Compass (`F2`)**, **Heroine Intimacy HUD (`F3`)**, **Game Speed 1x / 2x / 3x (`Shift+F6`)**, **No Random Encounters (`Shift+F7`)**, **Conflict-Free Auto-Save (`Shift+F8`)**, **Native Controller Button Glyphs** (PlayStation / Xbox / Nintendo / Keyboard via `Shift+F2`), and **Async GitHub Update Checker** in the Launcher.
+- **Smart GPU Resolution & Battery Mode (Fast)** — Automatically requests the discrete GPU (NVIDIA Optimus / AMD Switchable Graphics), opts out of Windows EcoQoS throttling, picks optimal default internal resolution (`2x` on integrated GPUs, `4x` on discrete GPUs), and offers a **Battery Mode (Fast)** toggle under **Settings → General** for smooth 60 FPS on laptops running on battery.
 
 ---
 
@@ -153,9 +160,16 @@ A complete visual modding suite (`ThousandArmsEditor.bat`) backed by a **live C+
 | Action | Keyboard | Gamepad |
 | :--- | :--- | :--- |
 | **In-Game Menu (Settings / Language / Discs / Saves)** | `F10` or `Ctrl + L` | `Select + L3` |
-| **Free Camera Toggle (Gameplay & Cutscenes)** | `F8` | — |
+| **Quick Save / Quick Load / Save Slot Menu** | `F5` / `F6` / `F7` | — |
+| **Time Rewind Menu (PS5-Style 100s Timeline)** | `F8` | Configured in Settings → Hotkeys |
+| **HD Minimap & Compass / Controller Icon Style** | `F2` / `Shift + F2` | — |
+| **Heroine Intimacy HUD** | `F3` | — |
+| **Free Camera Toggle / 60 FPS Smooth Camera** | `F4` / `Shift + F4` | — |
 | **Free Camera Movement** | `WASD` / `Q` / `E` / `Arrows` / `Shift` | — |
-| **Time Rewind Menu (100s Timeline)** | Configured in Settings → Rewind | Configured in Settings → Rewind |
+| **Game Speed (1x / 2x / 3x)** | `Shift + F6` | — |
+| **No Random Encounters Toggle** | `Shift + F7` | — |
+| **Auto-Save Toggle (Conflict-Free)** | `Shift + F8` | — |
+| **Scanlines Toggle** | `Shift + F5` | — |
 | **Unlock Hidden `Secrets` Tab (Cheats & Trophies)** | `Ctrl + Shift + T` (in Launcher) | — |
 
 ### Thousand Arms Studio (3D Viewport)
@@ -195,7 +209,8 @@ python tools/build_localized_ui_tex.py
 ## Project Structure
 
 - `src/tapc_plugin.cpp` — Runtime hooks, VWF proportional font engine, dynamic dialogue auto-fit, live `.TEX` sprite replacement, Dual Audio undub redirect, animated title logo & exit menu.
-- `src/tapc_freecam.cpp` / `.h` — Free 3D Camera (gameplay & cutscenes) with full-location geometry loading.
+- `src/tapc_freecam.cpp` / `.h` — Free 3D Camera (gameplay & cutscenes), 60 FPS smooth camera interpolation, and full-location geometry loading.
+- `src/tapc_qol.cpp` / `.h` & `src/tapc_hd_fmv.cpp` / `.h` — Quality-of-Life HUD (HD Minimap, Intimacy HUD, HD Portraits & Banners, Speed 1x/2x/3x, No Encounters, Auto-Save, Native Pad Glyphs, Battery Mode, Async Update Checker) and external `movies_hd/` playback.
 - `src/tapc_editor_mod.cpp` / `.h` — Live C++ Runtime Mod Loader for **Thousand Arms Studio** projects (`mods/editor_project/`).
 - `src/tapc_trophies_cheats.cpp`, `src/tapc_trophies_data.inc` & `src/tapc_ra.cpp` / `.h` — 116 RetroAchievements trophy triggers, native WinHTTP RetroAchievements live sync & offline trophy migration, PlayStation tier toast dispatcher, and cheat engine.
 - `editor/` — **Thousand Arms Studio** web server (`studio_server.py`), PS1 `.TMD`/`.TEX` 3D & VRAM decoder (`psx_tex_tmd.py`), native C MDEC + XA-ADPCM `.STR` decoder (`psx_str_native.c` / `.dll`), and localized web UI (`web/{index.html,i18n.js,app.js,style.css}`).

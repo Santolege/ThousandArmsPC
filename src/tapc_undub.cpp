@@ -11,6 +11,7 @@
  */
 
 #include "tapc_undub.h"
+#include "tapc_hd_fmv.h"
 
 #include <algorithm>
 #include <array>
@@ -63,6 +64,7 @@ struct StrMap {
     uint32_t us_secs = 0;
     uint32_t jp_lba = 0;
     uint32_t jp_secs = 0;
+    std::string name;
 };
 
 struct VagExtent {
@@ -507,6 +509,7 @@ static void on_disc_mounted(const char* iso_path) {
             sm.us_secs = (kv.second.size + 2047u) / 2048u;
             sm.jp_lba = jit->second.lba;
             sm.jp_secs = (jit->second.size + 2047u) / 2048u;
+            sm.name = path;
             g_str_maps.push_back(sm);
         } else if (ends_with_ci(path, ".STM")) {
             StmArchive sa;
@@ -569,6 +572,9 @@ static int cdrom_sector_override(uint32_t lba, uint8_t* raw_2352_out) {
     for (const auto& sm : g_str_maps) {
         if (lba >= sm.us_lba && lba < sm.us_lba + sm.us_secs) {
             const uint32_t off = lba - sm.us_lba;
+            if (off == 0u && !sm.name.empty()) {
+                tapc_hd_fmv_try_play(sm.name.c_str(), g_voice_ja.load(std::memory_order_relaxed) ? 1 : 0);
+            }
             if (off < sm.jp_secs) {
                 if (read_raw_sector(g_jp_fp, sm.jp_lba + off, raw_2352_out)) {
                     patch_raw_msf(raw_2352_out, lba);

@@ -1236,6 +1236,110 @@
     selectItem(0);
     selectQuest(0);
     selectCutscene(0);
+
+    // #10: One-click .tapcmod / .zip Mod Package Export & Import
+    if ($("btnExportModPkg")) {
+      $("btnExportModPkg").onclick = () => {
+        window.location.href = "/api/mod/export_package";
+        toast("Exporting .tapcmod package...");
+      };
+    }
+    if ($("btnImportModPkg") && $("modPkgFileInput")) {
+      $("btnImportModPkg").onclick = () => $("modPkgFileInput").click();
+      $("modPkgFileInput").onchange = async (ev) => {
+        const f = ev.target.files[0];
+        if (!f) return;
+        const arr = new Uint8Array(await f.arrayBuffer());
+        let bin = "";
+        for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+        const res = await apiPost("/api/mod/import_package", {
+          filename: f.name,
+          data_b64: btoa(bin),
+        });
+        if (res.ok) {
+          toast(`Imported ${res.files} files from ${f.name}! Reloading...`);
+          setTimeout(() => location.reload(), 900);
+        } else {
+          toast("Import error: " + (res.error || "unknown"));
+        }
+      };
+    }
+
+    // #11: Dating Simulator Editor Tab
+    let datingGirls = [];
+    let selGirlIdx = 0;
+    async function loadDatingTab() {
+      const res = await apiGet("/api/dating/list");
+      datingGirls = res.girls || [];
+      renderDatingGirlList();
+      if (datingGirls.length) selectDatingGirl(selGirlIdx);
+    }
+    function renderDatingGirlList() {
+      const el = $("datingGirlList");
+      if (!el) return;
+      el.innerHTML = "";
+      const lang = (window.getStudioLang && window.getStudioLang()) || "en";
+      datingGirls.forEach((g, idx) => {
+        const div = document.createElement("div");
+        div.className = "list-item" + (idx === selGirlIdx ? " active" : "");
+        const nm = lang === "ru" ? g.name_ru : (lang === "uk" ? g.name_uk : g.name);
+        div.innerHTML = `<div class="list-item-title">${nm}</div><div class="list-item-sub">${g.stm}</div>`;
+        div.onclick = () => selectDatingGirl(idx);
+        el.appendChild(div);
+      });
+    }
+    function selectDatingGirl(idx) {
+      selGirlIdx = idx;
+      renderDatingGirlList();
+      const g = datingGirls[idx];
+      if (!g) return;
+      const lang = (window.getStudioLang && window.getStudioLang()) || "en";
+      $("datingGirlTitle").textContent = lang === "ru" ? g.name_ru : (lang === "uk" ? g.name_uk : g.name);
+      $("datingGirlStm").textContent = g.stm;
+      $("datingPortraitImg").src = g.portrait_url;
+      $("datingStartLv").value = (g.custom && g.custom.start_intimacy != null) ? g.custom.start_intimacy : 1;
+      $("datingBonus").value = (g.custom && g.custom.date_bonus != null) ? g.custom.date_bonus : 1;
+      $("datingNotes").value = (g.custom && g.custom.notes) || "";
+
+      const list = $("datingDialogueList");
+      list.innerHTML = "";
+      (g.dialogues || []).forEach((d) => {
+        const row = document.createElement("div");
+        row.className = "mini-item";
+        row.style.flexDirection = "column";
+        row.style.alignItems = "stretch";
+        row.innerHTML = `<div style="font-size:11px;color:var(--muted);">${d.hash} · ${d.module || ""}</div>
+          <input class="input-sm" value="${(d.en || "").replace(/"/g, "&quot;")}" style="margin-top:4px;" />`;
+        const inp = row.querySelector("input");
+        inp.onchange = async () => {
+          d.en = inp.value;
+          await apiPost("/api/save/dialogue", d);
+          toast("Saved date line " + d.hash);
+        };
+        list.appendChild(row);
+      });
+    }
+    if ($("btnSaveDating")) {
+      $("btnSaveDating").onclick = async () => {
+        const g = datingGirls[selGirlIdx];
+        if (!g) return;
+        g.custom = {
+          start_intimacy: parseInt($("datingStartLv").value, 10) || 1,
+          date_bonus: parseInt($("datingBonus").value, 10) || 1,
+          notes: $("datingNotes").value || "",
+        };
+        const payload = {};
+        datingGirls.forEach((x) => { payload[x.id] = x.custom || {}; });
+        await apiPost("/api/save/dating", payload);
+        toast("Saved Dating Simulator config!");
+      };
+    }
+    const datingTabBtn = document.querySelector('.tab[data-tab="dating"]');
+    if (datingTabBtn) {
+      datingTabBtn.addEventListener("click", () => {
+        if (!datingGirls.length) loadDatingTab();
+      });
+    }
   }
   boot();
 })();

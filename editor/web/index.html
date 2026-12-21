@@ -21,6 +21,7 @@
       <button class="tab" data-tab="characters" data-i18n="tab_characters">Characters</button>
       <button class="tab" data-tab="items" data-i18n="tab_items">Items &amp; Magic</button>
       <button class="tab" data-tab="dialogues" data-i18n="tab_dialogues">Dialogues</button>
+      <button class="tab" data-tab="dating" data-i18n="tab_dating">Dating Sim</button>
       <button class="tab" data-tab="quests" data-i18n="tab_quests">Quests &amp; Events</button>
       <button class="tab" data-tab="textures" data-i18n="tab_textures">Textures .TEX</button>
       <button class="tab" data-tab="cutscenes" data-i18n="tab_cutscenes">Cutscenes</button>
@@ -414,6 +415,37 @@
       </div>
     </section>
 
+    <!-- ==================== 6B. DATING SIMULATOR EDITOR (#11) ==================== -->
+    <section class="panel" id="tab-dating">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <span data-i18n="dating_girls_title">Heroines (7)</span>
+        </div>
+        <div class="list" id="datingGirlList"></div>
+      </aside>
+      <div class="center-stage pad-stage">
+        <div class="card">
+          <div class="row-gap" style="align-items:center;gap:16px;margin-bottom:14px;">
+            <img id="datingPortraitImg" src="" alt="" style="width:112px;height:112px;object-fit:contain;border-radius:10px;background:#0e1526;border:1px solid #2b3a5c;" />
+            <div>
+              <h2 id="datingGirlTitle" style="margin:0 0 4px 0;">Sodina</h2>
+              <div id="datingGirlStm" style="font-size:12px;color:var(--muted);">DATE/DATE00.STM</div>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group"><label data-i18n="lbl_start_intimacy">Starting Intimacy Level (0..10)</label><input id="datingStartLv" type="number" min="0" max="10" value="1" /></div>
+            <div class="form-group"><label data-i18n="lbl_date_bonus">Date Intimacy Bonus (+0..5)</label><input id="datingBonus" type="number" min="0" max="5" value="1" /></div>
+          </div>
+          <div class="form-group"><label data-i18n="lbl_dating_notes">Date Script / Notes</label><textarea id="datingNotes" rows="2"></textarea></div>
+          <div class="row-gap" style="margin-bottom:14px;">
+            <button class="btn btn-primary" id="btnSaveDating" data-i18n="btn_save_dating">Save Dating Config</button>
+          </div>
+          <h3 data-i18n="dating_lines_title" style="margin:8px 0;">Date Dialogues &amp; Choices</h3>
+          <div id="datingDialogueList" class="mini-list" style="max-height:320px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== 7. ARCHIVES & MOD BUILD ==================== -->
     <section class="panel" id="tab-archives">
       <aside class="sidebar">
@@ -439,8 +471,11 @@
             </div>
           </div>
           <div class="form-group"><label data-i18n="lbl_notes">Notes</label><textarea id="projNotes" rows="2"></textarea></div>
-          <div class="row-gap" style="margin-top:10px;">
+          <div class="row-gap" style="margin-top:10px;flex-wrap:wrap;">
             <button class="btn btn-primary" id="btnSaveProjectMeta" data-i18n="btn_save_proj_meta">Save Mod Settings</button>
+            <button class="btn btn-primary" id="btnExportModPkg" data-i18n="btn_export_mod_pkg">Export .tapcmod</button>
+            <button class="btn" id="btnImportModPkg" data-i18n="btn_import_mod_pkg">Import .tapcmod / .zip</button>
+            <input type="file" id="modPkgFileInput" accept=".tapcmod,.zip" class="hidden" />
             <button class="btn btn-accent" id="btnLaunchGame2" data-i18n="btn_launch_game2">Launch Thousand Arms PC</button>
           </div>
         </div>
