@@ -225,6 +225,12 @@
       stm_browser_title: ".STM Archive Contents",
       stm_browser_title_named: "Archive {path} (Disc {disc})",
       btn_download: "Download",
+      disc_paths_title: "PS1 Disc Image Paths (.CUE / .BIN)",
+      lbl_disc1_path: "Disc 1 (SLUS-00845)",
+      lbl_disc2_path: "Disc 2 (SLUS-00858)",
+      btn_apply_discs: "Load Discs",
+      disc_paths_hint: "Auto-detected from settings.toml, or enter your .cue/.bin paths here.",
+      toast_discs_loaded: "Discs loaded: {discs}",
 
       // Global toasts
       toast_all_saved: "Entire project saved to mods/editor_project/",
@@ -442,6 +448,12 @@
       stm_browser_title: "Содержимое .STM архива",
       stm_browser_title_named: "Архив {path} (Disc {disc})",
       btn_download: "Скачать",
+      disc_paths_title: "Пути к образам дисков PS1 (.CUE / .BIN)",
+      lbl_disc1_path: "Диск 1 (SLUS-00845)",
+      lbl_disc2_path: "Диск 2 (SLUS-00858)",
+      btn_apply_discs: "Загрузить диски",
+      disc_paths_hint: "Определяются автоматически из settings.toml, либо укажите пути .cue/.bin вручную.",
+      toast_discs_loaded: "Загружены диски: {discs}",
 
       toast_all_saved: "Весь проект сохранён в mods/editor_project/",
       toast_game_launched: "Thousand Arms PC запущен с активным модом!",
@@ -658,6 +670,12 @@
       stm_browser_title: "Вміст .STM архіву",
       stm_browser_title_named: "Архів {path} (Disc {disc})",
       btn_download: "Завантажити",
+      disc_paths_title: "Шляхи до образів дисків PS1 (.CUE / .BIN)",
+      lbl_disc1_path: "Диск 1 (SLUS-00845)",
+      lbl_disc2_path: "Диск 2 (SLUS-00858)",
+      btn_apply_discs: "Завантажити диски",
+      disc_paths_hint: "Визначаються автоматично із settings.toml, або вкажіть шляхи .cue/.bin вручну.",
+      toast_discs_loaded: "Завантажено диски: {discs}",
 
       toast_all_saved: "Увесь проєкт збережено в mods/editor_project/",
       toast_game_launched: "Thousand Arms PC запущено з активним модом!",

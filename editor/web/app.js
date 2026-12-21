@@ -1135,6 +1135,16 @@
     toast(r.ok ? t("toast_game_launched") : t("toast_launch_err", { err: r.error }));
   }
   $("btnLaunchGame").onclick = launchGame; $("btnLaunchGame2").onclick = launchGame;
+  $("btnApplyDiscs").onclick = async () => {
+    const r = await apiPost("/api/set_discs", { disc1: $("cfgDisc1").value, disc2: $("cfgDisc2").value });
+    if (r.ok) {
+      if (lastStatus) { lastStatus.discs = r.discs; lastStatus.disc_paths = r.disc_paths; }
+      refreshStatusLine();
+      toast(t("toast_discs_loaded", { discs: (r.discs || []).join(", ") || t("none") }));
+      selectLocation(state.selLoc);
+      loadArchiveFiles();
+    }
+  };
 
   let lastStatus = null;
   function refreshStatusLine() {
@@ -1195,6 +1205,10 @@
     const [st, proj] = await Promise.all([apiGet("/api/status"), apiGet("/api/project")]);
     lastStatus = st;
     refreshStatusLine();
+    if (st.disc_paths) {
+      $("cfgDisc1").value = st.disc_paths["1"] || "";
+      $("cfgDisc2").value = st.disc_paths["2"] || "";
+    }
 
     state.project = proj.project || {};
     state.locations = proj.locations || [];

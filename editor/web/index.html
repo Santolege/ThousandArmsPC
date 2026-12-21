@@ -435,6 +435,17 @@
           </div>
         </div>
         <div class="card" style="margin-top:14px;">
+          <h3 data-i18n="disc_paths_title">PS1 Disc Image Paths (.CUE / .BIN)</h3>
+          <div class="form-grid-2">
+            <div class="form-group"><label data-i18n="lbl_disc1_path">Disc 1 (SLUS-00845)</label><input id="cfgDisc1" placeholder="D:\Games\Thousand Arms (USA) (Disc 1).cue" /></div>
+            <div class="form-group"><label data-i18n="lbl_disc2_path">Disc 2 (SLUS-00858)</label><input id="cfgDisc2" placeholder="D:\Games\Thousand Arms (USA) (Disc 2).cue" /></div>
+          </div>
+          <div class="row-gap" style="margin-top:6px;">
+            <button class="btn btn-primary btn-sm" id="btnApplyDiscs" data-i18n="btn_apply_discs">Load Discs</button>
+            <span style="font-size:12px;color:var(--muted);" data-i18n="disc_paths_hint">Auto-detected from settings.toml, or enter your .cue/.bin paths here.</span>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px;">
           <h3 id="stmBrowserTitle" data-i18n="stm_browser_title">.STM Archive Contents</h3>
           <div id="stmItemList" class="mini-list" style="max-height:320px;overflow:auto;"></div>
         </div>

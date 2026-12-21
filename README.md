@@ -137,7 +137,7 @@ A complete visual modding suite (`ThousandArmsEditor.bat`) backed by a **live C+
 
 ## How to Run Thousand Arms Studio (Editor)
 
-1. Run `Thousand Arms PC.exe` at least once so your Disc 1 / Disc 2 paths are saved (`disc_probe.json`).
+1. Run `Thousand Arms PC.exe` at least once so your disc path is saved in `settings.toml` (the Editor automatically reads `settings.toml` and scans the same folder for both Disc 1 & Disc 2 — or you can enter your `.cue`/`.bin` paths directly under **Archives & Mod** in the Editor).
 2. Double-click **`ThousandArmsEditor.bat`** (or run `python editor/studio_server.py`).
 3. Your browser will open **`http://127.0.0.1:8765`** automatically (default UI language: **EN**, switchable to **РУС** / **УКР** in the top-right corner).
 4. Edit locations, 3D World Map, characters, items, dialogues, quests, `.TEX` textures, or `.STR` cutscenes, click **Save Project**, and click **Launch Game** to test your mod live in `Thousand Arms PC.exe`!

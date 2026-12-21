@@ -69,6 +69,7 @@ struct VagExtent {
     uint32_t virt_start = 0;
     uint32_t virt_end = 0;
     uint32_t jp_lba = 0;
+    bool     silent = false;
 };
 
 struct StmArchive {
@@ -361,7 +362,7 @@ static void activate_stm_locked(StmArchive& stm) {
                     kStCdPayload);
     }
 
-    /* Count total JP .VAG sectors needed for this .STM */
+    /* Count total JP .VAG sectors needed for this .STM (+1 sector per US-only .VAG to silence it) */
     uint32_t needed_secs = 0;
     for (size_t pos = 0; pos + 20u <= flat.size(); pos += 20u) {
         if (flat[pos] == 0) break;
@@ -370,8 +371,11 @@ static void activate_stm_locked(StmArchive& stm) {
         std::string fn = to_upper_ascii(std::string(fn_buf));
         if (!ends_with_ci(fn, ".VAG")) continue;
         auto it = jp_toc.find(fn);
-        if (it == jp_toc.end()) continue;
-        needed_secs += (it->second.first + kStCdPayload - 1u) / kStCdPayload;
+        if (it == jp_toc.end()) {
+            needed_secs += 1u;
+        } else {
+            needed_secs += (it->second.first + kStCdPayload - 1u) / kStCdPayload;
+        }
     }
 
     uint32_t base_lba = 0;
@@ -406,7 +410,16 @@ static void activate_stm_locked(StmArchive& stm) {
         std::string fn = to_upper_ascii(std::string(fn_buf));
         if (!ends_with_ci(fn, ".VAG")) continue;
         auto it = jp_toc.find(fn);
-        if (it == jp_toc.end()) continue;
+        if (it == jp_toc.end()) {
+            /* US-only .VAG (e.g. extra split dialogue line like TK0610-3.VAG or US-added BTV*.VAG):
+             * redirect to a 1-sector silent VAG so English audio never leaks in Japanese mode. */
+            const uint32_t us_off = rd_u32_le(flat.data() + pos + 16u);
+            wr_u32_le(flat.data() + pos + 12u, 96u);
+            wr_u32_le(flat.data() + pos + 16u, cur_v - stm.us_lba);
+            stm.extents.push_back({cur_v, cur_v + 1u, stm.us_lba + us_off, true});
+            cur_v += 1u;
+            continue;
+        }
         const uint32_t jp_sz = it->second.first;
         const uint32_t jp_off = it->second.second;
         const uint32_t jp_nsec = (jp_sz + kStCdPayload - 1u) / kStCdPayload;
@@ -414,7 +427,7 @@ static void activate_stm_locked(StmArchive& stm) {
 
         wr_u32_le(flat.data() + pos + 12u, jp_sz);
         wr_u32_le(flat.data() + pos + 16u, cur_v - stm.us_lba);
-        stm.extents.push_back({cur_v, cur_v + jp_nsec, stm.jp_lba + jp_off});
+        stm.extents.push_back({cur_v, cur_v + jp_nsec, stm.jp_lba + jp_off, false});
         cur_v += jp_nsec;
     }
 
@@ -527,10 +540,25 @@ static int cdrom_sector_override(uint32_t lba, uint8_t* raw_2352_out) {
                 stm.extents.begin(), stm.extents.end(), lba,
                 [](uint32_t val, const VagExtent& e) { return val < e.virt_end; });
             if (it != stm.extents.end() && lba >= it->virt_start && lba < it->virt_end) {
-                const uint32_t jp_lba = it->jp_lba + (lba - it->virt_start);
-                if (read_raw_sector(g_jp_fp, jp_lba, raw_2352_out)) {
-                    patch_raw_msf(raw_2352_out, lba);
-                    return 1;
+                if (it->silent) {
+                    if (read_raw_sector(g_us_fp, it->jp_lba, raw_2352_out)) {
+                        uint8_t* payload = raw_2352_out + kMode2UserOff + kStCdHdrBytes;
+                        std::memset(payload, 0, kStCdPayload);
+                        /* Valid 96-byte silent PS1 VAGp (22050 Hz, 3 silent ADPCM blocks with 0x07 end flag) */
+                        payload[0] = 'V'; payload[1] = 'A'; payload[2] = 'G'; payload[3] = 'p';
+                        payload[7] = 0x03u;       /* version 3 */
+                        payload[15] = 0x30u;      /* data size = 48 bytes (3 blocks) */
+                        payload[18] = 0x56u; payload[19] = 0x22u; /* 22050 Hz */
+                        payload[48 + 32 + 1] = 0x07u; /* ADPCM end flag on block 2 */
+                        patch_raw_msf(raw_2352_out, lba);
+                        return 1;
+                    }
+                } else {
+                    const uint32_t jp_lba = it->jp_lba + (lba - it->virt_start);
+                    if (read_raw_sector(g_jp_fp, jp_lba, raw_2352_out)) {
+                        patch_raw_msf(raw_2352_out, lba);
+                        return 1;
+                    }
                 }
             }
         }

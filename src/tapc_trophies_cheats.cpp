@@ -591,7 +591,9 @@ static int tapc_trophies_debug_cmd(const char* args, char* reply, int cap) {
 
 PSX_MOD_CONSTRUCTOR(tapc_register_trophies_cmd) {
     tapc_undub_init();
+#ifndef __ANDROID__
     tapc_ra_init();
+#endif
     (void)psx_mod_register_command("tapc_trophies", tapc_trophies_debug_cmd);
     static const TapcLauncherBridge kBridge = {
         tapc_trophies_count,

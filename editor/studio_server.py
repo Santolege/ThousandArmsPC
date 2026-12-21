@@ -312,18 +312,147 @@ class StudioState:
         self._ensure_project_files()
         self._load_dialogues()
 
+    @staticmethod
+    def _resolve_bin_path(raw_path: str | pathlib.Path) -> pathlib.Path | None:
+        if not raw_path:
+            return None
+        p = pathlib.Path(str(raw_path).strip().strip('"').strip("'"))
+        if not p.is_absolute():
+            for base in (ROOT_DIR, ROOT_DIR / "build-release"):
+                cand = (base / p).resolve()
+                if cand.is_file():
+                    p = cand
+                    break
+        if not p.is_file():
+            return None
+        ext = p.suffix.lower()
+        if ext in (".bin", ".img", ".iso"):
+            return p
+        if ext == ".cue":
+            try:
+                for line in p.read_text(encoding="utf-8", errors="ignore").splitlines():
+                    up = line.upper()
+                    if "FILE" in up and "BINARY" in up:
+                        m = re.search(r'"([^"]+)"', line)
+                        fname = m.group(1) if m else (line.split()[1] if len(line.split()) >= 2 else "")
+                        if fname:
+                            cand = p.parent / fname
+                            if cand.is_file():
+                                return cand
+            except Exception:
+                pass
+        return None
+
+    def _try_mount_disc(self, bin_path: pathlib.Path, hint_idx: int | None = None) -> int | None:
+        try:
+            dr = DiscReader(bin_path)
+            names = {f["path"].upper() for f in dr.list_files()}
+            if "SLUS_008.45" in names:
+                idx = 1
+            elif "SLUS_008.58" in names:
+                idx = 2
+            elif hint_idx in (1, 2) and "SLPS_017.80" not in names and "SLPS_017.81" not in names:
+                idx = hint_idx
+            else:
+                return None
+            if idx not in self.discs:
+                self.discs[idx] = dr
+                print(f"[Studio] Mounted Disc {idx}: {bin_path}")
+            return idx
+        except Exception as exc:
+            print(f"[Studio] Disc open skipped ({bin_path}): {exc}")
+            return None
+
+    def _scan_dir_for_discs(self, directory: pathlib.Path) -> None:
+        if not directory or not directory.is_dir():
+            return
+        if 1 in self.discs and 2 in self.discs:
+            return
+        seen_bins: set[pathlib.Path] = {dr.bin_path.resolve() for dr in self.discs.values()}
+        for pat in ("*.cue", "*.bin"):
+            for entry in sorted(directory.glob(pat)):
+                if 1 in self.discs and 2 in self.discs:
+                    return
+                bp = self._resolve_bin_path(entry)
+                if not bp:
+                    continue
+                rbp = bp.resolve()
+                if rbp in seen_bins:
+                    continue
+                seen_bins.add(rbp)
+                self._try_mount_disc(rbp)
+
     def _load_discs(self) -> None:
+        self.discs.clear()
+        scan_dirs: list[pathlib.Path] = []
+
+        # 1. Explicit Editor config (`mods/editor_project/disc_paths.json`)
+        cfg_p = MOD_DIR / "disc_paths.json"
+        if cfg_p.is_file():
+            try:
+                cfg = json.loads(cfg_p.read_text(encoding="utf-8", errors="ignore"))
+                for idx, key in [(1, "disc1"), (2, "disc2")]:
+                    bp = self._resolve_bin_path(cfg.get(key, ""))
+                    if bp:
+                        self._try_mount_disc(bp, idx)
+                        scan_dirs.append(bp.parent)
+            except Exception as exc:
+                print(f"[Studio] disc_paths.json skipped: {exc}")
+
+        # 2. Launcher `settings.toml` (`[disc] path = "..."`) in ROOT_DIR or build-release/
+        for base in (ROOT_DIR, ROOT_DIR / "build-release"):
+            st_p = base / "settings.toml"
+            if not st_p.is_file():
+                continue
+            try:
+                in_disc = False
+                for line in st_p.read_text(encoding="utf-8", errors="ignore").splitlines():
+                    s = line.strip()
+                    if s.startswith("["):
+                        in_disc = (s.lower() == "[disc]")
+                        continue
+                    if in_disc and "=" in s:
+                        k, v = s.split("=", 1)
+                        if k.strip().lower() in ("path", "disc1", "disc2"):
+                            bp = self._resolve_bin_path(v)
+                            if bp:
+                                self._try_mount_disc(bp)
+                                scan_dirs.append(bp.parent)
+            except Exception as exc:
+                print(f"[Studio] settings.toml skipped: {exc}")
+
+        # 3. `disc_set.json` in ROOT_DIR or build-release/
+        for base in (ROOT_DIR, ROOT_DIR / "build-release"):
+            ds_p = base / "disc_set.json"
+            if not ds_p.is_file():
+                continue
+            try:
+                ds = json.loads(ds_p.read_text(encoding="utf-8", errors="ignore"))
+                for item in ds.get("discs", []):
+                    bp = self._resolve_bin_path(item.get("cue_path", ""))
+                    if bp:
+                        self._try_mount_disc(bp, item.get("index"))
+                        scan_dirs.append(bp.parent)
+            except Exception:
+                pass
+
+        # 4. Legacy `disc_probe.json` / `disc_probe.2.json`
         for idx, probe_name in [(1, "disc_probe.json"), (2, "disc_probe.2.json")]:
             p = ROOT_DIR / probe_name
-            if not p.exists():
+            if not p.is_file():
                 continue
             try:
                 d = json.loads(p.read_text(encoding="utf-8", errors="ignore"))
                 bin_path = pathlib.Path(d["cue_path"]).parent / d["bin_name"]
-                if bin_path.exists():
-                    self.discs[idx] = DiscReader(bin_path)
-            except Exception as exc:
-                print(f"[Studio] Disc {idx} open skipped: {exc}")
+                if bin_path.is_file():
+                    self._try_mount_disc(bin_path, idx)
+                    scan_dirs.append(bin_path.parent)
+            except Exception:
+                pass
+
+        # 5. Scan discovered disc folders + local `disc/` and ROOT_DIR for any missing disc
+        for d in scan_dirs + [ROOT_DIR / "disc", ROOT_DIR]:
+            self._scan_dir_for_discs(d)
 
     def _read_json(self, name: str, default: Any) -> Any:
         p = MOD_DIR / name
@@ -501,11 +630,13 @@ class StudioHandler(BaseHTTPRequestHandler):
         qs = urllib.parse.parse_qs(parsed.query)
 
         if path == "/api/status":
+            exe_ok = (ROOT_DIR / "Thousand Arms PC.exe").exists() or (ROOT_DIR / "build-release" / "Thousand Arms PC.exe").exists()
             self._send_json({
                 "discs": sorted(STATE.discs.keys()),
+                "disc_paths": {str(k): str(v.bin_path) for k, v in STATE.discs.items()},
                 "dialogue_count": len(STATE.dialogues),
                 "mod_dir": str(MOD_DIR),
-                "exe_exists": (ROOT_DIR / "build-release" / "Thousand Arms PC.exe").exists(),
+                "exe_exists": exe_ok,
                 "project": STATE._read_json("project.json", {}),
             })
             return
@@ -828,8 +959,26 @@ class StudioHandler(BaseHTTPRequestHandler):
             self._send_json({"ok": True, "filename": fname, "size": len(raw), "url": f"/movies/{fname}"})
             return
 
+        if path == "/api/set_discs":
+            d1 = str(body.get("disc1", "")).strip()
+            d2 = str(body.get("disc2", "")).strip()
+            STATE._write_json("disc_paths.json", {"disc1": d1, "disc2": d2})
+            STATE.atlas_cache.clear()
+            STATE.sprite_cache.clear()
+            STATE.str_info_cache.clear()
+            STATE.worldmap_3d_cache = None
+            STATE._load_discs()
+            self._send_json({
+                "ok": True,
+                "discs": sorted(STATE.discs.keys()),
+                "disc_paths": {str(k): str(v.bin_path) for k, v in STATE.discs.items()},
+            })
+            return
+
         if path == "/api/launch_game":
-            exe = ROOT_DIR / "build-release" / "Thousand Arms PC.exe"
+            exe = ROOT_DIR / "Thousand Arms PC.exe"
+            if not exe.exists():
+                exe = ROOT_DIR / "build-release" / "Thousand Arms PC.exe"
             if not exe.exists():
                 self._send_json({"ok": False, "error": f"Executable not found: {exe}"}, 404)
                 return
