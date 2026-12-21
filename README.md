@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/title_hd/title_logo_hd.png" alt="Thousand Arms PC" width="520" />
+
 # Thousand Arms PC
 
 **Native Windows x64 Static Recompilation Port & Full Game Editor (*Thousand Arms Studio*) for the PlayStation 1 Classic *Thousand Arms* (Atlus / Red Entertainment, 1998)**
@@ -72,7 +74,8 @@ A complete visual modding suite (`ThousandArmsEditor.bat`) backed by a **live C+
 - **Widescreen & Ultrawide Support** — Switch seamlessly between **4:3 (Original)**, **16:9**, **16:10**, **21:9**, **32:9**, **16:9 (3D Only, 4:3 Menus)**, and **Adaptive (Fit Window)** directly from the Launcher or in-game (`F10`).
 - **Smooth 24-bit FMV Playback** — Hardware-accelerated OpenGL MDEC video decoding with bicubic filtering and chroma smoothing.
 - **7 Built-in Post-Processing Shaders** (`shaders/*.pfx`) — *AMD CAS Sharp*, *Vibrant Anime*, *CRT Trinitron Royale*, *Retro LCD Grid*, *Warm 90s Film*, *Vintage Sepia*, and *Noir Monochrome*.
-- **Custom Animated Title Screen** — Updated animated **Thousand Arms PC** logo (`by Santolege`) with a unified menu font and a native **EXIT GAME** option.
+- **Full HD Animated Title Screen** (`src/tapc_hd_title.cpp`) — Large artistic **Thousand Arms PC** HD logo with original slide-up animation, smooth floating motion, and a 5-second crystalline sheen shimmer; 1:1 HD redrawn watercolor crossed-swords background; crisp HD menu text across all 11 languages with a native **EXIT GAME** option; and authentic **ATLUS** & **RED Company** logos.
+- **Full HD Memory Card & Load/Save Screen** — Completely redrawn artistic Spirit Blacksmith forge backdrop, ornate sapphire-and-gold glass cards (`File No.1..3`), realistic HD PlayStation 1 Memory Card icons (`SLOT 1 / SLOT 2`), and crisp antialiased HD TrueType UI text across all 11 languages.
 
 ---
 

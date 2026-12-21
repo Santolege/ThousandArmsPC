@@ -28,6 +28,7 @@
 #include "psx_cycles.h"
 #include "text_xlate.h"
 #include "tapc_trophies_cheats.h"
+#include "tapc_hd_title.h"
 
 #include <SDL3/SDL.h>
 
@@ -53,6 +54,16 @@
 #include <vector>
 
 extern "C" void psx_tapc_set_export_text_handler(int (*fn)(void));
+
+extern "C" {
+static std::atomic<int> g_tapc_mc_checking_frames{0};
+int tapc_mc_checking_turbo_active(void) {
+    int rem = g_tapc_mc_checking_frames.load(std::memory_order_relaxed);
+    if (rem <= 0) return 0;
+    g_tapc_mc_checking_frames.fetch_sub(1, std::memory_order_relaxed);
+    return 1;
+}
+}
 
 namespace {
 
@@ -1589,6 +1600,28 @@ static int override_ft_set_string_texture(CPUState* cpu) {
         g_string_seen_calls.fetch_add(1, std::memory_order_relaxed);
         tapc_trophies_on_game_string(raw_buf, len);
         const std::string chosen_utf8 = lookup_guest_translation(raw_buf, len, lang_buf, true);
+        // Enable 100% HD Memory Card UI whenever STATUS.BIN displays Memory Card / Load / Save prompts
+        if (std::strstr(raw_buf, "CHECKING MEMORY CARD") != nullptr) {
+            tapc::hd_memcard_update_prompt(raw_buf, chosen_utf8.c_str(), lang_buf);
+            // Turbo-accelerate the PS1 BIOS card-check wait loop (capped at 180 vblanks for safety)
+            g_tapc_mc_checking_frames.store(180, std::memory_order_relaxed);
+        } else if (std::strstr(raw_buf, "MEMORY CARD") != nullptr ||
+            std::strstr(raw_buf, "Memory Card") != nullptr ||
+            std::strstr(raw_buf, "SELECT A SLOT") != nullptr ||
+            std::strstr(raw_buf, "WHICH FILE") != nullptr ||
+            std::strstr(raw_buf, "LOAD THIS") != nullptr ||
+            std::strstr(raw_buf, "SAVE TO") != nullptr ||
+            std::strstr(raw_buf, "OVERWRITE") != nullptr ||
+            std::strstr(raw_buf, "FORMAT") != nullptr ||
+            std::strstr(raw_buf, "NO DATA") != nullptr ||
+            std::strstr(raw_buf, "EMPTY FILE") != nullptr) {
+            tapc::hd_memcard_update_prompt(raw_buf, chosen_utf8.c_str(), lang_buf);
+            g_tapc_mc_checking_frames.store(0, std::memory_order_relaxed);
+        } else {
+            g_tapc_mc_checking_frames.store(0, std::memory_order_relaxed);
+            // Any non-Memory-Card string (e.g. Camp/Dialogue/Battle) immediately hides the HD MemCard UI
+            tapc::hd_memcard_set_active(false);
+        }
         if (!chosen_utf8.empty()) {
             std::string game_bytes = utf8_to_game_bytes(chosen_utf8);
 
@@ -2438,6 +2471,8 @@ static void tapc_session_reset() {
     g_status_ani_va = 0;
     g_sprt_atlas_last_vblank = 0;
     tapc_trophies_cheats_reset();
+    tapc::hd_title_session_reset();
+    g_tapc_mc_checking_frames.store(0, std::memory_order_relaxed);
 #ifdef __ANDROID__
     ensure_guest_arenas_initialized();
 #endif
@@ -2446,11 +2481,20 @@ static void tapc_session_reset() {
 static void tapc_vblank_tick() {
     ++g_vblank_tick_count;
     tapc_trophies_cheats_tick();
+    tapc::hd_title_vblank_tick();
+    {
+        static uint16_t s_prev_pad = 0;
+        const uint16_t cur_pad = psx_mod_read_half(0x8005F680u);
+        const uint16_t edge = static_cast<uint16_t>(cur_pad & ~s_prev_pad);
+        s_prev_pad = cur_pad;
+        if (edge != 0) tapc::hd_memcard_on_pad_pressed(edge);
+    }
     // During 24-bit `.STR` FMV movies (`gpu_display_is_depth24() != 0`), there is zero
     // 3D GTE geometry; temporarily suspending PGXP eliminates any CPU-propagation overhead
     // so CD-XA / SPU movie audio stays 100% stutter-free regardless of Launcher toggles!
     const bool in_fmv = (gpu_display_is_depth24() != 0);
     if (in_fmv) {
+        tapc::hd_memcard_set_active(false);
         if (!g_fmv_pgxp_suspended) {
             g_saved_pgxp_enabled  = pgxp_enabled();
             g_saved_pgxp_cpu_mode = pgxp_cpu_mode();
@@ -2606,6 +2650,12 @@ static int override_title_draw_anim(CPUState* cpu) {
     // 1. Animated `Thousand Arms PC` + `by Santolege (2026\2027)`:
     //    Moves in lockstep with `dy_arg` (`s3 = 48 -> 0` slide-up) and hardware CLUT fade (`s5 = 0..32`)!
     if (anim_id == 1u) {
+        char lbuf[32] = {};
+        text_xlate_get_language(lbuf, sizeof(lbuf));
+        const int32_t title_state = static_cast<int32_t>(psx_mod_read_word(0x8005BE30u));
+        const int32_t fade_s5 = static_cast<int32_t>(cpu->gpr[21]);
+        tapc::hd_title_begin_frame(title_state, dy_arg, fade_s5, lbuf);
+
         g_in_title_draw_reentry = true;
         const uint32_t save_a0 = cpu->gpr[4], save_a1 = cpu->gpr[5];
         const uint32_t save_a2 = cpu->gpr[6];
@@ -2627,6 +2677,7 @@ static int override_title_draw_anim(CPUState* cpu) {
 
     // 2. Unified `Georgia Bold` `PRESS START BUTTON` (`Anim 3` in state 0)
     if (anim_id == 3u) {
+        tapc::hd_title_mark_press_start();
         g_in_title_draw_reentry = true;
         push_title_poly_ft4(cpu, caller_ra, -120, 36, 240u, 16u, 0u, 58u, kClutBlack16, kTPage4Bpp);
         g_in_title_draw_reentry = false;
@@ -2637,6 +2688,7 @@ static int override_title_draw_anim(CPUState* cpu) {
     // 3. Unified `Georgia Bold` 3-row menu (`START` / `CONTINUE` / `EXIT GAME`) in EN, RU, and UK!
     if (anim_id == 4u || anim_id == 5u) {
         if (caller_ra == 0x80025268u) {
+            tapc::hd_title_mark_menu(g_title_menu_row);
             g_in_title_draw_reentry = true;
             const bool sel0 = (g_title_menu_row == 0);
             const bool sel1 = (g_title_menu_row == 1);
@@ -2656,6 +2708,7 @@ static int override_title_draw_anim(CPUState* cpu) {
 
     // 4. Copyright block (`Anim 2`) shifted cleanly down below `EXIT GAME`
     if (anim_id == 2u) {
+        tapc::hd_title_mark_copyright();
         cpu->gpr[7] = 16u;
         func_override_call_original(cpu);
         return 1;

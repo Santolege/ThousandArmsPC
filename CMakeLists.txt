@@ -34,11 +34,13 @@ psxrecomp_add_game_runtime(psx-runtime
         "${CMAKE_CURRENT_SOURCE_DIR}/src/tapc_freecam.cpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/tapc_editor_mod.cpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/tapc_ra.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/tapc_hd_title.cpp"
 )
 
 set_target_properties(psx-runtime PROPERTIES OUTPUT_NAME "Thousand Arms PC")
+target_include_directories(psx-runtime PRIVATE "${PSXRECOMP_ROOT}/runtime/third_party")
 if(WIN32)
-    target_link_libraries(psx-runtime PRIVATE winhttp)
+    target_link_libraries(psx-runtime PRIVATE winhttp gdi32)
 endif()
 if(NOT MSVC)
     set_source_files_properties(
