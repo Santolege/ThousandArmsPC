@@ -46,6 +46,7 @@ __pycache__/
 .vs/
 
 # User-uploaded editor media / overrides
+mods/editor_project/disc_paths.json
 mods/editor_project/movies/*
 mods/editor_project/overrides/*
 mods/editor_project/tex_overrides/*
