@@ -534,10 +534,10 @@
       const slot = (n.sprite_slot !== undefined && n.sprite_slot !== null) ? n.sprite_slot : ((i % 8) + 1);
       const d = document.createElement("div"); d.className = "mini-card";
       d.innerHTML = `<div class="form-row" style="align-items:center;">
-          <img class="char-thumb" src="/api/char/sprite?slot=${slot}" style="flex:0;" />
+          <img class="char-thumb" src="/api/char/sprite?slot=${slot}" style="flex:0 0 auto;" />
           <input value="${n.name}" data-k="name" />
           <input type="number" min="0" max="13" value="${slot}" data-k="sprite_slot" title="${t("title_chr_sprite")}" style="max-width:52px;" />
-          <button class="btn btn-xs btn-danger" style="flex:0;">×</button>
+          <button class="btn btn-xs btn-danger" style="flex:0 0 auto;">×</button>
         </div>
         <div class="form-row"><input type="number" value="${n.x}" data-k="x" /><input type="number" value="${n.y}" data-k="y" /><input type="number" value="${n.z}" data-k="z" /></div>`;
       d.querySelectorAll("input").forEach((inp) => inp.oninput = () => {
@@ -552,7 +552,7 @@
     const tl = $("locTriggerList"); tl.innerHTML = "";
     (loc.triggers || []).forEach((t, i) => {
       const d = document.createElement("div"); d.className = "mini-card";
-      d.innerHTML = `<div class="form-row"><input value="${t.name}" data-k="name" /><button class="btn btn-xs btn-danger" style="flex:0;">×</button></div>
+      d.innerHTML = `<div class="form-row"><input value="${t.name}" data-k="name" /><button class="btn btn-xs btn-danger" style="flex:0 0 auto;">×</button></div>
         <div class="form-row"><input type="number" value="${t.x||0}" data-k="x" /><input type="number" value="${t.y||0}" data-k="y" /><input type="number" value="${t.z||0}" data-k="z" /></div>
         <div class="form-row"><input value="${t.target || ""}" data-k="target" placeholder="${window.t("ph_trigger_target")}" /></div>`;
       d.querySelectorAll("input").forEach((inp) => inp.oninput = () => {
@@ -885,7 +885,7 @@
         <option value="show_osd">${t("act_show_osd")}</option><option value="give_gp">${t("act_give_gp")}</option>
         <option value="heal_party">${t("act_heal_party")}</option><option value="set_intimacy">${t("act_set_intimacy")}</option>
         <option value="play_cutscene">${t("act_play_cutscene")}</option></select>
-        <input value="${a.param || ""}" placeholder="${t("ph_param")}" /><button class="btn btn-xs btn-danger" style="flex:0;">×</button></div>`;
+        <input value="${a.param || ""}" placeholder="${t("ph_param")}" /><button class="btn btn-xs btn-danger" style="flex:0 0 auto;">×</button></div>`;
       const sel = d.querySelector("select"); sel.value = a.type||"show_osd"; sel.onchange = () => { a.type = sel.value; };
       d.querySelector("input").oninput = (e) => { a.param = e.target.value; };
       d.querySelector("button").onclick = () => { q.actions.splice(i, 1); renderQuestActions(q); };
@@ -1104,8 +1104,8 @@
         const list = $("stmItemList"); list.innerHTML = "";
         (sr.items || []).forEach((it) => {
           const row = document.createElement("div"); row.className = "mini-card";
-          row.innerHTML = `<div class="form-row" style="align-items:center;"><span><strong>${it.name}</strong> (${Math.round(it.size/1024)} KB)</span>
-            <a class="btn btn-xs" style="flex:0;text-decoration:none;" href="/api/stm/extract?disc=${disc}&stm=${encodeURIComponent(f.path)}&name=${encodeURIComponent(it.name)}">${t("btn_download")}</a></div>`;
+          row.innerHTML = `<div class="stm-item-row"><span class="stm-item-name"><strong>${it.name}</strong> <span style="color:var(--muted);">(${Math.round(it.size/1024)} KB)</span></span>
+            <a class="btn btn-xs" href="/api/stm/extract?disc=${disc}&stm=${encodeURIComponent(f.path)}&name=${encodeURIComponent(it.name)}">${t("btn_download")}</a></div>`;
           list.appendChild(row);
         });
       };
