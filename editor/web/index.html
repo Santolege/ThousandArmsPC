@@ -303,6 +303,16 @@
           <span data-i18n="item_list_title">Items / Weapons</span>
           <button class="btn btn-sm btn-primary" id="btnAddItem" data-i18n="btn_add_new_m">+ New</button>
         </div>
+        <div style="padding:6px 8px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:5px;">
+          <input id="itemSearch" class="input-xs" style="width:100%;" data-i18n-placeholder="ph_item_search" placeholder="Search 273 items &amp; spells..." />
+          <select id="itemCatFilter" class="input-xs" style="width:100%;">
+            <option value="" data-i18n="opt_cat_all">All Categories</option>
+            <option value="item" data-i18n="opt_cat_item">Item</option>
+            <option value="weapon" data-i18n="opt_cat_weapon">Weapon</option>
+            <option value="key" data-i18n="opt_cat_key">Key Item / Gift</option>
+            <option value="spell" data-i18n="opt_cat_spell">Spell</option>
+          </select>
+        </div>
         <div class="list" id="itemList"></div>
       </aside>
       <div class="center-stage pad-stage">

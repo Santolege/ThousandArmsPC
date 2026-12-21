@@ -2,7 +2,7 @@
   "pins": [
     {
       "id": "pin_kant",
-      "name": "Кант (Kant)",
+      "name": "Kant",
       "location_id": "loc_kant",
       "x": 2824,
       "y": 51,
@@ -13,7 +13,7 @@
     },
     {
       "id": "pin_boiz",
-      "name": "Бойзби (Boyzby)",
+      "name": "Boyzby",
       "location_id": "loc_boiz",
       "x": 2288,
       "y": 50,
@@ -24,7 +24,7 @@
     },
     {
       "id": "pin_tradguld",
-      "name": "Традгульд (Tradguld)",
+      "name": "Tradguld",
       "location_id": "loc_trad",
       "x": 3070,
       "y": 50,
@@ -35,7 +35,7 @@
     },
     {
       "id": "pin_fort_teve",
-      "name": "Форт Теве (Fort Teve)",
+      "name": "Fort Teve",
       "location_id": "loc_trad",
       "x": 2038,
       "y": 55,
@@ -46,7 +46,7 @@
     },
     {
       "id": "pin_lucent",
-      "name": "Пещера Люсент (Lucent Cave)",
+      "name": "Lucent Cave",
       "location_id": "loc_trad",
       "x": 1488,
       "y": 47,
@@ -57,7 +57,7 @@
     },
     {
       "id": "pin_trad_ruin",
-      "name": "Руины Традгульда (Trad2)",
+      "name": "Tradguld Ruins",
       "location_id": "loc_trad",
       "x": 2138,
       "y": 76,
@@ -68,7 +68,7 @@
     },
     {
       "id": "pin_sear_port",
-      "name": "Порт Сир (Sear Port)",
+      "name": "Sear Port",
       "location_id": "loc_sear",
       "x": 955,
       "y": 40,
@@ -79,7 +79,7 @@
     },
     {
       "id": "pin_sear_isle",
-      "name": "Вулканический остров (Sear)",
+      "name": "Volcanic Island (Sear)",
       "location_id": "loc_sear",
       "x": 3435,
       "y": 73,
@@ -90,7 +90,7 @@
     },
     {
       "id": "pin_tokio_pt",
-      "name": "Токио-Пойнт (Tokio Point)",
+      "name": "Tokio Point",
       "location_id": "loc_point",
       "x": 1960,
       "y": 44,
@@ -101,7 +101,7 @@
     },
     {
       "id": "pin_juke_pt",
-      "name": "Джук-Пойнт (Juke Point)",
+      "name": "Juke Point",
       "location_id": "loc_point",
       "x": 3450,
       "y": 52,
@@ -112,7 +112,7 @@
     },
     {
       "id": "pin_bukuro_pt",
-      "name": "Букуро-Пойнт (Bukuro Point)",
+      "name": "Bukuro Point",
       "location_id": "loc_point",
       "x": 1413,
       "y": 50,
@@ -123,7 +123,7 @@
     },
     {
       "id": "pin_sinaga_pt",
-      "name": "Синага-Пойнт (Sinaga Point)",
+      "name": "Sinaga Point",
       "location_id": "loc_point",
       "x": -338,
       "y": 44,
@@ -134,7 +134,7 @@
     },
     {
       "id": "pin_west_pt",
-      "name": "Западный Пойнт (West Point)",
+      "name": "West Point",
       "location_id": "loc_point",
       "x": 138,
       "y": 49,
@@ -145,7 +145,7 @@
     },
     {
       "id": "pin_canyon_pt",
-      "name": "Каньон Пойнта (Point Canyon)",
+      "name": "Point Canyon",
       "location_id": "loc_point",
       "x": 1013,
       "y": 55,
@@ -156,7 +156,7 @@
     },
     {
       "id": "pin_plat_pt",
-      "name": "Плато Пойнта (Point Plateau)",
+      "name": "Point Plateau",
       "location_id": "loc_point",
       "x": 888,
       "y": 48,
@@ -167,7 +167,7 @@
     },
     {
       "id": "pin_lang_dock",
-      "name": "Порт Лэнгауд (Триггер)",
+      "name": "Langoud Port (Trigger)",
       "location_id": "loc_point",
       "x": 2123,
       "y": 37,
@@ -178,7 +178,7 @@
     },
     {
       "id": "pin_fear",
-      "name": "Замок Страха (Fear)",
+      "name": "Fear Fortress",
       "location_id": "loc_fear",
       "x": -2525,
       "y": 45,
@@ -189,7 +189,7 @@
     },
     {
       "id": "pin_mori_s",
-      "name": "Лес Мори — Юг (Mori South)",
+      "name": "Mori Forest (South)",
       "location_id": "loc_mori",
       "x": -2165,
       "y": 53,
@@ -200,7 +200,7 @@
     },
     {
       "id": "pin_mori_n",
-      "name": "Лес Мори — Север (Mori North)",
+      "name": "Mori Forest (North)",
       "location_id": "loc_mori",
       "x": -2185,
       "y": 48,
@@ -211,7 +211,7 @@
     },
     {
       "id": "pin_myst",
-      "name": "Мистические руины (Myst)",
+      "name": "Mystic Ruins",
       "location_id": "loc_myst",
       "x": -2335,
       "y": 55,
@@ -222,7 +222,7 @@
     },
     {
       "id": "pin_dianova",
-      "name": "Дианова (Dianova)",
+      "name": "Dianova",
       "location_id": "loc_dianova",
       "x": -1538,
       "y": 51,
@@ -233,7 +233,7 @@
     },
     {
       "id": "pin_fortress",
-      "name": "Летающая крепость (Dark Fort)",
+      "name": "Floating Fortress (Dark Fort)",
       "location_id": "loc_dianova",
       "x": -497,
       "y": 65,
@@ -244,5 +244,5 @@
     }
   ],
   "tile_prefix": "AA.TMD",
-  "coords_v": 4
+  "coords_v": 5
 }

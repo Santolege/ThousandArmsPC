@@ -1,122 +1,2732 @@
 [
   {
-    "id": 1,
-    "name": "Heal Herb (Трава лечения)",
+    "id": 0,
+    "name": "Potion",
     "category": "item",
-    "power": 50,
-    "price": 30,
-    "qty": 5,
+    "power": 1,
+    "price": 10,
+    "qty": 1,
     "give_in_ram": false,
-    "desc": "Восстанавливает 50 HP одному союзнику."
+    "desc": "Restores HP."
+  },
+  {
+    "id": 1,
+    "name": "Hi Potion",
+    "category": "item",
+    "power": 1,
+    "price": 100,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Restores more HP than Potion."
   },
   {
     "id": 2,
-    "name": "Magic Water (Магическая вода)",
+    "name": "Potion EX",
     "category": "item",
-    "power": 30,
-    "price": 80,
-    "qty": 3,
+    "power": 1,
+    "price": 1000,
+    "qty": 1,
     "give_in_ram": false,
-    "desc": "Восстанавливает EP."
+    "desc": "Restores more HP than Hi Potion."
+  },
+  {
+    "id": 3,
+    "name": "G. Potion",
+    "category": "item",
+    "power": 1,
+    "price": 1800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Restores HP of all party members."
+  },
+  {
+    "id": 4,
+    "name": "Antidote",
+    "category": "item",
+    "power": 1,
+    "price": 8,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Recovers from Poison/Sleep condition."
+  },
+  {
+    "id": 5,
+    "name": "Hi Antidote",
+    "category": "item",
+    "power": 1,
+    "price": 40,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Recovers from Poisoning/Paralysis."
+  },
+  {
+    "id": 6,
+    "name": "Antidote EX",
+    "category": "item",
+    "power": 1,
+    "price": 32,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Recovers from Silence/Confuse condition."
+  },
+  {
+    "id": 7,
+    "name": "Revive",
+    "category": "item",
+    "power": 1,
+    "price": 800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Revives a party member to 1 HP."
+  },
+  {
+    "id": 8,
+    "name": "Revive EX",
+    "category": "item",
+    "power": 1,
+    "price": 9000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Recovers everything except bad status."
+  },
+  {
+    "id": 9,
+    "name": "Elixir",
+    "category": "item",
+    "power": 1,
+    "price": 50,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Restores EP."
+  },
+  {
+    "id": 10,
+    "name": "Hi Elixir",
+    "category": "item",
+    "power": 1,
+    "price": 800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Restores more EP than Elixir."
+  },
+  {
+    "id": 11,
+    "name": "Elixir EX",
+    "category": "item",
+    "power": 1,
+    "price": 2380,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Restores more EP than Hi Elixir."
+  },
+  {
+    "id": 12,
+    "name": "Fire Bottle",
+    "category": "item",
+    "power": 1,
+    "price": 200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Fire damage; varies by user's status."
+  },
+  {
+    "id": 13,
+    "name": "Spark Bottle",
+    "category": "item",
+    "power": 1,
+    "price": 200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Light damage; varies by user's status."
+  },
+  {
+    "id": 14,
+    "name": "Wind Bottle",
+    "category": "item",
+    "power": 1,
+    "price": 200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Wind damage; varies by user's status."
+  },
+  {
+    "id": 15,
+    "name": "Geo Bottle",
+    "category": "item",
+    "power": 1,
+    "price": 200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Earth damage; varies by user's status."
+  },
+  {
+    "id": 16,
+    "name": "Book of Delay",
+    "category": "item",
+    "power": 0,
+    "price": 100,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Causes the enemies' speed to decrease."
+  },
+  {
+    "id": 17,
+    "name": "Necronomicon",
+    "category": "item",
+    "power": 0,
+    "price": 150,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Scares the enemies away."
+  },
+  {
+    "id": 18,
+    "name": "Holy Book",
+    "category": "item",
+    "power": 0,
+    "price": 3000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Decreases damage from physical attacks."
+  },
+  {
+    "id": 19,
+    "name": "Book of Wall",
+    "category": "item",
+    "power": 0,
+    "price": 3000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Decreases damage from magic spells."
+  },
+  {
+    "id": 20,
+    "name": "Devil Ring",
+    "category": "item",
+    "power": 0,
+    "price": 6000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Enemy encounter rate up. Female only."
+  },
+  {
+    "id": 21,
+    "name": "Evade Ring",
+    "category": "item",
+    "power": 0,
+    "price": 300,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Evade rate up. Female only."
+  },
+  {
+    "id": 22,
+    "name": "Thief Ring",
+    "category": "item",
+    "power": 0,
+    "price": 4200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Get 20% more GG. Female only."
+  },
+  {
+    "id": 23,
+    "name": "Wise Ring",
+    "category": "item",
+    "power": 0,
+    "price": 1200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Protection from Poison. Female only."
+  },
+  {
+    "id": 24,
+    "name": "Holy Ring",
+    "category": "item",
+    "power": 0,
+    "price": 12000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Lowers encounter rate. Female only."
+  },
+  {
+    "id": 25,
+    "name": "Dragon Ring",
+    "category": "item",
+    "power": 0,
+    "price": 8500,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Critical hit rate up. Female only."
+  },
+  {
+    "id": 26,
+    "name": "Happy Glove",
+    "category": "item",
+    "power": 0,
+    "price": 1300,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Protects from control/confusion."
+  },
+  {
+    "id": 27,
+    "name": "Sports Glove",
+    "category": "item",
+    "power": 0,
+    "price": 3500,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Speed up, enemy's critical hit down."
+  },
+  {
+    "id": 28,
+    "name": "War Glove",
+    "category": "item",
+    "power": 0,
+    "price": 3100,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Speed and attack up, defense down."
+  },
+  {
+    "id": 29,
+    "name": "Power Bracer",
+    "category": "item",
+    "power": 0,
+    "price": 2600,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Offense up."
+  },
+  {
+    "id": 30,
+    "name": "Speed Bracer",
+    "category": "item",
+    "power": 0,
+    "price": 600,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Speed up."
+  },
+  {
+    "id": 31,
+    "name": "Guard Bracer",
+    "category": "item",
+    "power": 0,
+    "price": 3000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Defense up."
+  },
+  {
+    "id": 32,
+    "name": "Rune Bracer",
+    "category": "item",
+    "power": 0,
+    "price": 15000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Evade rate up, something else up."
+  },
+  {
+    "id": 33,
+    "name": "Power Armor",
+    "category": "item",
+    "power": 0,
+    "price": 2300,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Offense up, defense down."
+  },
+  {
+    "id": 34,
+    "name": "Guard Armor",
+    "category": "item",
+    "power": 0,
+    "price": 8000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Defense up, offense down."
+  },
+  {
+    "id": 35,
+    "name": "Lord Armor",
+    "category": "item",
+    "power": 0,
+    "price": 15000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Offense up, defense up."
+  },
+  {
+    "id": 36,
+    "name": "Hard Armor",
+    "category": "item",
+    "power": 0,
+    "price": 15000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Offense up, defense up, speed up, but..."
+  },
+  {
+    "id": 37,
+    "name": "Fire Amulet",
+    "category": "item",
+    "power": 0,
+    "price": 1600,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Fire resistance up."
+  },
+  {
+    "id": 38,
+    "name": "Water Amulet",
+    "category": "item",
+    "power": 0,
+    "price": 1600,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Water resistance up."
+  },
+  {
+    "id": 39,
+    "name": "Wind Amulet",
+    "category": "item",
+    "power": 0,
+    "price": 1600,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Wind resistance up."
+  },
+  {
+    "id": 40,
+    "name": "Geo Amulet",
+    "category": "item",
+    "power": 0,
+    "price": 1600,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Earth resistance up."
+  },
+  {
+    "id": 41,
+    "name": "Dama Amulet",
+    "category": "item",
+    "power": 0,
+    "price": 30000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Damashi resistance up."
+  },
+  {
+    "id": 42,
+    "name": "dekoi doll",
+    "category": "item",
+    "power": 0,
+    "price": 1200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "NG Item"
+  },
+  {
+    "id": 43,
+    "name": "battle doll",
+    "category": "item",
+    "power": 0,
+    "price": 1200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "NG Item"
+  },
+  {
+    "id": 44,
+    "name": "strength doll",
+    "category": "item",
+    "power": 0,
+    "price": 2800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "NG Item"
+  },
+  {
+    "id": 45,
+    "name": "ichimatsu doll",
+    "category": "item",
+    "power": 0,
+    "price": 6000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "NG Item"
+  },
+  {
+    "id": 46,
+    "name": "vividebavide doll",
+    "category": "item",
+    "power": 0,
+    "price": 4500,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "NG Item"
+  },
+  {
+    "id": 47,
+    "name": "Teleportum",
+    "category": "key",
+    "power": 0,
+    "price": 100,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Teleports to any town you've visited."
+  },
+  {
+    "id": 48,
+    "name": "hougyoku no kakera",
+    "category": "key",
+    "power": 0,
+    "price": 4,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "NG Item"
+  },
+  {
+    "id": 49,
+    "name": "System Disk",
+    "category": "key",
+    "power": 0,
+    "price": 8000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "A magic spell is added to your weapon."
+  },
+  {
+    "id": 50,
+    "name": "Survival Tool",
+    "category": "key",
+    "power": 0,
+    "price": 1500,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Restores HP at every step. Fragile."
+  },
+  {
+    "id": 51,
+    "name": "Silver Angel",
+    "category": "key",
+    "power": 0,
+    "price": 2,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Intimacy Level up (5 available)."
+  },
+  {
+    "id": 52,
+    "name": "Gold Angel",
+    "category": "key",
+    "power": 0,
+    "price": 2,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Intimacy Level up (1 available)."
   },
   {
     "id": 53,
-    "name": "Triumph Diary (Дневник Триумфа)",
+    "name": "Diary",
     "category": "key",
-    "power": 0,
-    "price": 0,
+    "power": 1,
+    "price": 2,
     "qty": 1,
     "give_in_ram": false,
-    "desc": "Ключевой предмет наследия семьи Мейса."
+    "desc": "Increases the Intimacy Level."
+  },
+  {
+    "id": 54,
+    "name": "Sweater",
+    "category": "key",
+    "power": 1,
+    "price": 2,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Increases the Intimacy Level."
   },
   {
     "id": 55,
-    "name": "Red Feather (Красное перо)",
+    "name": "Red Feather",
     "category": "key",
+    "power": 1,
+    "price": 2,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Increases the Intimacy Level."
+  },
+  {
+    "id": 56,
+    "name": "Wooden Sword",
+    "category": "key",
+    "power": 1,
+    "price": 2,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Increases the Intimacy Level."
+  },
+  {
+    "id": 57,
+    "name": "Gerbera",
+    "category": "key",
+    "power": 0,
+    "price": 240,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 58,
+    "name": "Red Poppy",
+    "category": "key",
+    "power": 0,
+    "price": 230,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 59,
+    "name": "Sunflower",
+    "category": "key",
+    "power": 0,
+    "price": 1000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 60,
+    "name": "Dozen Roses",
+    "category": "key",
+    "power": 0,
+    "price": 3200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 61,
+    "name": "Potted Plant",
+    "category": "key",
+    "power": 0,
+    "price": 520,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 62,
+    "name": "Cactus",
+    "category": "key",
+    "power": 0,
+    "price": 320,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 63,
+    "name": "Comic Book",
+    "category": "key",
+    "power": 0,
+    "price": 580,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 64,
+    "name": "Tragic Novel",
+    "category": "key",
+    "power": 0,
+    "price": 860,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 65,
+    "name": "Horror Novel",
+    "category": "key",
+    "power": 0,
+    "price": 1200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 66,
+    "name": "Romance Novel",
+    "category": "key",
+    "power": 0,
+    "price": 3500,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 67,
+    "name": "Frog Story",
+    "category": "key",
+    "power": 0,
+    "price": 3400,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 68,
+    "name": "Math Book",
+    "category": "key",
+    "power": 0,
+    "price": 2800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 69,
+    "name": "Physics Book",
+    "category": "key",
+    "power": 0,
+    "price": 3200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 70,
+    "name": "Adult Novel",
+    "category": "key",
+    "power": 0,
+    "price": 350,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 71,
+    "name": "Toy Frog",
+    "category": "key",
+    "power": 0,
+    "price": 9800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 72,
+    "name": "Teddy Bear",
+    "category": "key",
+    "power": 0,
+    "price": 6800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 73,
+    "name": "Toy Dog",
+    "category": "key",
+    "power": 0,
+    "price": 4800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 74,
+    "name": "Toy Horse",
+    "category": "key",
+    "power": 0,
+    "price": 4300,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 75,
+    "name": "Toy Damashi",
+    "category": "key",
+    "power": 0,
+    "price": 6500,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 76,
+    "name": "Frog Costume",
+    "category": "key",
+    "power": 0,
+    "price": 6400,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 77,
+    "name": "Bear Costume",
+    "category": "key",
+    "power": 0,
+    "price": 7640,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 78,
+    "name": "Big Teddy Bear",
+    "category": "key",
+    "power": 0,
+    "price": 6400,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 79,
+    "name": "Ruby Ring",
+    "category": "key",
+    "power": 0,
+    "price": 6800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 80,
+    "name": "Diamond Ring",
+    "category": "key",
+    "power": 0,
+    "price": 12000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 81,
+    "name": "Emerald Ring",
+    "category": "key",
+    "power": 0,
+    "price": 9800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 82,
+    "name": "Classy Choker",
+    "category": "key",
+    "power": 0,
+    "price": 8700,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 83,
+    "name": "Pearl Necklace",
+    "category": "key",
+    "power": 0,
+    "price": 4600,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 84,
+    "name": "Gold Necklace",
+    "category": "key",
+    "power": 0,
+    "price": 6900,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 85,
+    "name": "Gold Choker",
+    "category": "key",
+    "power": 0,
+    "price": 3000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 86,
+    "name": "Heart Pendant",
+    "category": "key",
+    "power": 0,
+    "price": 3100,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 87,
+    "name": "Coral Brooch",
+    "category": "key",
+    "power": 0,
+    "price": 6500,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 88,
+    "name": "Silver Choker",
+    "category": "key",
+    "power": 0,
+    "price": 3500,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 89,
+    "name": "Shell Necklace",
+    "category": "key",
+    "power": 0,
+    "price": 3500,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 90,
+    "name": "Cute Earrings",
+    "category": "key",
+    "power": 0,
+    "price": 860,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 91,
+    "name": "Lipstick",
+    "category": "key",
+    "power": 0,
+    "price": 160,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 92,
+    "name": "Lip Balm",
+    "category": "key",
+    "power": 0,
+    "price": 150,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 93,
+    "name": "Perfume",
+    "category": "key",
+    "power": 0,
+    "price": 3200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 94,
+    "name": "Cheap Perfume",
+    "category": "key",
+    "power": 0,
+    "price": 60,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 95,
+    "name": "Red NailColor",
+    "category": "key",
+    "power": 0,
+    "price": 900,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 96,
+    "name": "Pink NailColor",
+    "category": "key",
+    "power": 0,
+    "price": 920,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 97,
+    "name": "Aloe Lotion",
+    "category": "key",
+    "power": 0,
+    "price": 1200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 98,
+    "name": "Peach Lotion",
+    "category": "key",
+    "power": 0,
+    "price": 1250,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 99,
+    "name": "Herbal Lotion",
+    "category": "key",
+    "power": 0,
+    "price": 1600,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 100,
+    "name": "Blue Mascara",
+    "category": "key",
+    "power": 0,
+    "price": 1200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 101,
+    "name": "Eyeshadow",
+    "category": "key",
+    "power": 0,
+    "price": 160,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 102,
+    "name": "Soap",
+    "category": "key",
+    "power": 0,
+    "price": 300,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 103,
+    "name": "Bath Salts",
+    "category": "key",
+    "power": 0,
+    "price": 2200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 104,
+    "name": "Creamy Lotion",
+    "category": "key",
+    "power": 0,
+    "price": 170,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 105,
+    "name": "Facial Tissue",
+    "category": "key",
+    "power": 0,
+    "price": 800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 106,
+    "name": "Gold Soap",
+    "category": "key",
+    "power": 0,
+    "price": 2200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 107,
+    "name": "Facial Powder",
+    "category": "key",
+    "power": 0,
+    "price": 1500,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 108,
+    "name": "Sunscreen",
+    "category": "key",
+    "power": 0,
+    "price": 1600,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 109,
+    "name": "Luxurious Soap",
+    "category": "key",
+    "power": 0,
+    "price": 1000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 110,
+    "name": "Scented Soap",
+    "category": "key",
+    "power": 0,
+    "price": 230,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 111,
+    "name": "Hair Band",
+    "category": "key",
+    "power": 0,
+    "price": 800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 112,
+    "name": "Bamboo Hairpin",
+    "category": "key",
+    "power": 0,
+    "price": 1240,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 113,
+    "name": "Oak Hairpin",
+    "category": "key",
+    "power": 0,
+    "price": 1800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 114,
+    "name": "Gold Hairpin",
+    "category": "key",
+    "power": 0,
+    "price": 6800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 115,
+    "name": "Wooden Comb",
+    "category": "key",
+    "power": 0,
+    "price": 5400,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 116,
+    "name": "Classy Comb",
+    "category": "key",
+    "power": 0,
+    "price": 2300,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 117,
+    "name": "Small Comb",
+    "category": "key",
+    "power": 0,
+    "price": 120,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 118,
+    "name": "Fine Brush",
+    "category": "key",
+    "power": 0,
+    "price": 1200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 119,
+    "name": "Pink Ribbon",
+    "category": "key",
+    "power": 0,
+    "price": 230,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 120,
+    "name": "Fancy Ribbon",
+    "category": "key",
+    "power": 0,
+    "price": 250,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 121,
+    "name": "White Ribbon",
+    "category": "key",
+    "power": 0,
+    "price": 1200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 122,
+    "name": "Music Box",
+    "category": "key",
+    "power": 0,
+    "price": 12000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 123,
+    "name": "Sweatband",
+    "category": "key",
+    "power": 0,
+    "price": 750,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 124,
+    "name": "Dumbbell Set",
+    "category": "key",
+    "power": 0,
+    "price": 1800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 125,
+    "name": "Sewing Kit",
+    "category": "key",
+    "power": 0,
+    "price": 3000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 126,
+    "name": "Toiletry Kit",
+    "category": "key",
+    "power": 0,
+    "price": 1450,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 127,
+    "name": "Bath Set",
+    "category": "key",
+    "power": 0,
+    "price": 1100,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 128,
+    "name": "Tool Kit",
+    "category": "key",
+    "power": 0,
+    "price": 3400,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 129,
+    "name": "Experiment Kit",
+    "category": "key",
+    "power": 0,
+    "price": 4400,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 130,
+    "name": "Pet Frog",
+    "category": "key",
+    "power": 0,
+    "price": 3800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 131,
+    "name": "Tea Set",
+    "category": "key",
+    "power": 0,
+    "price": 8940,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 132,
+    "name": "Money Tree",
+    "category": "key",
+    "power": 0,
+    "price": 4500,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 133,
+    "name": "Metal Fan",
+    "category": "key",
+    "power": 0,
+    "price": 3400,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 134,
+    "name": "Rusted Fan",
+    "category": "key",
+    "power": 0,
+    "price": 2300,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 135,
+    "name": "Vermillion Fan",
+    "category": "key",
+    "power": 0,
+    "price": 4000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 136,
+    "name": "Glass Bell",
+    "category": "key",
+    "power": 0,
+    "price": 1800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 137,
+    "name": "Cat's Bell",
+    "category": "key",
+    "power": 0,
+    "price": 1500,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 138,
+    "name": "Gold Bell",
+    "category": "key",
+    "power": 0,
+    "price": 6900,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 139,
+    "name": "Potpourri",
+    "category": "key",
+    "power": 0,
+    "price": 1200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 140,
+    "name": "Scented Candle",
+    "category": "key",
+    "power": 0,
+    "price": 3500,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 141,
+    "name": "Yellow Purse",
+    "category": "key",
+    "power": 0,
+    "price": 4000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 142,
+    "name": "Funky Shoes",
+    "category": "key",
+    "power": 0,
+    "price": 3800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 143,
+    "name": "Classy Shoes",
+    "category": "key",
+    "power": 0,
+    "price": 5000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 144,
+    "name": "Workboots",
+    "category": "key",
+    "power": 0,
+    "price": 6200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 145,
+    "name": "Rubber Sandals",
+    "category": "key",
+    "power": 0,
+    "price": 1100,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 146,
+    "name": "Pink Sandals",
+    "category": "key",
+    "power": 0,
+    "price": 2300,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 147,
+    "name": "White Sandals",
+    "category": "key",
+    "power": 0,
+    "price": 3000,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 148,
+    "name": "Red High-Heels",
+    "category": "key",
+    "power": 0,
+    "price": 2400,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 149,
+    "name": "Fancy Scarf",
+    "category": "key",
+    "power": 0,
+    "price": 900,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 150,
+    "name": "Big Umbrella",
+    "category": "key",
+    "power": 0,
+    "price": 30,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 151,
+    "name": "Lacy Parasol",
+    "category": "key",
+    "power": 0,
+    "price": 2500,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 152,
+    "name": "Cool Shades",
+    "category": "key",
+    "power": 0,
+    "price": 4200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 153,
+    "name": "Lapis Earrings",
+    "category": "key",
+    "power": 0,
+    "price": 3200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 154,
+    "name": "Gold Earrings",
+    "category": "key",
+    "power": 0,
+    "price": 6200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 155,
+    "name": "Backpack",
+    "category": "key",
+    "power": 0,
+    "price": 2300,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 156,
+    "name": "Cute T-Shirt",
+    "category": "key",
+    "power": 0,
+    "price": 3300,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 157,
+    "name": "Handkerchief",
+    "category": "key",
+    "power": 0,
+    "price": 90,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 158,
+    "name": "Silk Kerchief",
+    "category": "key",
+    "power": 0,
+    "price": 2900,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 159,
+    "name": "Yellow Scarf",
+    "category": "key",
+    "power": 0,
+    "price": 800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 160,
+    "name": "Cloth Purse",
+    "category": "key",
+    "power": 0,
+    "price": 1200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 161,
+    "name": "Silk Purse",
+    "category": "key",
+    "power": 0,
+    "price": 5800,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 162,
+    "name": "Simple Purse",
+    "category": "key",
+    "power": 0,
+    "price": 890,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 163,
+    "name": "Fanny Pack",
+    "category": "key",
+    "power": 0,
+    "price": 2400,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 164,
+    "name": "Luxurious Bag",
+    "category": "key",
+    "power": 0,
+    "price": 5300,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 165,
+    "name": "Fine Bag",
+    "category": "key",
+    "power": 0,
+    "price": 3200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 166,
+    "name": "Leopard Bag",
+    "category": "key",
+    "power": 0,
+    "price": 7200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 167,
+    "name": "Leather Bag",
+    "category": "key",
+    "power": 0,
+    "price": 6200,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Give this to a girl as a present..."
+  },
+  {
+    "id": 168,
+    "name": "M. Sword",
+    "category": "weapon",
     "power": 0,
     "price": 0,
     "qty": 1,
     "give_in_ram": false,
-    "desc": "Редкий сюжетный предмет."
+    "desc": "Weapon"
   },
   {
-    "id": 182,
-    "name": "S.Knight (Легендарный меч)",
+    "id": 169,
+    "name": "Claymore",
     "category": "weapon",
-    "power": 180,
-    "price": 9999,
-    "qty": 1,
-    "give_in_ram": false,
-    "desc": "Легендарное кованое оружие Мейса."
-  },
-  {
-    "id": 183,
-    "name": "Great Axe (Великий топор)",
-    "category": "weapon",
-    "power": 195,
-    "price": 9999,
-    "qty": 1,
-    "give_in_ram": false,
-    "desc": "Мощный двуручный топор."
-  },
-  {
-    "id": 184,
-    "name": "Misame (Мисамэ)",
-    "category": "weapon",
-    "power": 190,
-    "price": 9999,
-    "qty": 1,
-    "give_in_ram": false,
-    "desc": "Легендарная катана."
-  },
-  {
-    "id": 185,
-    "name": "A.Heart (Сердце Ангела)",
-    "category": "weapon",
-    "power": 175,
-    "price": 9999,
-    "qty": 1,
-    "give_in_ram": false,
-    "desc": "Легендарное оружие Содины."
-  },
-  {
-    "id": 186,
-    "name": "GaiaMaul (Молот Геи)",
-    "category": "weapon",
-    "power": 210,
-    "price": 9999,
-    "qty": 1,
-    "give_in_ram": false,
-    "desc": "Легендарный молот Вайны."
-  },
-  {
-    "id": 187,
-    "name": "GaleEpee (Шпага Бури)",
-    "category": "weapon",
-    "power": 185,
-    "price": 9999,
-    "qty": 1,
-    "give_in_ram": false,
-    "desc": "Быстрая легендарная шпага."
-  },
-  {
-    "id": 188,
-    "name": "School Girl (Секретное оружие)",
-    "category": "weapon",
-    "power": 220,
-    "price": 9999,
-    "qty": 1,
-    "give_in_ram": false,
-    "desc": "Секретное кованое оружие."
-  },
-  {
-    "id": 200,
-    "name": "Flame Slash (Огненный разрез)",
-    "category": "spell",
-    "power": 95,
+    "power": 0,
     "price": 0,
     "qty": 1,
     "give_in_ram": false,
-    "desc": "Духовное заклинание огня."
+    "desc": "Weapon"
+  },
+  {
+    "id": 170,
+    "name": "Katana",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Weapon"
+  },
+  {
+    "id": 171,
+    "name": "S. Knife",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Weapon"
+  },
+  {
+    "id": 172,
+    "name": "Hammer",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Weapon"
+  },
+  {
+    "id": 173,
+    "name": "Rapier",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Weapon"
+  },
+  {
+    "id": 174,
+    "name": "Needle",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Weapon"
+  },
+  {
+    "id": 175,
+    "name": "Rusty Sword",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "??"
+  },
+  {
+    "id": 176,
+    "name": "Rusty Axe",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "??"
+  },
+  {
+    "id": 177,
+    "name": "Rusty Katana",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "??"
+  },
+  {
+    "id": 178,
+    "name": "Rusty Knife",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "??"
+  },
+  {
+    "id": 179,
+    "name": "Rusty Stick",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "??"
+  },
+  {
+    "id": 180,
+    "name": "Blunt Sword",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "??"
+  },
+  {
+    "id": 181,
+    "name": "Rags",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "??"
+  },
+  {
+    "id": 182,
+    "name": "S.Knight",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Vintage weapon, Sodine Knight."
+  },
+  {
+    "id": 183,
+    "name": "GreatAxe",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Vintage weapon, Great Axe."
+  },
+  {
+    "id": 184,
+    "name": "Misame",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Vintage weapon, Misame-No-Ouzuka."
+  },
+  {
+    "id": 185,
+    "name": "A.Heart",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Vintage weapon, Angel Heart."
+  },
+  {
+    "id": 186,
+    "name": "GaiaMaul",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Vintage weapon, Gaia Maul."
+  },
+  {
+    "id": 187,
+    "name": "GaleEpee",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Vintage weapon, Gale Epee."
+  },
+  {
+    "id": 188,
+    "name": "School Girl",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Vintage weapon, a school girl uniform."
+  },
+  {
+    "id": 189,
+    "name": "Broken Sword",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Broken family heirloom."
+  },
+  {
+    "id": 190,
+    "name": "Broken Sword",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "A sword with elemental power."
+  },
+  {
+    "id": 191,
+    "name": "Dark Sword",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Schmidt's sword."
+  },
+  {
+    "id": 192,
+    "name": "Disco Dancer",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Nelsha's battle costume."
+  },
+  {
+    "id": 193,
+    "name": "Soldier",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Nelsha's battle costume."
+  },
+  {
+    "id": 194,
+    "name": "China Girl",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Nelsha's battle costume."
+  },
+  {
+    "id": 195,
+    "name": "Nun",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Nelsha's battle costume."
+  },
+  {
+    "id": 196,
+    "name": "Nurse",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Nelsha's battle costume."
+  },
+  {
+    "id": 197,
+    "name": "Bunny Girl",
+    "category": "weapon",
+    "power": 0,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Nelsha's battle costume."
+  },
+  {
+    "id": 198,
+    "name": "Muza",
+    "category": "weapon",
+    "power": 180,
+    "price": 198,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Soushi"
+  },
+  {
+    "id": 199,
+    "name": "Nelsha",
+    "category": "item",
+    "power": 240,
+    "price": 17144,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": ""
+  },
+  {
+    "id": 200,
+    "name": "Heal",
+    "category": "spell",
+    "power": 400,
+    "price": 11,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Minor HP recovery; damages undead (EP: 11)"
+  },
+  {
+    "id": 201,
+    "name": "Heal +",
+    "category": "spell",
+    "power": 550,
+    "price": 25,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Moderate HP recovery; damages undead (EP: 25)"
+  },
+  {
+    "id": 202,
+    "name": "Heal All",
+    "category": "spell",
+    "power": 1,
+    "price": 30,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Heals all party members; damages undead (EP: 30)"
+  },
+  {
+    "id": 203,
+    "name": "Revive",
+    "category": "spell",
+    "power": 1,
+    "price": 46,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Revives unconscious person with 1 HP (EP: 46)"
+  },
+  {
+    "id": 204,
+    "name": "Revive +",
+    "category": "spell",
+    "power": 1,
+    "price": 3,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Revives unconscious person with full HP (EP: 3)"
+  },
+  {
+    "id": 205,
+    "name": "Cure",
+    "category": "spell",
+    "power": 1,
+    "price": 6,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Recovers 1 person from poisoning (EP: 6)"
+  },
+  {
+    "id": 206,
+    "name": "Cure +",
+    "category": "spell",
+    "power": 1,
+    "price": 15,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Recovers 1 person from poison, paralysis (EP: 15)"
+  },
+  {
+    "id": 207,
+    "name": "Cure All",
+    "category": "spell",
+    "power": 65,
+    "price": 5,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Returns status of 1 character to normal (EP: 5)"
+  },
+  {
+    "id": 208,
+    "name": "Fire",
+    "category": "spell",
+    "power": 200,
+    "price": 13,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Attacks an enemy with fire (EP: 13)"
+  },
+  {
+    "id": 209,
+    "name": "Fire +",
+    "category": "spell",
+    "power": 180,
+    "price": 21,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Attacks an enemy with explosive flame (EP: 21)"
+  },
+  {
+    "id": 210,
+    "name": "Flame",
+    "category": "spell",
+    "power": 300,
+    "price": 42,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Attacks all enemies with fire (EP: 42)"
+  },
+  {
+    "id": 211,
+    "name": "Flame +",
+    "category": "spell",
+    "power": 65,
+    "price": 4,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Attacks all enemies with explosion (EP: 4)"
+  },
+  {
+    "id": 212,
+    "name": "Rain",
+    "category": "spell",
+    "power": 180,
+    "price": 14,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Attacks an enemy with water (EP: 14)"
+  },
+  {
+    "id": 213,
+    "name": "Rain +",
+    "category": "spell",
+    "power": 280,
+    "price": 41,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Attacks an enemy with heavy rain (EP: 41)"
+  },
+  {
+    "id": 214,
+    "name": "Storm",
+    "category": "spell",
+    "power": 63,
+    "price": 5,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Attacks all enemies with heavy rain (EP: 5)"
+  },
+  {
+    "id": 215,
+    "name": "Wind",
+    "category": "spell",
+    "power": 160,
+    "price": 16,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Attacks an enemy with wind (EP: 16)"
+  },
+  {
+    "id": 216,
+    "name": "Wind +",
+    "category": "spell",
+    "power": 220,
+    "price": 31,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Attacks all enemies with wind (EP: 31)"
+  },
+  {
+    "id": 217,
+    "name": "Typhoon",
+    "category": "spell",
+    "power": 300,
+    "price": 41,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Attacks all enemies with blade of wind (EP: 41)"
+  },
+  {
+    "id": 218,
+    "name": "Ice Storm",
+    "category": "spell",
+    "power": 63,
+    "price": 5,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Attacks all enemies with cold wave (EP: 5)"
+  },
+  {
+    "id": 219,
+    "name": "Geo",
+    "category": "spell",
+    "power": 185,
+    "price": 21,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Attacks enemy with the power of earth (EP: 21)"
+  },
+  {
+    "id": 220,
+    "name": "Geo +",
+    "category": "spell",
+    "power": 160,
+    "price": 26,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Earth attack(single); good vs. machine (EP: 26)"
+  },
+  {
+    "id": 221,
+    "name": "Quake",
+    "category": "spell",
+    "power": 310,
+    "price": 45,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Earth attack(all); agility up(self) (EP: 45)"
+  },
+  {
+    "id": 222,
+    "name": "Quake +",
+    "category": "spell",
+    "power": 67,
+    "price": 6,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Earthquake that damages all enemies (EP: 6)"
+  },
+  {
+    "id": 223,
+    "name": "Light",
+    "category": "spell",
+    "power": 175,
+    "price": 22,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Attacks an enemy with light (EP: 22)"
+  },
+  {
+    "id": 224,
+    "name": "Light +",
+    "category": "spell",
+    "power": 260,
+    "price": 45,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Paralyzes an enemy; good vs. undead (EP: 45)"
+  },
+  {
+    "id": 225,
+    "name": "Spark",
+    "category": "spell",
+    "power": 1,
+    "price": 26,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Light attack(all); agility up(self) (EP: 26)"
+  },
+  {
+    "id": 226,
+    "name": "Mad Gate",
+    "category": "spell",
+    "power": 350,
+    "price": 46,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Damages according to opponent's power (EP: 46)"
+  },
+  {
+    "id": 227,
+    "name": "Sacrifice",
+    "category": "spell",
+    "power": 160,
+    "price": 35,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Attacks all; 1 member's HP/EP becomes 1 (EP: 35)"
+  },
+  {
+    "id": 228,
+    "name": "Kilphy",
+    "category": "spell",
+    "power": 180,
+    "price": 38,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Good vs. female monsters (EP: 38)"
+  },
+  {
+    "id": 229,
+    "name": "Acid Mist",
+    "category": "spell",
+    "power": 30,
+    "price": 65,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Creates acid mist; good vs. machines (EP: 65)"
+  },
+  {
+    "id": 230,
+    "name": "NG",
+    "category": "spell",
+    "power": 30,
+    "price": 31,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "�����{�c���@���@�������������� (EP: 31)"
+  },
+  {
+    "id": 231,
+    "name": "NG",
+    "category": "spell",
+    "power": 170,
+    "price": 38,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "�����{�c���@���@�������������� (EP: 38)"
+  },
+  {
+    "id": 232,
+    "name": "Dyna",
+    "category": "spell",
+    "power": 1,
+    "price": 13,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Good vs. flying monsters (EP: 13)"
+  },
+  {
+    "id": 233,
+    "name": "Paralyze",
+    "category": "spell",
+    "power": 1,
+    "price": 12,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Paralyzes an enemy (EP: 12)"
+  },
+  {
+    "id": 234,
+    "name": "Confuse",
+    "category": "spell",
+    "power": 1,
+    "price": 7,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Confuses an enemy (EP: 7)"
+  },
+  {
+    "id": 235,
+    "name": "Sleep",
+    "category": "spell",
+    "power": 1,
+    "price": 16,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Puts an enemy to sleep (EP: 16)"
+  },
+  {
+    "id": 236,
+    "name": "Sleep +",
+    "category": "spell",
+    "power": 1,
+    "price": 5,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Puts all enemies to sleep (EP: 5)"
+  },
+  {
+    "id": 237,
+    "name": "Silence",
+    "category": "spell",
+    "power": 1,
+    "price": 11,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Silences an enemy (EP: 11)"
+  },
+  {
+    "id": 238,
+    "name": "Silence +",
+    "category": "spell",
+    "power": 50,
+    "price": 10,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Silences all enemies (EP: 10)"
+  },
+  {
+    "id": 239,
+    "name": "Might Guts",
+    "category": "spell",
+    "power": 50,
+    "price": 14,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Offensive power of a person increases (EP: 14)"
+  },
+  {
+    "id": 240,
+    "name": "Guard Guts",
+    "category": "spell",
+    "power": 50,
+    "price": 12,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Defensive power of a person increases (EP: 12)"
+  },
+  {
+    "id": 241,
+    "name": "Speed",
+    "category": "spell",
+    "power": 40,
+    "price": 22,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Speed of a person increases (EP: 22)"
+  },
+  {
+    "id": 242,
+    "name": "Speed +",
+    "category": "spell",
+    "power": 200,
+    "price": 12,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Speed of entire party increases (EP: 12)"
+  },
+  {
+    "id": 243,
+    "name": "Evade",
+    "category": "spell",
+    "power": 50,
+    "price": 15,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Agility of a person increases (EP: 15)"
+  },
+  {
+    "id": 244,
+    "name": "Weaken",
+    "category": "spell",
+    "power": 50,
+    "price": 20,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Offensive power of an enemy decreases (EP: 20)"
+  },
+  {
+    "id": 245,
+    "name": "Defense Down",
+    "category": "spell",
+    "power": 30,
+    "price": 16,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Defensive power of an enemy decreases (EP: 16)"
+  },
+  {
+    "id": 246,
+    "name": "Slow",
+    "category": "spell",
+    "power": 30,
+    "price": 15,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Speed of an enemy decreases (EP: 15)"
+  },
+  {
+    "id": 247,
+    "name": "Fumble",
+    "category": "spell",
+    "power": 1,
+    "price": 31,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Agility of an enemy decreases (EP: 31)"
+  },
+  {
+    "id": 248,
+    "name": "Haste",
+    "category": "spell",
+    "power": 30,
+    "price": 40,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Multiple attack rate increases (EP: 40)"
+  },
+  {
+    "id": 249,
+    "name": "Stop",
+    "category": "spell",
+    "power": 1,
+    "price": 12,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Damages and stops the enemy activity (EP: 12)"
+  },
+  {
+    "id": 250,
+    "name": "Barrier",
+    "category": "spell",
+    "power": 1,
+    "price": 38,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Reduces physical damage(minor) (EP: 38)"
+  },
+  {
+    "id": 251,
+    "name": "Barrier +",
+    "category": "spell",
+    "power": 1,
+    "price": 21,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Reduces physical damage(major) (EP: 21)"
+  },
+  {
+    "id": 252,
+    "name": "Wall",
+    "category": "spell",
+    "power": 1,
+    "price": 42,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Reduces magical damage(minor) (EP: 42)"
+  },
+  {
+    "id": 253,
+    "name": "Wall +",
+    "category": "spell",
+    "power": 1,
+    "price": 18,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Reduces magical damage(major) (EP: 18)"
+  },
+  {
+    "id": 254,
+    "name": "Fear",
+    "category": "spell",
+    "power": 1,
+    "price": 10,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Causes the enemy to retreat (EP: 10)"
+  },
+  {
+    "id": 255,
+    "name": "Any Might",
+    "category": "spell",
+    "power": 1,
+    "price": 20,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Randomly casts an enemy spell on them (EP: 20)"
+  },
+  {
+    "id": 256,
+    "name": "Magical",
+    "category": "spell",
+    "power": 1,
+    "price": 30,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Random enemy spell+earned MP doubles (EP: 30)"
+  },
+  {
+    "id": 257,
+    "name": "Cast Anything",
+    "category": "spell",
+    "power": 1,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Random enemy spell+earned EXP doubles (EP: 0)"
+  },
+  {
+    "id": 258,
+    "name": "Critical",
+    "category": "spell",
+    "power": 1,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Critical attack rate becomes 100% (EP: 0)"
+  },
+  {
+    "id": 259,
+    "name": "Jump",
+    "category": "spell",
+    "power": 1,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "A leap attack (EP: 0)"
+  },
+  {
+    "id": 260,
+    "name": "Biribiri",
+    "category": "spell",
+    "power": 1,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Paralyzes all enemies (EP: 0)"
+  },
+  {
+    "id": 261,
+    "name": "Guruguru",
+    "category": "spell",
+    "power": 1,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Confuses all enemies (EP: 0)"
+  },
+  {
+    "id": 262,
+    "name": "Nyamunyamu",
+    "category": "spell",
+    "power": 1,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Puts all enemies to sleep (EP: 0)"
+  },
+  {
+    "id": 263,
+    "name": "Dokun",
+    "category": "spell",
+    "power": 1,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Poisons all enemies (EP: 0)"
+  },
+  {
+    "id": 264,
+    "name": "Dala",
+    "category": "spell",
+    "power": 180,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Reduces all enemies' speed (EP: 0)"
+  },
+  {
+    "id": 265,
+    "name": "Dinburst",
+    "category": "spell",
+    "power": 1,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Casts lightning bolt on all enemies (EP: 0)"
+  },
+  {
+    "id": 266,
+    "name": "Control",
+    "category": "spell",
+    "power": 1,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Controls an enemy (EP: 0)"
+  },
+  {
+    "id": 267,
+    "name": "MP +",
+    "category": "spell",
+    "power": 1,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Earned MP doubles (EP: 0)"
+  },
+  {
+    "id": 268,
+    "name": "EXP +",
+    "category": "spell",
+    "power": 1,
+    "price": 0,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Earned EXP doubles (EP: 0)"
+  },
+  {
+    "id": 269,
+    "name": "Summon",
+    "category": "spell",
+    "power": 130,
+    "price": 25,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Summons a monster (EP: 25)"
+  },
+  {
+    "id": 270,
+    "name": "Vampire",
+    "category": "spell",
+    "power": 30,
+    "price": 18,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Caster absords HP from target (EP: 18)"
+  },
+  {
+    "id": 271,
+    "name": "Death",
+    "category": "spell",
+    "power": 1,
+    "price": 24,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Renders the target unconscious (EP: 24)"
+  },
+  {
+    "id": 272,
+    "name": "All Reset",
+    "category": "spell",
+    "power": 30,
+    "price": 39,
+    "qty": 1,
+    "give_in_ram": false,
+    "desc": "Disables all magical effects (EP: 39)"
   }
 ]

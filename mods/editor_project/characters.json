@@ -14,7 +14,7 @@
     "spd": 20,
     "intimacy": 0,
     "override_ram": false,
-    "bio": "Главный герой, мастер духовной ковки оружия.",
+    "bio": "Main protagonist and aspiring Spirit Blacksmith.",
     "sprite_id": 0
   },
   {
@@ -32,7 +32,7 @@
     "spd": 22,
     "intimacy": 5,
     "override_ram": false,
-    "bio": "Главная героиня, целительница и напарница по ковке.",
+    "bio": "Main heroine, healer, and Spirit Forging partner.",
     "sprite_id": 1
   },
   {
@@ -50,7 +50,7 @@
     "spd": 19,
     "intimacy": 3,
     "override_ram": false,
-    "bio": "Воительница с молотом, сильна в ближнем бою.",
+    "bio": "Strong melee warrior and heroine.",
     "sprite_id": 3
   },
   {
@@ -68,7 +68,7 @@
     "spd": 17,
     "intimacy": 0,
     "override_ram": false,
-    "bio": "Рыцарь и верный товарищ Мейса.",
+    "bio": "Silver-armored knight and loyal companion of Meis.",
     "sprite_id": 6
   },
   {
@@ -86,7 +86,7 @@
     "spd": 18,
     "intimacy": 0,
     "override_ram": false,
-    "bio": "Загадочный мечник с тёмным прошлым.",
+    "bio": "Mysterious silver-haired swordsman.",
     "sprite_id": 8
   },
   {
@@ -104,7 +104,7 @@
     "spd": 28,
     "intimacy": 0,
     "override_ram": false,
-    "bio": "Ниндзя из Вано.",
+    "bio": "Ninja from Wano.",
     "sprite_id": 5
   },
   {
@@ -122,7 +122,7 @@
     "spd": 24,
     "intimacy": 3,
     "override_ram": false,
-    "bio": "Таинственная волшебница.",
+    "bio": "Mysterious green-cloaked mage.",
     "sprite_id": 13
   },
   {
@@ -140,7 +140,7 @@
     "spd": 25,
     "intimacy": 4,
     "override_ram": false,
-    "bio": "Энергичная девушка для свиданий и ковки.",
+    "bio": "Energetic heroine for dating and forging.",
     "sprite_id": 10
   },
   {
@@ -158,7 +158,7 @@
     "spd": 23,
     "intimacy": 2,
     "override_ram": false,
-    "bio": "Дерзкая и независимая героиня.",
+    "bio": "Bold and independent heroine.",
     "sprite_id": 7
   }
 ]

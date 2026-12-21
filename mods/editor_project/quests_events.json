@@ -1,16 +1,16 @@
 [
   {
     "id": "quest_welcome",
-    "title": "Пример квеста: Тайна Бойзби",
+    "title": "Sample Quest: Secret of Boyzby",
     "enabled": false,
     "trigger_type": "hotkey",
     "trigger_value": "F11",
     "location_id": "loc_boiz",
-    "description": "Пример пользовательского события: при нажатии F11 в игре показывает сообщение и выдаёт 500 GP.",
+    "description": "Press F11 in-game to display a custom message and grant 500 GP.",
     "actions": [
       {
         "type": "show_osd",
-        "param": "Новый квест: Тайна Бойзби активирован! (+500 GP)"
+        "param": "New Quest: Secret of Boyzby activated! (+500 GP)"
       },
       {
         "type": "give_gp",

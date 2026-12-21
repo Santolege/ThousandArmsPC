@@ -172,125 +172,125 @@ def tmd_to_obj(mesh: dict[str, Any]) -> str:
 # ---------------------------------------------------------------------------
 VANILLA_LOCATIONS = [
     {
-        "id": "loc_kant", "name": "Кант (Kant)", "stm": "DATA/LANG.STM", "default_tmd": "", "map_id": 1, "disc": 1,
+        "id": "loc_kant", "name": "Kant", "stm": "DATA/LANG.STM", "default_tmd": "", "map_id": 1, "disc": 1,
         "type": "town", "custom": False, "spawn": [0, 0, 0], "ambient": "#8ec5ff",
-        "description": "Родной город Мейса — стартовая локация игры.",
+        "description": "Meis's hometown — the starting location of the game.",
         "npcs": [
-            {"name": "Отец Мейса (Джекет)", "x": 240, "y": 0, "z": -320, "dialogue_hash": ""},
-            {"name": "Жительница Канта", "x": -420, "y": 0, "z": 180, "dialogue_hash": ""},
+            {"name": "Meis's Father (Jackett)", "x": 240, "y": 0, "z": -320, "dialogue_hash": ""},
+            {"name": "Kant Villager", "x": -420, "y": 0, "z": 180, "dialogue_hash": ""},
         ],
         "triggers": [
-            {"name": "Выход на карту мира", "x": 0, "y": 0, "z": 900, "target": "worldmap"},
-            {"name": "Вход в кузницу", "x": 380, "y": 0, "z": -450, "target": "loc_kant_forge"},
+            {"name": "Exit to World Map", "x": 0, "y": 0, "z": 900, "target": "worldmap"},
+            {"name": "Blacksmith Entrance", "x": 380, "y": 0, "z": -450, "target": "loc_kant_forge"},
         ],
     },
     {
-        "id": "loc_boiz", "name": "Бойзби (Boyzby)", "stm": "DATA/BOIZ.STM", "default_tmd": "TR-B-00.TMD", "map_id": 2, "disc": 1,
+        "id": "loc_boiz", "name": "Boyzby", "stm": "DATA/BOIZ.STM", "default_tmd": "TR-B-00.TMD", "map_id": 2, "disc": 1,
         "type": "town", "custom": False, "spawn": [1680, 0, 4690], "ambient": "#ffd89b",
-        "description": "Портовый город Бойзби, где Мейс встречает Содину.",
+        "description": "The port town of Boyzby, where Meis meets Sodina.",
         "npcs": [
-            {"name": "Содина (Sodina)", "x": 1420, "y": -40, "z": 3950, "dialogue_hash": ""},
-            {"name": "Кузнец Бойзби", "x": 2250, "y": -40, "z": 4120, "dialogue_hash": ""},
-            {"name": "Торговец предметами", "x": 960, "y": -40, "z": 4450, "dialogue_hash": ""},
-            {"name": "Стражник порта", "x": 1840, "y": -40, "z": 5180, "dialogue_hash": ""},
+            {"name": "Sodina", "x": 1420, "y": -40, "z": 3950, "dialogue_hash": ""},
+            {"name": "Boyzby Blacksmith", "x": 2250, "y": -40, "z": 4120, "dialogue_hash": ""},
+            {"name": "Item Merchant", "x": 960, "y": -40, "z": 4450, "dialogue_hash": ""},
+            {"name": "Port Guard", "x": 1840, "y": -40, "z": 5180, "dialogue_hash": ""},
         ],
         "triggers": [
-            {"name": "Выход на карту мира", "x": 1680, "y": -20, "z": 5650, "target": "worldmap"},
-            {"name": "Вход в Таверну", "x": 1150, "y": -20, "z": 3600, "target": "loc_boiz_inn"},
-            {"name": "Событие: Встреча с Содиной", "x": 1520, "y": -20, "z": 4200, "target": "quest_welcome"},
+            {"name": "Exit to World Map", "x": 1680, "y": -20, "z": 5650, "target": "worldmap"},
+            {"name": "Inn Entrance", "x": 1150, "y": -20, "z": 3600, "target": "loc_boiz_inn"},
+            {"name": "Event: Meeting Sodina", "x": 1520, "y": -20, "z": 4200, "target": "quest_welcome"},
         ],
     },
     {
-        "id": "loc_trad", "name": "Траднор (Tradnor)", "stm": "DATA/TRAD.STM", "default_tmd": "", "map_id": 3, "disc": 1,
+        "id": "loc_trad", "name": "Tradnor", "stm": "DATA/TRAD.STM", "default_tmd": "", "map_id": 3, "disc": 1,
         "type": "town", "custom": False, "spawn": [0, 0, 0], "ambient": "#c9e4ff",
-        "description": "Крупный торговый город с кузницей и храмом.",
+        "description": "A major trading city with a forge and shrine.",
         "npcs": [
-            {"name": "Вайна (Wyna)", "x": 300, "y": 0, "z": -200, "dialogue_hash": ""},
-            {"name": "Мастер кузницы", "x": -350, "y": 0, "z": 250, "dialogue_hash": ""},
+            {"name": "Wyna", "x": 300, "y": 0, "z": -200, "dialogue_hash": ""},
+            {"name": "Forge Master", "x": -350, "y": 0, "z": 250, "dialogue_hash": ""},
         ],
         "triggers": [
-            {"name": "Переход в Траднор II", "x": 0, "y": 0, "z": -900, "target": "loc_trad2"},
-            {"name": "Выход на карту мира", "x": 0, "y": 0, "z": 950, "target": "worldmap"},
+            {"name": "To Tradnor II", "x": 0, "y": 0, "z": -900, "target": "loc_trad2"},
+            {"name": "Exit to World Map", "x": 0, "y": 0, "z": 950, "target": "worldmap"},
         ],
     },
-    {"id": "loc_trad2", "name": "Траднор — район 2", "stm": "DATA/TRAD2.STM", "default_tmd": "", "map_id": 4, "disc": 1, "type": "town", "custom": False, "spawn": [0, 0, 0], "ambient": "#c9e4ff", "description": "Вторая часть города Траднор.", "npcs": [{"name": "Торговец редкими камнями", "x": 200, "y": 0, "z": -150, "dialogue_hash": ""}], "triggers": [{"name": "Назад в Траднор I", "x": 0, "y": 0, "z": 600, "target": "loc_trad"}]},
-    {"id": "loc_jual", "name": "Джуал (Jual)", "stm": "DATA/JUAL.STM", "default_tmd": "", "map_id": 5, "disc": 1, "type": "town", "custom": False, "spawn": [0, 0, 0], "ambient": "#ffb6c1", "description": "Курортный город Джуал.", "npcs": [{"name": "Милия (Milia)", "x": 180, "y": 0, "z": -120, "dialogue_hash": ""}], "triggers": [{"name": "Выход на карту мира", "x": 0, "y": 0, "z": 800, "target": "worldmap"}]},
-    {"id": "loc_shalan", "name": "Шалан (Shalan)", "stm": "DATA/SHALAN.STM", "default_tmd": "", "map_id": 6, "disc": 1, "type": "town", "custom": False, "spawn": [0, 0, 0], "ambient": "#d4f0c0", "description": "Город Шалан.", "npcs": [{"name": "Старейшина Шалана", "x": -140, "y": 0, "z": -220, "dialogue_hash": ""}], "triggers": [{"name": "Выход на карту мира", "x": 0, "y": 0, "z": 800, "target": "worldmap"}]},
-    {"id": "loc_wano", "name": "Вано (Wano)", "stm": "DATA/WANO.STM", "default_tmd": "", "map_id": 7, "disc": 1, "type": "town", "custom": False, "spawn": [0, 0, 0], "ambient": "#f5d0a9", "description": "Восточный город Вано.", "npcs": [{"name": "Соуши (Soushi)", "x": 220, "y": 0, "z": -260, "dialogue_hash": ""}], "triggers": [{"name": "Выход на карту мира", "x": 0, "y": 0, "z": 800, "target": "worldmap"}]},
-    {"id": "loc_mori", "name": "Лес Мори (Mori)", "stm": "DATA/MORI.STM", "default_tmd": "", "map_id": 8, "disc": 1, "type": "dungeon", "custom": False, "spawn": [0, 0, 0], "ambient": "#76c893", "description": "Лесное подземелье.", "npcs": [{"name": "Сундук сокровищ #1", "x": 320, "y": 0, "z": -420, "dialogue_hash": ""}], "triggers": [{"name": "Босс-арена леса", "x": 0, "y": 0, "z": -1100, "target": "battle_boss"}]},
-    {"id": "loc_myst", "name": "Мистические руины", "stm": "DATA/MYST.STM", "default_tmd": "", "map_id": 9, "disc": 1, "type": "dungeon", "custom": False, "spawn": [0, 0, 0], "ambient": "#a5b4fc", "description": "Загадочные руины.", "npcs": [], "triggers": [{"name": "Алтарь руин", "x": 0, "y": 0, "z": -600, "target": "quest_welcome"}]},
-    {"id": "loc_fear", "name": "Замок Страха (Fear)", "stm": "DATA/FEAR.STM", "default_tmd": "", "map_id": 10, "disc": 1, "type": "dungeon", "custom": False, "spawn": [0, 0, 0], "ambient": "#9d4edd", "description": "Мрачная крепость.", "npcs": [{"name": "Тёмный рыцарь", "x": 0, "y": 0, "z": -500, "dialogue_hash": ""}], "triggers": [{"name": "Тронный зал", "x": 0, "y": 0, "z": -1000, "target": "loc_dianova"}]},
-    {"id": "loc_sear", "name": "Морской храм (Sear)", "stm": "DATA/SEAR.STM", "default_tmd": "", "map_id": 11, "disc": 1, "type": "dungeon", "custom": False, "spawn": [0, 0, 0], "ambient": "#48cae4", "description": "Прибрежная локация.", "npcs": [], "triggers": []},
-    {"id": "loc_point", "name": "Пойнт (Point)", "stm": "DATA/POINT.STM", "default_tmd": "", "map_id": 12, "disc": 1, "type": "dungeon", "custom": False, "spawn": [0, 0, 0], "ambient": "#f4a261", "description": "Точка перехода и сюжетная зона.", "npcs": [], "triggers": []},
-    {"id": "loc_dianova", "name": "Дианова (Dianova)", "stm": "DATA/DIANOVA.STM", "default_tmd": "", "map_id": 13, "disc": 1, "type": "special", "custom": False, "spawn": [0, 0, 0], "ambient": "#e0aaff", "description": "Особая сюжетная арена Дианова.", "npcs": [{"name": "Финальный босс", "x": 0, "y": 0, "z": -600, "dialogue_hash": ""}], "triggers": []},
+    {"id": "loc_trad2", "name": "Tradnor District 2", "stm": "DATA/TRAD2.STM", "default_tmd": "", "map_id": 4, "disc": 1, "type": "town", "custom": False, "spawn": [0, 0, 0], "ambient": "#c9e4ff", "description": "Second district of Tradnor.", "npcs": [{"name": "Rare Mineral Merchant", "x": 200, "y": 0, "z": -150, "dialogue_hash": ""}], "triggers": [{"name": "Back to Tradnor I", "x": 0, "y": 0, "z": 600, "target": "loc_trad"}]},
+    {"id": "loc_jual", "name": "Jual", "stm": "DATA/JUAL.STM", "default_tmd": "", "map_id": 5, "disc": 1, "type": "town", "custom": False, "spawn": [0, 0, 0], "ambient": "#ffb6c1", "description": "The resort town of Jual.", "npcs": [{"name": "Milia", "x": 180, "y": 0, "z": -120, "dialogue_hash": ""}], "triggers": [{"name": "Exit to World Map", "x": 0, "y": 0, "z": 800, "target": "worldmap"}]},
+    {"id": "loc_shalan", "name": "Shalan", "stm": "DATA/SHALAN.STM", "default_tmd": "", "map_id": 6, "disc": 1, "type": "town", "custom": False, "spawn": [0, 0, 0], "ambient": "#d4f0c0", "description": "The city of Shalan.", "npcs": [{"name": "Shalan Elder", "x": -140, "y": 0, "z": -220, "dialogue_hash": ""}], "triggers": [{"name": "Exit to World Map", "x": 0, "y": 0, "z": 800, "target": "worldmap"}]},
+    {"id": "loc_wano", "name": "Wano", "stm": "DATA/WANO.STM", "default_tmd": "", "map_id": 7, "disc": 1, "type": "town", "custom": False, "spawn": [0, 0, 0], "ambient": "#f5d0a9", "description": "The eastern town of Wano.", "npcs": [{"name": "Soushi", "x": 220, "y": 0, "z": -260, "dialogue_hash": ""}], "triggers": [{"name": "Exit to World Map", "x": 0, "y": 0, "z": 800, "target": "worldmap"}]},
+    {"id": "loc_mori", "name": "Mori Forest", "stm": "DATA/MORI.STM", "default_tmd": "", "map_id": 8, "disc": 1, "type": "dungeon", "custom": False, "spawn": [0, 0, 0], "ambient": "#76c893", "description": "Forest dungeon.", "npcs": [{"name": "Treasure Chest #1", "x": 320, "y": 0, "z": -420, "dialogue_hash": ""}], "triggers": [{"name": "Forest Boss Arena", "x": 0, "y": 0, "z": -1100, "target": "battle_boss"}]},
+    {"id": "loc_myst", "name": "Mystic Ruins", "stm": "DATA/MYST.STM", "default_tmd": "", "map_id": 9, "disc": 1, "type": "dungeon", "custom": False, "spawn": [0, 0, 0], "ambient": "#a5b4fc", "description": "Mysterious ancient ruins.", "npcs": [], "triggers": [{"name": "Ruins Altar", "x": 0, "y": 0, "z": -600, "target": "quest_welcome"}]},
+    {"id": "loc_fear", "name": "Fear Fortress", "stm": "DATA/FEAR.STM", "default_tmd": "", "map_id": 10, "disc": 1, "type": "dungeon", "custom": False, "spawn": [0, 0, 0], "ambient": "#9d4edd", "description": "Dark fortress dungeon.", "npcs": [{"name": "Dark Knight", "x": 0, "y": 0, "z": -500, "dialogue_hash": ""}], "triggers": [{"name": "Throne Room", "x": 0, "y": 0, "z": -1000, "target": "loc_dianova"}]},
+    {"id": "loc_sear", "name": "Sear Shrine", "stm": "DATA/SEAR.STM", "default_tmd": "", "map_id": 11, "disc": 1, "type": "dungeon", "custom": False, "spawn": [0, 0, 0], "ambient": "#48cae4", "description": "Coastal shrine location.", "npcs": [], "triggers": []},
+    {"id": "loc_point", "name": "Point Region", "stm": "DATA/POINT.STM", "default_tmd": "", "map_id": 12, "disc": 1, "type": "dungeon", "custom": False, "spawn": [0, 0, 0], "ambient": "#f4a261", "description": "Southern continent Point towns and story zones.", "npcs": [], "triggers": []},
+    {"id": "loc_dianova", "name": "Dianova", "stm": "DATA/DIANOVA.STM", "default_tmd": "", "map_id": 13, "disc": 1, "type": "special", "custom": False, "spawn": [0, 0, 0], "ambient": "#e0aaff", "description": "Special story arena of Dianova.", "npcs": [{"name": "Final Boss", "x": 0, "y": 0, "z": -600, "dialogue_hash": ""}], "triggers": []},
 ]
 
 VANILLA_WORLDMAP_PINS = [
     # Exact entrance coordinates extracted directly from DATA/MAIN.STM -> WORLDMAP.BIN (0x800B24F0 & 0x800B2790)
-    {"id": "pin_kant",      "name": "Кант (Kant)",                    "location_id": "loc_kant",    "x":  2824, "y": 51, "z": -1968, "type": "town",    "unlocked": True,  "flag": 0},
-    {"id": "pin_boiz",      "name": "Бойзби (Boyzby)",                "location_id": "loc_boiz",    "x":  2288, "y": 50, "z": -1525, "type": "town",    "unlocked": True,  "flag": 0},
-    {"id": "pin_tradguld",  "name": "Традгульд (Tradguld)",           "location_id": "loc_trad",    "x":  3070, "y": 50, "z": -1683, "type": "town",    "unlocked": True,  "flag": 0},
-    {"id": "pin_fort_teve", "name": "Форт Теве (Fort Teve)",          "location_id": "loc_trad",    "x":  2038, "y": 55, "z": -2275, "type": "dungeon", "unlocked": True,  "flag": 0},
-    {"id": "pin_lucent",    "name": "Пещера Люсент (Lucent Cave)",    "location_id": "loc_trad",    "x":  1488, "y": 47, "z": -1588, "type": "dungeon", "unlocked": True,  "flag": 0},
-    {"id": "pin_trad_ruin", "name": "Руины Традгульда (Trad2)",       "location_id": "loc_trad",    "x":  2138, "y": 76, "z":  -840, "type": "dungeon", "unlocked": True,  "flag": 0},
-    {"id": "pin_sear_port", "name": "Порт Сир (Sear Port)",           "location_id": "loc_sear",    "x":   955, "y": 40, "z": -1275, "type": "town",    "unlocked": True,  "flag": 0},
-    {"id": "pin_sear_isle", "name": "Вулканический остров (Sear)",    "location_id": "loc_sear",    "x":  3435, "y": 73, "z": -1010, "type": "dungeon", "unlocked": False, "flag": 15},
-    {"id": "pin_tokio_pt",  "name": "Токио-Пойнт (Tokio Point)",      "location_id": "loc_point",   "x":  1960, "y": 44, "z":   363, "type": "town",    "unlocked": True,  "flag": 0},
-    {"id": "pin_juke_pt",   "name": "Джук-Пойнт (Juke Point)",        "location_id": "loc_point",   "x":  3450, "y": 52, "z":  1388, "type": "town",    "unlocked": True,  "flag": 0},
-    {"id": "pin_bukuro_pt", "name": "Букуро-Пойнт (Bukuro Point)",    "location_id": "loc_point",   "x":  1413, "y": 50, "z":  2088, "type": "town",    "unlocked": True,  "flag": 0},
-    {"id": "pin_sinaga_pt", "name": "Синага-Пойнт (Sinaga Point)",    "location_id": "loc_point",   "x":  -338, "y": 44, "z":  2213, "type": "town",    "unlocked": True,  "flag": 0},
-    {"id": "pin_west_pt",   "name": "Западный Пойнт (West Point)",    "location_id": "loc_point",   "x":   138, "y": 49, "z":   238, "type": "trigger", "unlocked": True,  "flag": 0},
-    {"id": "pin_canyon_pt", "name": "Каньон Пойнта (Point Canyon)",   "location_id": "loc_point",   "x":  1013, "y": 55, "z":  1085, "type": "dungeon", "unlocked": False, "flag": 20},
-    {"id": "pin_plat_pt",   "name": "Плато Пойнта (Point Plateau)",   "location_id": "loc_point",   "x":   888, "y": 48, "z":   735, "type": "dungeon", "unlocked": False, "flag": 20},
-    {"id": "pin_lang_dock", "name": "Порт Лэнгауд (Триггер)",         "location_id": "loc_point",   "x":  2123, "y": 37, "z":   238, "type": "trigger", "unlocked": True,  "flag": 0},
-    {"id": "pin_fear",      "name": "Замок Страха (Fear)",            "location_id": "loc_fear",    "x": -2525, "y": 45, "z":  1323, "type": "dungeon", "unlocked": False, "flag": 25},
-    {"id": "pin_mori_s",    "name": "Лес Мори — Юг (Mori South)",     "location_id": "loc_mori",    "x": -2165, "y": 53, "z":   725, "type": "dungeon", "unlocked": True,  "flag": 0},
-    {"id": "pin_mori_n",    "name": "Лес Мори — Север (Mori North)",  "location_id": "loc_mori",    "x": -2185, "y": 48, "z":   -93, "type": "dungeon", "unlocked": True,  "flag": 0},
-    {"id": "pin_myst",      "name": "Мистические руины (Myst)",       "location_id": "loc_myst",    "x": -2335, "y": 55, "z":  -593, "type": "dungeon", "unlocked": False, "flag": 10},
-    {"id": "pin_dianova",   "name": "Дианова (Dianova)",              "location_id": "loc_dianova", "x": -1538, "y": 51, "z": -1428, "type": "town",    "unlocked": False, "flag": 30},
-    {"id": "pin_fortress",  "name": "Летающая крепость (Dark Fort)",  "location_id": "loc_dianova", "x":  -497, "y": 65, "z": -1578, "type": "special", "unlocked": False, "flag": 30},
+    {"id": "pin_kant",      "name": "Kant",                         "location_id": "loc_kant",    "x":  2824, "y": 51, "z": -1968, "type": "town",    "unlocked": True,  "flag": 0},
+    {"id": "pin_boiz",      "name": "Boyzby",                       "location_id": "loc_boiz",    "x":  2288, "y": 50, "z": -1525, "type": "town",    "unlocked": True,  "flag": 0},
+    {"id": "pin_tradguld",  "name": "Tradguld",                     "location_id": "loc_trad",    "x":  3070, "y": 50, "z": -1683, "type": "town",    "unlocked": True,  "flag": 0},
+    {"id": "pin_fort_teve", "name": "Fort Teve",                    "location_id": "loc_trad",    "x":  2038, "y": 55, "z": -2275, "type": "dungeon", "unlocked": True,  "flag": 0},
+    {"id": "pin_lucent",    "name": "Lucent Cave",                  "location_id": "loc_trad",    "x":  1488, "y": 47, "z": -1588, "type": "dungeon", "unlocked": True,  "flag": 0},
+    {"id": "pin_trad_ruin", "name": "Tradguld Ruins",               "location_id": "loc_trad",    "x":  2138, "y": 76, "z":  -840, "type": "dungeon", "unlocked": True,  "flag": 0},
+    {"id": "pin_sear_port", "name": "Sear Port",                    "location_id": "loc_sear",    "x":   955, "y": 40, "z": -1275, "type": "town",    "unlocked": True,  "flag": 0},
+    {"id": "pin_sear_isle", "name": "Volcanic Island (Sear)",       "location_id": "loc_sear",    "x":  3435, "y": 73, "z": -1010, "type": "dungeon", "unlocked": False, "flag": 15},
+    {"id": "pin_tokio_pt",  "name": "Tokio Point",                  "location_id": "loc_point",   "x":  1960, "y": 44, "z":   363, "type": "town",    "unlocked": True,  "flag": 0},
+    {"id": "pin_juke_pt",   "name": "Juke Point",                   "location_id": "loc_point",   "x":  3450, "y": 52, "z":  1388, "type": "town",    "unlocked": True,  "flag": 0},
+    {"id": "pin_bukuro_pt", "name": "Bukuro Point",                 "location_id": "loc_point",   "x":  1413, "y": 50, "z":  2088, "type": "town",    "unlocked": True,  "flag": 0},
+    {"id": "pin_sinaga_pt", "name": "Sinaga Point",                 "location_id": "loc_point",   "x":  -338, "y": 44, "z":  2213, "type": "town",    "unlocked": True,  "flag": 0},
+    {"id": "pin_west_pt",   "name": "West Point",                   "location_id": "loc_point",   "x":   138, "y": 49, "z":   238, "type": "trigger", "unlocked": True,  "flag": 0},
+    {"id": "pin_canyon_pt", "name": "Point Canyon",                 "location_id": "loc_point",   "x":  1013, "y": 55, "z":  1085, "type": "dungeon", "unlocked": False, "flag": 20},
+    {"id": "pin_plat_pt",   "name": "Point Plateau",                "location_id": "loc_point",   "x":   888, "y": 48, "z":   735, "type": "dungeon", "unlocked": False, "flag": 20},
+    {"id": "pin_lang_dock", "name": "Langoud Port (Trigger)",       "location_id": "loc_point",   "x":  2123, "y": 37, "z":   238, "type": "trigger", "unlocked": True,  "flag": 0},
+    {"id": "pin_fear",      "name": "Fear Fortress",                "location_id": "loc_fear",    "x": -2525, "y": 45, "z":  1323, "type": "dungeon", "unlocked": False, "flag": 25},
+    {"id": "pin_mori_s",    "name": "Mori Forest (South)",          "location_id": "loc_mori",    "x": -2165, "y": 53, "z":   725, "type": "dungeon", "unlocked": True,  "flag": 0},
+    {"id": "pin_mori_n",    "name": "Mori Forest (North)",          "location_id": "loc_mori",    "x": -2185, "y": 48, "z":   -93, "type": "dungeon", "unlocked": True,  "flag": 0},
+    {"id": "pin_myst",      "name": "Mystic Ruins",                 "location_id": "loc_myst",    "x": -2335, "y": 55, "z":  -593, "type": "dungeon", "unlocked": False, "flag": 10},
+    {"id": "pin_dianova",   "name": "Dianova",                      "location_id": "loc_dianova", "x": -1538, "y": 51, "z": -1428, "type": "town",    "unlocked": False, "flag": 30},
+    {"id": "pin_fortress",  "name": "Floating Fortress (Dark Fort)","location_id": "loc_dianova", "x":  -497, "y": 65, "z": -1578, "type": "special", "unlocked": False, "flag": 30},
 ]
 
 VANILLA_CHARACTERS = [
-    {"id": "char_meis", "slot": 0, "sprite_id": 0, "name": "Meis Triumph", "role": "party", "level": 1, "hp": 120, "max_hp": 120, "ep": 40, "max_ep": 40, "atk": 24, "def": 18, "spd": 20, "intimacy": 0, "override_ram": False, "bio": "Главный герой, мастер духовной ковки оружия."},
-    {"id": "char_sodina", "slot": 1, "sprite_id": 1, "name": "Sodina Dawnfried", "role": "heroine", "level": 1, "hp": 95, "max_hp": 95, "ep": 65, "max_ep": 65, "atk": 18, "def": 16, "spd": 22, "intimacy": 5, "override_ram": False, "bio": "Главная героиня, целительница и напарница по ковке."},
-    {"id": "char_wyna", "slot": 2, "sprite_id": 3, "name": "Wyna Grapple", "role": "heroine", "level": 5, "hp": 140, "max_hp": 140, "ep": 55, "max_ep": 55, "atk": 28, "def": 22, "spd": 19, "intimacy": 3, "override_ram": False, "bio": "Воительница, сильна в ближнем бою."},
-    {"id": "char_kyle", "slot": 3, "sprite_id": 6, "name": "Kyle", "role": "party", "level": 6, "hp": 160, "max_hp": 160, "ep": 45, "max_ep": 45, "atk": 32, "def": 25, "spd": 17, "intimacy": 0, "override_ram": False, "bio": "Рыцарь в серебряных доспехах и верный товарищ Мейса."},
-    {"id": "char_muza", "slot": 4, "sprite_id": 8, "name": "Muza", "role": "party", "level": 8, "hp": 185, "max_hp": 185, "ep": 50, "max_ep": 50, "atk": 36, "def": 28, "spd": 18, "intimacy": 0, "override_ram": False, "bio": "Загадочный мечник с серебристыми волосами."},
-    {"id": "char_soushi", "slot": 5, "sprite_id": 5, "name": "Soushi", "role": "party", "level": 10, "hp": 170, "max_hp": 170, "ep": 70, "max_ep": 70, "atk": 34, "def": 24, "spd": 28, "intimacy": 0, "override_ram": False, "bio": "Ниндзя из Вано."},
-    {"id": "char_nelsha", "slot": 6, "sprite_id": 13, "name": "Nelsha", "role": "heroine", "level": 12, "hp": 150, "max_hp": 150, "ep": 90, "max_ep": 90, "atk": 26, "def": 22, "spd": 24, "intimacy": 3, "override_ram": False, "bio": "Таинственная волшебница в зелёном плаще."},
-    {"id": "char_milia", "slot": 7, "sprite_id": 10, "name": "Milia", "role": "heroine", "level": 4, "hp": 90, "max_hp": 90, "ep": 75, "max_ep": 75, "atk": 16, "def": 14, "spd": 25, "intimacy": 4, "override_ram": False, "bio": "Энергичная девушка для свиданий и ковки."},
-    {"id": "char_jyabil", "slot": 8, "sprite_id": 7, "name": "Jyabil", "role": "heroine", "level": 9, "hp": 135, "max_hp": 135, "ep": 80, "max_ep": 80, "atk": 25, "def": 20, "spd": 23, "intimacy": 2, "override_ram": False, "bio": "Дерзкая и независимая героиня."},
-    {"id": "char_kyleen", "slot": 9, "sprite_id": 2, "name": "Kyleen", "role": "heroine", "level": 4, "hp": 100, "max_hp": 100, "ep": 70, "max_ep": 70, "atk": 17, "def": 15, "spd": 21, "intimacy": 2, "override_ram": False, "bio": "Героиня в очках."},
-    {"id": "char_kyoka", "slot": 10, "sprite_id": 11, "name": "Kyoka", "role": "heroine", "level": 8, "hp": 125, "max_hp": 125, "ep": 85, "max_ep": 85, "atk": 22, "def": 19, "spd": 24, "intimacy": 2, "override_ram": False, "bio": "Героиня в кимоно из Вано."},
+    {"id": "char_meis", "slot": 0, "sprite_id": 0, "name": "Meis Triumph", "role": "party", "level": 1, "hp": 120, "max_hp": 120, "ep": 40, "max_ep": 40, "atk": 24, "def": 18, "spd": 20, "intimacy": 0, "override_ram": False, "bio": "Main protagonist and aspiring Spirit Blacksmith."},
+    {"id": "char_sodina", "slot": 1, "sprite_id": 1, "name": "Sodina Dawnfried", "role": "heroine", "level": 1, "hp": 95, "max_hp": 95, "ep": 65, "max_ep": 65, "atk": 18, "def": 16, "spd": 22, "intimacy": 5, "override_ram": False, "bio": "Main heroine, healer, and Spirit Forging partner."},
+    {"id": "char_wyna", "slot": 2, "sprite_id": 3, "name": "Wyna Grapple", "role": "heroine", "level": 5, "hp": 140, "max_hp": 140, "ep": 55, "max_ep": 55, "atk": 28, "def": 22, "spd": 19, "intimacy": 3, "override_ram": False, "bio": "Strong melee warrior and heroine."},
+    {"id": "char_kyle", "slot": 3, "sprite_id": 6, "name": "Kyle", "role": "party", "level": 6, "hp": 160, "max_hp": 160, "ep": 45, "max_ep": 45, "atk": 32, "def": 25, "spd": 17, "intimacy": 0, "override_ram": False, "bio": "Silver-armored knight and loyal companion of Meis."},
+    {"id": "char_muza", "slot": 4, "sprite_id": 8, "name": "Muza", "role": "party", "level": 8, "hp": 185, "max_hp": 185, "ep": 50, "max_ep": 50, "atk": 36, "def": 28, "spd": 18, "intimacy": 0, "override_ram": False, "bio": "Mysterious silver-haired swordsman."},
+    {"id": "char_soushi", "slot": 5, "sprite_id": 5, "name": "Soushi", "role": "party", "level": 10, "hp": 170, "max_hp": 170, "ep": 70, "max_ep": 70, "atk": 34, "def": 24, "spd": 28, "intimacy": 0, "override_ram": False, "bio": "Ninja from Wano."},
+    {"id": "char_nelsha", "slot": 6, "sprite_id": 13, "name": "Nelsha", "role": "heroine", "level": 12, "hp": 150, "max_hp": 150, "ep": 90, "max_ep": 90, "atk": 26, "def": 22, "spd": 24, "intimacy": 3, "override_ram": False, "bio": "Mysterious green-cloaked mage."},
+    {"id": "char_milia", "slot": 7, "sprite_id": 10, "name": "Milia", "role": "heroine", "level": 4, "hp": 90, "max_hp": 90, "ep": 75, "max_ep": 75, "atk": 16, "def": 14, "spd": 25, "intimacy": 4, "override_ram": False, "bio": "Energetic heroine for dating and forging."},
+    {"id": "char_jyabil", "slot": 8, "sprite_id": 7, "name": "Jyabil", "role": "heroine", "level": 9, "hp": 135, "max_hp": 135, "ep": 80, "max_ep": 80, "atk": 25, "def": 20, "spd": 23, "intimacy": 2, "override_ram": False, "bio": "Bold and independent heroine."},
+    {"id": "char_kyleen", "slot": 9, "sprite_id": 2, "name": "Kyleen", "role": "heroine", "level": 4, "hp": 100, "max_hp": 100, "ep": 70, "max_ep": 70, "atk": 17, "def": 15, "spd": 21, "intimacy": 2, "override_ram": False, "bio": "Bespectacled scholar heroine."},
+    {"id": "char_kyoka", "slot": 10, "sprite_id": 11, "name": "Kyoka", "role": "heroine", "level": 8, "hp": 125, "max_hp": 125, "ep": 85, "max_ep": 85, "atk": 22, "def": 19, "spd": 24, "intimacy": 2, "override_ram": False, "bio": "Kimono-clad heroine from Wano."},
 ]
 
 VANILLA_ITEMS = [
-    {"id": 1, "name": "Heal Herb (Трава лечения)", "category": "item", "power": 50, "price": 30, "qty": 5, "give_in_ram": False, "desc": "Восстанавливает 50 HP одному союзнику."},
-    {"id": 2, "name": "Magic Water (Магическая вода)", "category": "item", "power": 30, "price": 80, "qty": 3, "give_in_ram": False, "desc": "Восстанавливает EP."},
-    {"id": 53, "name": "Triumph Diary (Дневник Триумфа)", "category": "key", "power": 0, "price": 0, "qty": 1, "give_in_ram": False, "desc": "Ключевой предмет наследия семьи Мейса."},
-    {"id": 55, "name": "Red Feather (Красное перо)", "category": "key", "power": 0, "price": 0, "qty": 1, "give_in_ram": False, "desc": "Редкий сюжетный предмет."},
-    {"id": 182, "name": "S.Knight (Легендарный меч)", "category": "weapon", "power": 180, "price": 9999, "qty": 1, "give_in_ram": False, "desc": "Легендарное кованое оружие Мейса."},
-    {"id": 183, "name": "Great Axe (Великий топор)", "category": "weapon", "power": 195, "price": 9999, "qty": 1, "give_in_ram": False, "desc": "Мощный двуручный топор."},
-    {"id": 184, "name": "Misame (Мисамэ)", "category": "weapon", "power": 190, "price": 9999, "qty": 1, "give_in_ram": False, "desc": "Легендарная катана."},
-    {"id": 185, "name": "A.Heart (Сердце Ангела)", "category": "weapon", "power": 175, "price": 9999, "qty": 1, "give_in_ram": False, "desc": "Легендарное оружие Содины."},
-    {"id": 186, "name": "GaiaMaul (Молот Геи)", "category": "weapon", "power": 210, "price": 9999, "qty": 1, "give_in_ram": False, "desc": "Легендарный молот Вайны."},
-    {"id": 187, "name": "GaleEpee (Шпага Бури)", "category": "weapon", "power": 185, "price": 9999, "qty": 1, "give_in_ram": False, "desc": "Быстрая легендарная шпага."},
-    {"id": 188, "name": "School Girl (Секретное оружие)", "category": "weapon", "power": 220, "price": 9999, "qty": 1, "give_in_ram": False, "desc": "Секретное кованое оружие."},
-    {"id": 200, "name": "Flame Slash (Огненный разрез)", "category": "spell", "power": 95, "price": 0, "qty": 1, "give_in_ram": False, "desc": "Духовное заклинание огня."},
+    {"id": 0, "name": "Potion", "category": "item", "power": 50, "price": 10, "qty": 5, "give_in_ram": False, "desc": "Restores HP."},
+    {"id": 9, "name": "Elixir", "category": "item", "power": 30, "price": 50, "qty": 3, "give_in_ram": False, "desc": "Restores EP."},
+    {"id": 53, "name": "Diary", "category": "key", "power": 0, "price": 2, "qty": 1, "give_in_ram": False, "desc": "Increases the Intimacy Level."},
+    {"id": 55, "name": "Red Feather", "category": "key", "power": 0, "price": 2, "qty": 1, "give_in_ram": False, "desc": "Increases the Intimacy Level."},
+    {"id": 182, "name": "S.Knight", "category": "weapon", "power": 180, "price": 0, "qty": 1, "give_in_ram": False, "desc": "Vintage weapon, Sodine Knight."},
+    {"id": 183, "name": "GreatAxe", "category": "weapon", "power": 195, "price": 0, "qty": 1, "give_in_ram": False, "desc": "Vintage weapon, Great Axe."},
+    {"id": 184, "name": "Misame", "category": "weapon", "power": 190, "price": 0, "qty": 1, "give_in_ram": False, "desc": "Vintage weapon, Misame-No-Ouzuka."},
+    {"id": 185, "name": "A.Heart", "category": "weapon", "power": 175, "price": 0, "qty": 1, "give_in_ram": False, "desc": "Vintage weapon, Angel Heart."},
+    {"id": 186, "name": "GaiaMaul", "category": "weapon", "power": 210, "price": 0, "qty": 1, "give_in_ram": False, "desc": "Vintage weapon, Gaia Maul."},
+    {"id": 187, "name": "GaleEpee", "category": "weapon", "power": 185, "price": 0, "qty": 1, "give_in_ram": False, "desc": "Vintage weapon, Gale Epee."},
+    {"id": 188, "name": "School Girl", "category": "weapon", "power": 220, "price": 0, "qty": 1, "give_in_ram": False, "desc": "Vintage weapon, a school girl uniform."},
+    {"id": 200, "name": "Heal", "category": "spell", "power": 30, "price": 11, "qty": 1, "give_in_ram": False, "desc": "Minor HP recovery; damages undead"},
 ]
 
 DEFAULT_QUESTS = [
     {
         "id": "quest_welcome",
-        "title": "Пример квеста: Тайна Бойзби",
+        "title": "Sample Quest: Secret of Boyzby",
         "enabled": False,
         "trigger_type": "hotkey",
         "trigger_value": "F11",
         "location_id": "loc_boiz",
-        "description": "При нажатии F11 в игре показывает сообщение и выдаёт 500 GP.",
+        "description": "Press F11 in-game to display a custom message and grant 500 GP.",
         "actions": [
-            {"type": "show_osd", "param": "Новый квест: Тайна Бойзби активирован! (+500 GP)"},
+            {"type": "show_osd", "param": "New Quest: Secret of Boyzby activated! (+500 GP)"},
             {"type": "give_gp", "param": "500"},
         ],
     }
@@ -467,42 +467,122 @@ class StudioState:
     def _write_json(self, name: str, data: Any) -> None:
         (MOD_DIR / name).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    def _extract_full_items_and_spells(self) -> list[dict[str, Any]]:
+        """Extract all 200 items/weapons/key items/gifts + all 73 spells directly from SLUS_008.45."""
+        dr = self.discs.get(1)
+        if not dr:
+            return list(VANILLA_ITEMS)
+        f = dr.find_file("SLUS_008.45")
+        if not f:
+            return list(VANILLA_ITEMS)
+        n_sec = (f["size"] + 2047) // 2048
+        exe = b"".join(dr.read_sector(f["lba"] + i) for i in range(n_sec))[: f["size"]]
+        if len(exe) < 0x43000:
+            return list(VANILLA_ITEMS)
+        BASE = 0x80010000
+
+        def read_str(va: int) -> str:
+            if va < BASE or va >= BASE + len(exe) - 0x800:
+                return ""
+            off = va - BASE + 0x800
+            end = exe.find(b"\x00", off)
+            if end < 0 or end - off > 160:
+                return ""
+            return exe[off:end].decode("ascii", errors="replace").strip()
+
+        out: list[dict[str, Any]] = []
+        # 1. All 200 items, weapons, accessories, key items & dating gifts (0x418B4, stride 20)
+        for idx in range(200):
+            off = 0x418B4 + idx * 20
+            price = struct.unpack_from("<H", exe, off)[0]
+            type_b = exe[off + 3]
+            power = exe[off + 4]
+            name = read_str(struct.unpack_from("<I", exe, off + 12)[0])
+            desc = read_str(struct.unpack_from("<I", exe, off + 16)[0])
+            if not name:
+                continue
+            if type_b == 0:
+                cat = "weapon"
+            elif type_b in (3, 6):
+                cat = "key"
+            else:
+                cat = "item"
+            out.append({
+                "id": idx,
+                "name": name,
+                "category": cat,
+                "power": int(power),
+                "price": int(price),
+                "qty": 1,
+                "give_in_ram": False,
+                "desc": desc,
+            })
+
+        # 2. All 73 spells & magic skills (0x410F8, stride 16)
+        for sp_idx in range(73):
+            off = 0x410F8 + sp_idx * 16
+            name = read_str(struct.unpack_from("<I", exe, off)[0])
+            desc = read_str(struct.unpack_from("<I", exe, off + 4)[0])
+            if not name:
+                break
+            pwr = struct.unpack_from("<H", exe, off + 10)[0]
+            ep_cost = int(exe[off + 13])
+            out.append({
+                "id": 200 + sp_idx,
+                "name": name,
+                "category": "spell",
+                "power": int(pwr),
+                "price": ep_cost,
+                "qty": 1,
+                "give_in_ram": False,
+                "desc": f"{desc} (EP: {ep_cost})" if desc else f"EP: {ep_cost}",
+            })
+        return out if len(out) > 20 else list(VANILLA_ITEMS)
+
     def _ensure_project_files(self) -> None:
-        self._read_json("project.json", {
+        proj = self._read_json("project.json", {
             "name": "Thousand Arms Custom Mod", "author": "Santolege",
-            "version": "1.0.0", "enabled": True, "notes": "Создано в Thousand Arms Studio",
+            "version": "1.0.0", "enabled": True, "notes": "Created in Thousand Arms Studio",
+            "seed_v": 2,
         })
+        need_en_seed = proj.get("seed_v", 0) < 2
+        if need_en_seed:
+            if proj.get("notes") == "Создано в Thousand Arms Studio":
+                proj["notes"] = "Created in Thousand Arms Studio"
+            proj["seed_v"] = 2
+            self._write_json("project.json", proj)
+
         locs = self._read_json("locations.json", VANILLA_LOCATIONS)
-        # Upgrade existing locations if NPCs/triggers were completely empty from v1 seed
-        changed = False
-        by_id = {v["id"]: v for v in VANILLA_LOCATIONS}
-        for loc in locs:
-            seed = by_id.get(loc.get("id"))
-            if seed and not loc.get("npcs") and not loc.get("triggers") and (seed["npcs"] or seed["triggers"]):
-                loc["npcs"] = seed["npcs"]
-                loc["triggers"] = seed["triggers"]
-                loc["spawn"] = seed["spawn"]
-                changed = True
-        if changed:
+        if need_en_seed:
+            by_id = {v["id"]: v for v in VANILLA_LOCATIONS}
+            locs = [by_id[loc["id"]] if (not loc.get("custom") and loc.get("id") in by_id) else loc for loc in locs]
             self._write_json("locations.json", locs)
 
-        wm_data = self._read_json("worldmap.json", {"coords_v": 4, "pins": VANILLA_WORLDMAP_PINS, "tile_prefix": "AA.TMD"})
-        if wm_data.get("coords_v", 0) < 4:
-            wm_data["coords_v"] = 4
+        wm_data = self._read_json("worldmap.json", {"coords_v": 5, "pins": VANILLA_WORLDMAP_PINS, "tile_prefix": "AA.TMD"})
+        if wm_data.get("coords_v", 0) < 5:
+            wm_data["coords_v"] = 5
             wm_data["pins"] = VANILLA_WORLDMAP_PINS
             self._write_json("worldmap.json", wm_data)
+
         chars = self._read_json("characters.json", VANILLA_CHARACTERS)
-        c_seed = {c["id"]: c["sprite_id"] for c in VANILLA_CHARACTERS}
-        c_changed = False
-        for c in chars:
-            want_sid = c_seed.get(c.get("id"))
-            if want_sid is not None and c.get("sprite_id") != want_sid:
-                c["sprite_id"] = want_sid
-                c_changed = True
-        if c_changed:
+        if need_en_seed:
+            c_by_id = {c["id"]: c for c in VANILLA_CHARACTERS}
+            for c in chars:
+                seed = c_by_id.get(c.get("id"))
+                if seed:
+                    c["sprite_id"] = seed["sprite_id"]
+                    c["bio"] = seed["bio"]
             self._write_json("characters.json", chars)
-        self._read_json("items_weapons.json", VANILLA_ITEMS)
-        self._read_json("quests_events.json", DEFAULT_QUESTS)
+
+        items = self._read_json("items_weapons.json", VANILLA_ITEMS)
+        if (len(items) <= 15 or need_en_seed) and 1 in self.discs:
+            full_items = self._extract_full_items_and_spells()
+            if len(full_items) > len(items):
+                self._write_json("items_weapons.json", full_items)
+
+        quests = self._read_json("quests_events.json", DEFAULT_QUESTS)
+        if need_en_seed and len(quests) == 1 and quests[0].get("id") == "quest_welcome":
+            self._write_json("quests_events.json", DEFAULT_QUESTS)
         self._read_json("cutscenes.json", self._scan_vanilla_cutscenes())
         self._read_json("custom_dialogues.json", [])
 
@@ -968,6 +1048,7 @@ class StudioHandler(BaseHTTPRequestHandler):
             STATE.str_info_cache.clear()
             STATE.worldmap_3d_cache = None
             STATE._load_discs()
+            STATE._ensure_project_files()
             self._send_json({
                 "ok": True,
                 "discs": sorted(STATE.discs.keys()),

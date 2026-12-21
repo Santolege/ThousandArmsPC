@@ -779,7 +779,11 @@
   // -------------------------------------------------------------------------
   function renderItemList() {
     const el = $("itemList"); el.innerHTML = "";
+    const q = ($("itemSearch")?.value || "").toLowerCase().trim();
+    const catF = $("itemCatFilter")?.value || "";
     state.items.forEach((it, i) => {
+      if (catF && it.category !== catF) return;
+      if (q && !(it.name || "").toLowerCase().includes(q) && !(it.desc || "").toLowerCase().includes(q) && !String(it.id).includes(q)) return;
       const d = document.createElement("div");
       d.className = "list-item" + (i === state.selItem ? " active" : "");
       d.innerHTML = `<strong>${it.name}</strong><span class="sub">ID ${it.id} · ${it.category}${it.give_in_ram ? " · " + t("badge_give") : ""}</span>`;
@@ -787,6 +791,8 @@
       el.appendChild(d);
     });
   }
+  $("itemSearch")?.addEventListener("input", renderItemList);
+  $("itemCatFilter")?.addEventListener("change", renderItemList);
   function selectItem(idx) {
     state.selItem = Math.max(0, Math.min(idx, state.items.length - 1));
     renderItemList();
