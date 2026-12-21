@@ -29,6 +29,14 @@
 
 #include <SDL3/SDL.h>
 
+#if defined(_WIN32)
+#  ifndef WIN32_LEAN_AND_MEAN
+#    define WIN32_LEAN_AND_MEAN
+#  endif
+#  include <windows.h>
+#  include <shellapi.h>
+#endif
+
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -589,6 +597,42 @@ static int tapc_trophies_debug_cmd(const char* args, char* reply, int cap) {
                          esc_mcd.c_str());
 }
 
+static void tapc_launch_editor_impl(const char* disc_hint_path) {
+    fs::path app_dir = resolve_app_dir();
+    std::error_code ec;
+    fs::path bat;
+    const fs::path candidates[] = {
+        app_dir / "ThousandArmsEditor.bat",
+        app_dir.parent_path() / "ThousandArmsEditor.bat",
+        fs::current_path(ec) / "ThousandArmsEditor.bat",
+    };
+    for (const auto& c : candidates) {
+        if (!c.empty() && fs::is_regular_file(c, ec)) {
+            bat = c;
+            break;
+        }
+    }
+    if (bat.empty()) return;
+
+    // Seed mods/editor_project/disc_paths.json with the Launcher's currently selected disc if not set yet
+    if (disc_hint_path && *disc_hint_path) {
+        fs::path dp = bat.parent_path() / "mods" / "editor_project" / "disc_paths.json";
+        if (!fs::is_regular_file(dp, ec)) {
+            fs::create_directories(dp.parent_path(), ec);
+            std::ofstream out(dp, std::ios::binary | std::ios::trunc);
+            if (out) {
+                out << "{\n  \"disc1\": \"" << json_escape(disc_hint_path) << "\",\n  \"disc2\": \"\"\n}\n";
+            }
+        }
+    }
+
+#if defined(_WIN32)
+    std::wstring wbat = bat.wstring();
+    std::wstring wdir = bat.parent_path().wstring();
+    ShellExecuteW(nullptr, L"open", wbat.c_str(), nullptr, wdir.c_str(), SW_SHOWNORMAL);
+#endif
+}
+
 PSX_MOD_CONSTRUCTOR(tapc_register_trophies_cmd) {
     tapc_undub_init();
 #ifndef __ANDROID__
@@ -617,6 +661,7 @@ PSX_MOD_CONSTRUCTOR(tapc_register_trophies_cmd) {
         tapc_ra_sync_now,
         tapc_ra_set_hardcore,
         tapc_ra_get_status,
+        tapc_launch_editor_impl,
     };
     launcher_tapc_register_bridge(&kBridge);
 }
